@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股复盘报告档案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231e3a5f'/%3E%3Cpath d='M25 65 L45 40 L60 52 L78 28' stroke='%23dc2626' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='78' cy='28' r='6' fill='%23dc2626'/%3E%3C/svg%3E">
+<style>
+:root{
+  --accent:#1e3a5f; --accent2:#1e40af; --bg:#f5f6f8; --card:#fff;
+  --line:#e5e7eb; --text:#1f2937; --muted:#6b7280; --hover:#eef2ff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+header{background:linear-gradient(135deg,#1e3a5f,#1e40af);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-shrink:0;flex-wrap:wrap;}
+header h1{font-size:17px;font-weight:600;letter-spacing:.5px;white-space:nowrap;}
+header .sub{font-size:12px;opacity:.75;white-space:nowrap;}
+.spacer{flex:1;}
+.hdr-label{font-size:12px;opacity:.8;white-space:nowrap;}
+select{font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--text);outline:none;cursor:pointer;}
+select:focus{border-color:var(--accent2);}
+.btn{font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--text);cursor:pointer;white-space:nowrap;}
+.btn:hover{background:#f3f4f6;}
+.btn.active{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+main{flex:1;display:flex;min-height:0;}
+aside{width:240px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto;flex-shrink:0;}
+@media(max-width:760px){aside{width:170px;}}
+.side-title{padding:12px 14px 6px;font-size:12px;color:var(--muted);letter-spacing:1px;}
+.month{border-bottom:1px solid #f0f1f3;}
+.month-head{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;color:var(--text);}
+.month-head:hover{background:var(--hover);}
+.month-head .arrow{font-size:10px;color:var(--muted);transition:transform .15s;}
+.month.open .arrow{transform:rotate(90deg);}
+.month-head .cnt{font-size:11px;color:var(--muted);font-weight:400;}
+.days{display:none;}
+.month.open .days{display:block;}
+.day{display:flex;align-items:center;gap:6px;padding:7px 14px 7px 30px;font-size:13px;color:#374151;cursor:pointer;border:none;background:none;width:100%;text-align:left;}
+.day:hover{background:var(--hover);}
+.day.active{background:#e0e7ff;color:var(--accent2);font-weight:600;}
+.day .dot{width:6px;height:6px;border-radius:50%;background:#93c5fd;flex-shrink:0;}
+.day .n{font-size:11px;color:var(--muted);margin-left:auto;}
+.empty{padding:16px;color:var(--muted);font-size:13px;text-align:center;}
+#content{flex:1;display:flex;flex-direction:column;min-width:0;}
+.view-toolbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap;}
+.view-toolbar .t-label{font-size:13px;font-weight:500;}
+.tabs{display:flex;gap:6px;overflow-x:auto;}
+.tab{padding:4px 12px;font-size:12.5px;border-radius:16px;border:1px solid #d1d5db;background:#fff;cursor:pointer;color:#374151;white-space:nowrap;}
+.tab:hover{background:#f3f4f6;}
+.tab.active{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+.stage{flex:1;display:flex;min-height:0;}
+.frame-wrap{flex:1;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);}
+.frame-wrap:last-child{border-right:none;}
+.panel-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fafbfc;border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap;}
+.panel-bar .p-label{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
+.panel-bar select{font-size:12px;padding:4px 6px;max-width:200px;}
+iframe{flex:1;width:100%;border:none;background:#fff;}
+.hidden{display:none !important;}
+.split-bar{width:100%;height:3px;background:linear-gradient(90deg,var(--accent),#3b82f6);flex-shrink:0;}
+.tip{font-size:12px;color:var(--muted);}
+footer{flex-shrink:0;background:var(--card);border-top:1px solid var(--line);padding:8px 16px;font-size:12px;color:var(--muted);display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
+footer .dot-status{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>A股复盘报告档案</h1>
+  <span class="sub">每日复盘 · 按年/月/日归档</span>
+  <div class="spacer"></div>
+  <span class="hdr-label">年份</span>
+  <select id="yearSel"></select>
+  <span class="hdr-label">报告数</span>
+  <span id="totalCnt" style="font-size:13px;font-weight:600;">0</span>
+  <button id="splitBtn" class="btn">⫿ 分屏对比</button>
+  <button id="singleBtn" class="btn hidden">✕ 退出分屏</button>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <div class="side-title">目录</div>
+    <div id="menu"></div>
+  </aside>
+
+  <div id="content">
+    <div class="view-toolbar" id="toolbar">
+      <span class="t-label" id="curLabel">请选择日期</span>
+      <div class="spacer" style="flex:1;"></div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="stage" id="stage">
+      <!-- 单屏 -->
+      <div class="frame-wrap" id="singleWrap">
+        <div class="panel-bar">
+          <span class="p-label" id="singleLabel">报告</span>
+        </div>
+        <iframe id="singleFrame" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span><span class="dot-status"></span> 数据加载于 <span id="updatedAt">—</span></span>
+  <span>报告为公开数据分析，不构成投资建议</span>
+</footer>
+
+<script>
+/* ========== 状态 ========== */
+var DATA = null;            // index.json 原始数据
+var curYear = null;         // 当前年份
+var curDate = null;         // 当前日期 'YYYY-MM-DD'
+var mode = 'single';        // 'single' | 'split'
+
+/* ========== 工具 ========== */
+function enc(p){ return p.split('/').map(function(s){ return encodeURIComponent(s); }).join('/'); }
+function $(id){ return document.getElementById(id); }
+
+/* ========== 加载数据 ========== */
+fetch('data/index.json').then(function(r){ return r.json(); }).then(function(d){
+  DATA = d;
+  $('updatedAt').textContent = d.updated || '—';
+  var total = 0;
+  d.years.forEach(function(y){ y.months.forEach(function(m){ total += m.days.length; }); });
+  $('totalCnt').textContent = total + ' 天';
+  initYearSel();
+}).catch(function(e){
+  $('menu').innerHTML = '<div class="empty">索引加载失败<br>请通过 HTTP 服务访问（如 npx serve / python -m http.server）</div>';
+  console.error(e);
+});
+
+function initYearSel(){
+  var sel = $('yearSel');
+  DATA.years.forEach(function(y){
+    var o = document.createElement('option');
+    o.value = y.year; o.textContent = y.year + ' 年';
+    sel.appendChild(o);
+  });
+  // 默认选中最新年份
+  sel.value = DATA.years[DATA.years.length - 1].year;
+  sel.addEventListener('change', function(){
+    curDate = null;
+    renderMenu();
+    autoSelectLatest();
+  });
+  renderMenu();
+  autoSelectLatest();
+}
+/* ========== 左侧菜单 ========== */
+function findYear(y){ for(var i=0;i<DATA.years.length;i++){ if(DATA.years[i].year===y) return DATA.years[i]; } return null; }
+function findDay(yearObj, date){
+  for(var i=0;i<yearObj.months.length;i++){
+    var mo = yearObj.months[i];
+    for(var j=0;j<mo.days.length;j++){ if(mo.days[j].date===date) return mo.days[j]; }
+  }
+  return null;
+}
+
+function renderMenu(){
+  curYear = $('yearSel').value;
+  var y = findYear(curYear);
+  var box = $('menu');
+  box.innerHTML = '';
+  if(!y || !y.months.length){ box.innerHTML = '<div class="empty">该年份暂无报告</div>'; return; }
+  var latestMonth = y.months[y.months.length - 1].month;   // 最新月份
+  y.months.forEach(function(mo){
+    var m = document.createElement('div');
+    m.className = 'month';
+    var head = document.createElement('button');
+    head.className = 'month-head';
+    head.innerHTML = '<span>' + mo.month + ' 月</span><span class="cnt">' + mo.days.length + ' 天</span><span class="arrow">▶</span>';
+    var days = document.createElement('div');
+    days.className = 'days';
+    mo.days.forEach(function(d){
+      var btn = document.createElement('button');
+      btn.className = 'day';
+      btn.dataset.date = d.date;
+      btn.innerHTML = '<span class="dot"></span><span>' + d.date.slice(5) + '</span><span class="n">' + d.reports.length + '份</span>';
+      btn.addEventListener('click', function(){ selectDate(d.date); });
+      days.appendChild(btn);
+    });
+    head.addEventListener('click', function(){
+      var open = m.classList.toggle('open');
+      head.querySelector('.arrow').textContent = open ? '▼' : '▶';
+    });
+    m.appendChild(head); m.appendChild(days);
+    box.appendChild(m);
+    if(mo.month === latestMonth) m.classList.add('open');
+  });
+  highlightActive();
+}
+
+function getLatestMonth(y){
+  return y.months[y.months.length - 1].month;
+}
+
+function selectDate(date){
+  curDate = date;
+  if(mode==='split'){ syncSplitFromMenu(date); }
+  else { renderSingle(); }
+  highlightActive();
+  // 自动展开所在月份
+  var y = findYear(curYear);
+  var mm = date.slice(5,7);
+  var months = document.querySelectorAll('.month');
+  months.forEach(function(m){
+    var h = m.querySelector('.month-head span');
+    var open = h.textContent.trim().indexOf(mm + ' 月') === 0;
+    if(open){ m.classList.add('open'); m.querySelector('.arrow').textContent='▼'; }
+  });
+}
+
+function highlightActive(){
+  document.querySelectorAll('.day').forEach(function(b){
+    b.classList.toggle('active', b.dataset.date === curDate);
+  });
+}
+
+function autoSelectLatest(){
+  var y = findYear(curYear);
+  if(!y || !y.months.length) return;
+  var lastM = y.months[y.months.length-1];
+  var lastD = lastM.days[lastM.days.length-1];
+  curDate = lastD.date;
+  renderMenu();
+  renderSingle();
+  highlightActive();
+  // 展开最新月份
+  document.querySelectorAll('.month').forEach(function(m){
+    var h = m.querySelector('.month-head span');
+    if(h.textContent.trim().indexOf(lastM.month + ' 月') === 0){ m.classList.add('open'); m.querySelector('.arrow').textContent='▼'; }
+  });
+}
+
+/* ========== 单屏 ========== */
+function renderSingle(){
+  var y = findYear(curYear);
+  var day = curDate ? findDay(y, curDate) : null;
+  $('singleLabel').textContent = curDate || '报告';
+  if(!day){
+    $('curLabel').textContent = curDate || '请选择日期';
+    $('tabs').innerHTML = '';
+    $('singleFrame').src = 'about:blank';
+    return;
+  }
+  $('curLabel').textContent = curDate + ' · ' + day.reports.length + ' 份报告';
+  // 渲染 tabs
+  var tabs = $('tabs');
+  tabs.innerHTML = '';
+  day.reports.forEach(function(r, idx){
+    var t = document.createElement('button');
+    t.className = 'tab' + (idx===0 ? ' active' : '');
+    t.textContent = (r.style ? '[' + r.style + '] ' : '') + r.title;
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      $('singleFrame').src = enc(r.file);
+      $('singleLabel').textContent = curDate + ' · ' + r.title;
+    });
+    tabs.appendChild(t);
+  });
+  $('singleFrame').src = enc(day.reports[0].file);
+}
+
+/* ========== 分屏对比 ========== */
+function enterSplit(){
+  mode = 'split';
+  $('splitBtn').classList.add('hidden');
+  $('singleBtn').classList.remove('hidden');
+  $('toolbar').classList.add('hidden');
+  var stage = $('stage');
+  stage.innerHTML = '';
+  // 左面板
+  var L = mkPanel('左 · 报告A');
+  var R = mkPanel('右 · 报告B');
+  stage.appendChild(L.wrap); stage.appendChild(R.wrap);
+  // 默认：左=当前选中报告，右=同日期第二份（或上一份）
+  var y = findYear(curYear);
+  var day = curDate ? findDay(y, curDate) : null;
+  if(day && day.reports.length){
+    L.sel.value = day.reports[0].file;
+    R.sel.value = day.reports.length>1 ? day.reports[1].file : day.reports[0].file;
+  }
+  fillPanelOpts(L); fillPanelOpts(R);
+  loadFrame(L, L.sel.value);
+  loadFrame(R, R.sel.value);
+  renderPanelLabels();
+}
+
+function mkPanel(name){
+  var wrap = document.createElement('div');
+  wrap.className = 'frame-wrap';
+  var bar = document.createElement('div');
+  bar.className = 'panel-bar';
+  var lab = document.createElement('span');
+  lab.className = 'p-label'; lab.textContent = name;
+  var sel = document.createElement('select');
+  bar.appendChild(lab); bar.appendChild(sel);
+  var ifr = document.createElement('iframe');
+  ifr.src = 'about:blank';
+  wrap.appendChild(bar); wrap.appendChild(ifr);
+  sel.addEventListener('change', function(){
+    loadFrame({sel:sel,ifr:ifr,lab:lab}, sel.value);
+  });
+  return {wrap:wrap, bar:bar, lab:lab, sel:sel, ifr:ifr};
+}
+
+/* 填充面板下拉：列出全部日期的全部报告 */
+function fillPanelOpts(p){
+  p.sel.innerHTML = '';
+  DATA.years.forEach(function(y){
+    if(curYear && y.year !== curYear) return;   // 只列当前年份
+    y.months.forEach(function(mo){
+      mo.days.forEach(function(d){
+        d.reports.forEach(function(r){
+          var o = document.createElement('option');
+          o.value = r.file;
+          o.textContent = d.date + ' · ' + (r.style ? '['+r.style+'] ' : '') + r.title;
+          p.sel.appendChild(o);
+        });
+      });
+    });
+  });
+}
+
+function loadFrame(p, file){
+  p.ifr.src = enc(file);
+  var txt = p.sel.options[p.sel.selectedIndex] ? p.sel.options[p.sel.selectedIndex].textContent : '';
+  p.lab.textContent = txt || '报告';
+}
+
+function syncSplitFromMenu(date){
+  // 点击左侧日期时：同步左侧面板为当日第一份，右侧保持不动
+  var y = findYear(curYear);
+  var day = findDay(y, date);
+  if(!day || !day.reports.length) return;
+  var panels = document.querySelectorAll('.frame-wrap .panel-bar select');
+  if(panels.length){
+    panels[0].value = day.reports[0].file;
+    var p0 = panels[0].closest('.frame-wrap');
+    loadFrame({sel:panels[0], ifr:p0.querySelector('iframe'), lab:p0.querySelector('.p-label')}, day.reports[0].file);
+  }
+}
+
+function renderPanelLabels(){
+  document.querySelectorAll('.frame-wrap').forEach(function(w){
+    var sel = w.querySelector('select');
+    var lab = w.querySelector('.p-label');
+    var txt = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '';
+    lab.textContent = txt || lab.textContent;
+  });
+}
+
+function exitSplit(){
+  mode = 'single';
+  $('splitBtn').classList.remove('hidden');
+  $('singleBtn').classList.add('hidden');
+  $('toolbar').classList.remove('hidden');
+  var stage = $('stage');
+  stage.innerHTML = '';
+  stage.appendChild(buildSingleWrap());
+  renderSingle();
+}
+
+function buildSingleWrap(){
+  var wrap = document.createElement('div');
+  wrap.className = 'frame-wrap';
+  wrap.id = 'singleWrap';
+  var bar = document.createElement('div');
+  bar.className = 'panel-bar';
+  var lab = document.createElement('span');
+  lab.className = 'p-label'; lab.id = 'singleLabel'; lab.textContent = '报告';
+  bar.appendChild(lab);
+  var ifr = document.createElement('iframe');
+  ifr.id = 'singleFrame'; ifr.src = 'about:blank';
+  wrap.appendChild(bar); wrap.appendChild(ifr);
+  return wrap;
+}
+
+/* ========== 事件 ========== */
+$('splitBtn').addEventListener('click', enterSplit);
+$('singleBtn').addEventListener('click', exitSplit);
+
+/* 初始进入单屏 */
+(function(){
+  var stage = $('stage');
+  stage.innerHTML = '';
+  stage.appendChild(buildSingleWrap());
+})();
+</script>
+</body>
+</html>

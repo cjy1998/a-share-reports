@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股三维一体复盘 · 2026-08-12</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root{
+  --red:#dc2626; --green:#16a34a; --accent:#1e3a5f; --accent2:#1e40af;
+  --bg:#f7f8fa; --card:#ffffff; --line:#e5e7eb; --text:#1f2937; --muted:#6b7280;
+  --up-bg:#fef2f2; --down-bg:#f0fdf4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:24px 16px;}
+.wrap{max-width:1080px;margin:0 auto;}
+header{background:linear-gradient(135deg,#1e3a5f,#1e40af);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:20px;}
+header h1{font-size:26px;font-weight:700;letter-spacing:1px;}
+header .sub{margin-top:6px;font-size:14px;opacity:.85;}
+header .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:3px 14px;font-size:12.5px;margin-top:12px;margin-right:8px;}
+.tldr{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent2);border-radius:12px;padding:22px 26px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.tldr h2{font-size:17px;color:var(--accent2);margin-bottom:10px;}
+.tldr .verdict{font-size:16.5px;font-weight:700;color:var(--accent);margin-bottom:12px;}
+.tldr .kv{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13.5px;color:var(--muted);margin-bottom:12px;}
+.tldr .kv b{color:var(--text);font-size:15px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+@media(max-width:820px){.grid3{grid-template-columns:1fr;}}
+.dim{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
+.dim .d-title{font-size:13px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;}
+.dim .d-name{font-size:19px;font-weight:700;margin-bottom:4px;}
+.dim .d-score{font-size:15px;font-weight:700;margin-bottom:10px;padding:4px 10px;border-radius:8px;display:inline-block;}
+.s1{color:#b91c1c;background:var(--up-bg);}
+.s2{color:#15803d;background:var(--down-bg);}
+.s3{color:#92400e;background:#fffbeb;}
+.dim ul{list-style:none;font-size:13.5px;color:var(--text);}
+.dim ul li{padding:3px 0;border-bottom:1px dashed #f0f1f3;}
+.dim ul li:last-child{border-bottom:none;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.card h2{font-size:19px;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.card h2 .no{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.card .lead{font-size:15px;font-weight:600;color:var(--text);margin:10px 0 8px;padding-left:10px;border-left:3px solid var(--accent2);}
+.card .lead.good{border-color:var(--red);}
+.card .lead.warn{border-color:var(--green);}
+.card .lead.mid{border-color:#d97706;}
+.card p{font-size:14px;margin-bottom:8px;color:#374151;}
+.card p b{color:var(--text);}
+.chart{width:100%;height:340px;margin:14px 0 4px;}
+.chart.small{height:300px;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;}
+th{background:#f3f4f6;color:#374151;font-weight:600;text-align:left;padding:8px 10px;border-bottom:2px solid var(--line);}
+td{padding:8px 10px;border-bottom:1px solid #f0f1f3;}
+tr:hover td{background:#fafbfc;}
+.up{color:var(--red);font-weight:600;}
+.down{color:var(--green);font-weight:600;}
+.flat{color:#6b7280;}
+.note{font-size:12px;color:var(--muted);margin-top:6px;}
+.badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;font-weight:600;}
+.b-p0{background:#fee2e2;color:#b91c1c;}
+.b-p1{background:#fef3c7;color:#92400e;}
+.b-p2{background:#e0e7ff;color:#3730a3;}
+.b-p3{background:#e5e7eb;color:#4b5563;}
+.ladder{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.lb{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 14px;text-align:center;min-width:88px;}
+.lb .h{font-size:13px;font-weight:700;color:var(--accent2);}
+.lb .n{font-size:12.5px;margin-top:2px;}
+.lb .t{font-size:11px;color:var(--muted);margin-top:2px;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px;}
+@media(max-width:820px){.steps{grid-template-columns:1fr;}}
+.step{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+.step .t{font-size:14px;font-weight:700;margin-bottom:8px;}
+.step .t .tag2{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;font-size:11.5px;margin-right:6px;}
+.step ul{list-style:none;font-size:13px;color:#374151;}
+.step ul li{padding:3px 0;}
+.watch{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:820px){.watch{grid-template-columns:1fr;}}
+.w-item{background:#f8fafc;border-radius:10px;padding:12px 14px;font-size:13.5px;border:1px solid var(--line);}
+.w-item b{color:var(--accent2);}
+.footer{margin-top:26px;padding:18px 22px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;font-size:13px;color:#9a3412;line-height:1.8;}
+@media(max-width:820px){.wrap{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>A股每日复盘 · 三维一体看盘</h1>
+  <div class="sub">2026年8月12日（周三）收盘 · 技术面三维分析：风险面 / 进攻面 / 情绪面</div>
+  <div>
+    <span class="tag">上证 3946.68 (+0.32%)</span>
+    <span class="tag">深成 14414.43 (+1.09%)</span>
+    <span class="tag">创业板 3602.08 (+1.49%)</span>
+    <span class="tag">两市成交 2.15 万亿</span>
+    <span class="tag">涨停 97 · 跌停 0</span>
+  </div>
+</header>
+
+<!-- 首屏结论卡 -->
+<div class="tldr">
+  <h2>📌 首屏结论</h2>
+  <div class="verdict">当前阶段判断：指数缩量震荡修复、尚未转强，小盘进攻有余而大盘上方三重均线压制——「可谨慎偏积极」，等放量确认而非提前押注。</div>
+  <div class="kv">
+    <span>温度：<b>偏高</b>（74% 红盘）</span>
+    <span>涨停：<b class="up">97</b> / 跌停：<b class="up">0</b></span>
+    <span>量能：<b>2.15万亿</b>（5日连缩）</span>
+    <span>连板高标：<b>百花医药 7连板</b></span>
+    <span>风格：<b>小盘 &gt; 大盘</b></span>
+  </div>
+  <table>
+    <tr><th>条件</th><th>操作框架</th><th>风险控制</th></tr>
+    <tr><td>放量（重回 2.5 万亿）站稳 3958–3970</td><td>第 2 档趋势跟进，沿主线加仓</td><td>缩量冲高即降级，不追</td></tr>
+    <tr><td>回踩 3930–3937 缩量止跌 + 底分型</td><td>第 1 档左侧试探，轻仓</td><td>跌破 3900 强支撑则止损离场</td></tr>
+    <tr><td>突破 4000 / 4034（放量）</td><td>第 3 档突破加仓</td><td>假突破（次日收回）减仓</td></tr>
+  </table>
+</div>
+
+<!-- 三维总览 -->
+<div class="grid3">
+  <div class="dim">
+    <div class="d-title">维度一 · 风险面</div>
+    <div class="d-name">上证指数</div>
+    <div class="d-score s1">宜谨慎（中性偏多）</div>
+    <ul>
+      <li>收 3946.68（+0.32%），站上 5/10/20 日线</li>
+      <li>60 日线 3992 / 年线 3970 压制上方</li>
+      <li>MACD 零下金叉，KDJ J 值 98 超买</li>
+      <li>连续 5 日缩量，收敛三角待变盘</li>
+    </ul>
+  </div>
+  <div class="dim">
+    <div class="d-title">维度二 · 进攻面</div>
+    <div class="d-name">国证2000</div>
+    <div class="d-score s2">可进攻（短线偏热）</div>
+    <ul>
+      <li>收 10145.08（+1.41%），近 8 日强反弹</li>
+      <li>收复年线，KDJ J=108 严重超买</li>
+      <li>10 日 +10.95%，弹性远超沪深300</li>
+      <li>估值近一年 5–6% 低分位提供安全垫</li>
+    </ul>
+  </div>
+  <div class="dim">
+    <div class="d-title">维度三 · 情绪面</div>
+    <div class="d-name">全A市场</div>
+    <div class="d-score s3">偏热（存量博弈）</div>
+    <ul>
+      <li>上涨 4128 家（74%），跌停 0</li>
+      <li>涨停 97 家、封板率约 88%</li>
+      <li>连板晋级率 56.25%，短线情绪高</li>
+      <li>成交连续缩量，增量资金未进场</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 维度一：风险面 -->
+<div class="card">
+  <h2><span class="no">1</span>风险面 · 上证指数：缩量小阳，年线下方蓄势</h2>
+  <div class="lead warn">一句话定性：指数站上短期均线、MACD 金叉，但上方 60 日线/年线双重压制，量能 5 连缩，属于「缩量反弹的震荡修复」——宜谨慎偏积极。</div>
+  <p><b>K线形态</b>：低开探至 3927 企稳回升，收带上影光脚小阳（上影示 3950 上方抛压）。8/11 小阴 + 8/12 小阳实体重叠，呈「孕线」雏形；近期高点下移、低点上移，收敛三角变盘窗口临近。</p>
+  <div class="chart" id="chartKline"></div>
+  <p class="note">上证指数近 15 个交易日收盘价与 MA5 / MA20 走势（数据时点：2026-08-12 收盘）</p>
+
+  <div class="lead mid">均线站位：短多长空，三重压制悬顶</div>
+  <table>
+    <tr><th>均线</th><th>位置</th><th>状态</th></tr>
+    <tr><td>MA5 / MA10 / MA20</td><td>3937.55 / 3883.51 / 3860.02</td><td class="up">现价全部站上（短线支撑有效）</td></tr>
+    <tr><td>MA60 / MA120</td><td>3992.24 / 4028.70</td><td class="down">未站上，上方压制</td></tr>
+    <tr><td>MA250（年线）</td><td>3970.16</td><td class="down">核心压力，现价距年线仅 24 点</td></tr>
+  </table>
+
+  <div class="lead mid">指标状态：零下金叉修复，短线超买</div>
+  <table>
+    <tr><th>指标</th><th>数值</th><th>解读</th></tr>
+    <tr><td>MACD</td><td>DIF -9.87 / DEA -31.67 / 柱 +43.6</td><td class="up">零轴下方金叉，弱势修复性质，未确认转强</td></tr>
+    <tr><td>KDJ</td><td>K 87.1 / D 81.4 / J 98.5</td><td class="down">高位金叉、J 值近 100 超买，短线有回调压力</td></tr>
+    <tr><td>BOLL</td><td>上轨 3972 / 中轨 3860 / 下轨 3748</td><td class="mid">现价贴近上轨，处上行通道上沿</td></tr>
+    <tr><td>量能</td><td>9861 亿，量比 0.89</td><td class="down">连续 5 日缩量（2.52→2.32→2.15 万亿）</td></tr>
+  </table>
+  <p><b>量能是核心信号</b>：缩量上涨 = 惜售、抛压枯竭，但缺乏增量资金，做多动能薄弱、持续性有限。突破 3950–3970 区域的关键是量能能否放大至 2.5 万亿上方；若缩量跌破 3937，短期调整延续，需防 3983–3985 缺口 + 4034 左肩构成的<span class="down">头肩顶风险</span>。</p>
+  <p><b>关键点位</b>：支撑 3930–3937（5日线区）/ 3918 / 强支撑 3900；压力 3958–3970（年线·60日线密集区）/ 4000。</p>
+</div>
+
+<!-- 维度二：进攻面 -->
+<div class="card">
+  <h2><span class="no">2</span>进攻面 · 国证2000：小盘领跑，超买勿追高</h2>
+  <div class="lead good">一句话定性：国证2000 走强 → 可保持进攻姿态，但 J 值 108 严重超买，追高风险大，宜等回踩。</div>
+  <p><b>当日表现</b>：收 10145.08（+1.41%），高开后单边上行收近全天高点，短期均线多头排列，收复年线（10230 附近）上方。自 7/21 低点 8571 反弹约 <b>+18.4%</b>，量价配合。</p>
+  <p><b>风格对比</b>：当日「市值越小、弹性越大」——国证2000 (+1.41%) &gt; 中证1000 (+1.24%) &gt; 中证500 (+0.98%) &gt; 沪深300 (+0.58%) &gt; 上证50 (+0.29%)；近 10 日国证2000 大涨 10.95%，小盘风格强力反弹领先。</p>
+  <div class="chart" id="chartStyle"></div>
+  <p class="note">主要指数当日涨跌幅（%）——成长/小盘显著强于权重（数据时点：2026-08-12 收盘）</p>
+
+  <div class="lead mid">技术过热信号：</div>
+  <table>
+    <tr><th>指标</th><th>数值</th><th>解读</th></tr>
+    <tr><td>MACD</td><td>DIF -88.5 / DEA -257.7 / 柱 +338.6</td><td class="up">零下金叉、红柱放大，动能改善</td></tr>
+    <tr><td>KDJ</td><td>K 94.7 / D 87.9 / J 108.4</td><td class="down">J 值&gt;100 严重超买，短线过热</td></tr>
+    <tr><td>RSI(6)</td><td>75.4</td><td class="mid">接近超买区</td></tr>
+    <tr><td>BOLL</td><td>上轨 10247</td><td class="mid">现价触及布林上轨</td></tr>
+  </table>
+  <p><b>结构提示</b>：中期看价格仍在 60 日线（10482）/ 120 日线（10646）下方，反弹未扭转中期下降趋势，10230–10480 构成上方压力区。估值处于近一年约 5–6% 历史低分位，为超跌反弹提供安全垫。<b>进攻方向可看多，但短线过热意味着不宜追涨，等回踩 10000–9990（5日线）企稳再考虑</b>。</p>
+</div>
+
+<!-- 维度三：情绪面 -->
+<div class="card">
+  <h2><span class="no">3</span>情绪面 · 全A：普涨但缩量，温度偏高参与度降温</h2>
+  <div class="lead mid">一句话定性：涨停 97 / 跌停 0、74% 红盘，情绪温度偏高；但成交 5 连缩说明是存量资金博弈，普涨的持续性存疑。</div>
+  <p><b>温度定位</b>：上涨 4128 家（74%）、下跌 1280 家、平盘 135 家；涨停 97 家、跌停 0 家、炸板约 13 家，封板率约 88%，短线赚钱效应显著。融资余额 6 日连增（26295.92 亿，+0.05%），但杠杆做多情绪一般。</p>
+  <div class="chart small" id="chartDist"></div>
+  <p class="note">沪深 A 股涨跌幅区间分布（家数）——上涨段明显厚实，下跌段极度稀薄（数据时点：2026-08-12 收盘）</p>
+
+  <div class="lead good">连板梯队：高标 7 板，情绪结构健康</div>
+  <div class="ladder">
+    <div class="lb"><div class="h">7连板</div><div class="n">百花医药</div><div class="t">医药/CXO</div></div>
+    <div class="lb"><div class="h">5连板</div><div class="n">开开实业</div><div class="t">医药商业</div></div>
+    <div class="lb"><div class="h">4连板</div><div class="n">秦安股份</div><div class="t">人形机器人</div></div>
+    <div class="lb"><div class="h">3连板 ×7</div><div class="n">蓝盾光电·同力天启·华东数控<br>京投发展·一鸣食品·皇氏集团·北京文化</div><div class="t">光通信/算电/机器人/地产/消费/影视</div></div>
+    <div class="lb"><div class="h">2连板 ×7</div><div class="n">巨轮智能·宝鹰股份·鸿博股份<br>香江控股·亚泰集团·城地香江·长城科技</div><div class="t">机器人/地产/算力</div></div>
+  </div>
+  <p>反包趋势股：传智教育 13天9板、宝鼎科技 9天7板、风范股份 8天6板、通宇通讯 8天5板、江钨装备 7天4板。<b>连板晋级率 56.25%、2进3 近 60%</b>，短线情绪维持高热。</p>
+  <p class="note">风险提示：爱丽家居仍停牌核查，若再有个别高位股停牌，投机小票情绪或受冲击；开开实业 5进6 承接力度影响中位股群体。</p>
+</div>
+
+<!-- 主线面 -->
+<div class="card">
+  <h2><span class="no">4</span>主线面 · 板块共振：科技与地产双线并行</h2>
+  <div class="lead good">主线判断：光通信/CPO 是当日最强主线（海外映射 + 政策催化 + 资金聚焦三重共振），房地产、大消费为低位修复补充线；油气/煤炭/电力为资金流出方向。</div>
+  <div class="chart small" id="chartSector"></div>
+  <p class="note">行业板块当日涨幅 TOP6（数据时点：2026-08-12 收盘）</p>
+
+  <table>
+    <tr><th>级别</th><th>方向</th><th>核心逻辑</th><th>代表标的</th></tr>
+    <tr><td><span class="badge b-p0">P0 核心主线</span></td><td>光通信 / CPO / 光纤</td><td>CoreWeave 财报超预期、Lumentum 财报、上海智算集群规划（2030 年 4 万亿）、源杰科技 42 亿扩产光芯片</td><td>炬光科技、长进光子、永鼎股份、通鼎互联、蓝盾光电（3连板）</td></tr>
+    <tr><td><span class="badge b-p0">P0 核心主线</span></td><td>算力硬件 / 芯片</td><td>英伟达联合华尔街 5000 亿美元 AI 基建融资、阿里云数据中心产能翻倍</td><td>城地香江、鸿博股份（2连板）、云赛智联</td></tr>
+    <tr><td><span class="badge b-p1">P1 补充主线</span></td><td>房地产 / 地产链</td><td>北京优化限购+公积金政策、金九银十旺季预期</td><td>荣盛发展、城建发展、滨江集团、京投发展（3连板）</td></tr>
+    <tr><td><span class="badge b-p1">P1 补充主线</span></td><td>大消费</td><td>扩大消费"十五五"规划（2030 社零 60 万亿）、7 月社零预期</td><td>一鸣食品（12天8板）、今世缘、好想你</td></tr>
+    <tr><td><span class="badge b-p2">P2 观察</span></td><td>医药 / 机器人 / 影视</td><td>上海生物医药政策、人形机器人出货同比近 3 倍、暑期档票房 86 亿</td><td>百花医药（7板）、秦安股份（4板）、北京文化（3板）</td></tr>
+    <tr><td><span class="badge b-p3">P3 回避</span></td><td>油气 / 煤炭 / 电力</td><td>美伊局势扰动油价但周期资金流出，防御方向承压</td><td>首华燃气、新大洲A、淮北矿业</td></tr>
+  </table>
+  <p><b>资金视角</b>：芯片概念主力净流入 340.35 亿（11 股涨停）、CPO 净流入 202.54 亿（6 股涨停）、人民币贬值受益 194.49 亿；通信行业主力净流入居首，医药净流出居首。资金从高股息防御板块流出、涌入超跌成长的「高低切换」特征显著。</p>
+</div>
+
+<!-- 买点推演 -->
+<div class="card">
+  <h2><span class="no">5</span>买点推演 · 三档建仓参考</h2>
+  <div class="lead mid">框架说明：不预测、只应对——每一档都对应明确的确认信号与止损条件，等信号确认而非提前押注。</div>
+  <div class="steps">
+    <div class="step">
+      <div class="t"><span class="tag2">第 1 档</span>左侧试探</div>
+      <ul>
+        <li>信号：回踩 3930–3937 缩量止跌 + 底分型</li>
+        <li>对象：光通信/地产主线低位标的</li>
+        <li>仓位：轻仓试探，不重仓</li>
+        <li>止损：跌破 3900 强支撑离场</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="t"><span class="tag2">第 2 档</span>趋势跟进</div>
+      <ul>
+        <li>信号：放量（2.5万亿+）收复年线 3970，MACD 红柱放大</li>
+        <li>对象：主线龙头 + 容量中军</li>
+        <li>仓位：中等仓位顺势加</li>
+        <li>止损：缩量回落失守 3950 降级</li>
+      </ul>
+    </div>
+    <div class="step">
+      <div class="t"><span class="tag2">第 3 档</span>突破加仓</div>
+      <ul>
+        <li>信号：放量突破 4000 / 4034 前高区</li>
+        <li>对象：趋势最强主线</li>
+        <li>仓位：加至计划上限</li>
+        <li>止损：假突破次日收回即减</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">当前量能 2.15 万亿不足 2.5 万亿，按纪律第 1 档可做、第 2 档需等放量确认——「宁可错过机会，也不做无把握的决策」。</p>
+</div>
+
+<!-- 龙虎榜博弈 -->
+<div class="card">
+  <h2><span class="no">6</span>龙虎榜博弈 · 机构收敛，游资扎堆宏桥控股</h2>
+  <div class="lead mid">一句话：机构席位整体净卖出约 4.77 亿、活跃度明显下降；一线游资聚焦有色·铝（宏桥控股）与金融科技（威士顿）。</div>
+  <table>
+    <tr><th>类型</th><th>净买入方向</th><th>净卖出方向</th><th>要点</th></tr>
+    <tr><td>机构席位</td><td class="up">联瑞新材 +1.31亿<br>万邦医药 +3727万<br>宏桥控股 +3074万</td><td class="down">通宇通讯 -1.01亿<br>立新能源 -6425万<br>天娱数科 -5261万</td><td>机构整体净卖出 4.77 亿；通宇通讯 8天5板 但机构高位兑现</td></tr>
+    <tr><td>一线游资</td><td class="up">宏桥控股：3家游资合计 3.69亿<br>（国联民生宁波 1.73亿、广发后海 1.40亿）</td><td class="down">知春路 -2.07亿（太极实业）</td><td>宏桥控股获游资+北向+机构三方抢筹，净流入 4.31 亿居全市场之首</td></tr>
+    <tr><td>北向资金</td><td class="up">宏桥控股 +7381万</td><td class="down">立新能源 -8270万</td><td>与机构同买宏桥控股/联瑞新材，同卖通宇通讯/天娱数科</td></tr>
+  </table>
+  <p><b>博弈解读</b>：机构对 8天5板 的通宇通讯大幅兑现（净卖出 1.01 亿）提示高位股分歧加大；太极实业遭知名游资净卖出 2.07 亿、全市场净流出 3.2 亿居首，需回避。资金共识方向集中在光通信材料（联瑞新材）与低位有色（宏桥控股）。</p>
+</div>
+
+<!-- 后续关注 -->
+<div class="card">
+  <h2><span class="no">7</span>后续关注 · 6 个关键观察维度</h2>
+  <div class="watch">
+    <div class="w-item"><b>① 量能能否回补 2.5 万亿</b>——放量突破 3950–3970 则反弹升级；持续缩量则上行空间受限，普涨难持续。</div>
+    <div class="w-item"><b>② 年线 3970 争夺</b>——有效站上年线 + 回踩不破 = 中期趋势修复确认；反复受阻则维持震荡。</div>
+    <div class="w-item"><b>③ 头肩顶风险</b>——若 5 日线失守且跌破 3918，短期趋势转弱，右肩构筑风险抬升。</div>
+    <div class="w-item"><b>④ 光通信主线持续性</b>——龙头（炬光科技/天孚通信）能否延续、跟风是否批量跟随，决定主线健康度。</div>
+    <div class="w-item"><b>⑤ 小盘过热回调</b>——国证2000 J 值&gt;100，若高位放量滞涨，警惕中小盘短线调整拖累情绪。</div>
+    <div class="w-item"><b>⑥ 高位股监管扰动</b>——爱丽家居停牌核查后，投机小票情绪是否受冲击；开开实业 5进6 承接。</div>
+  </div>
+
+  <h2 style="margin-top:22px;"><span class="no">8</span>次日（8/13）开盘关注清单</h2>
+  <div class="watch">
+    <div class="w-item"><b>哪些方向必须强于旧主线</b>：光通信/CPO 开盘强度，决定科技主线能否续写；地产链回踩能否承接。</div>
+    <div class="w-item"><b>哪些容量票不能破位</b>：中际旭创、天孚通信、生益科技等算力容量票，破位则主线退潮。</div>
+    <div class="w-item"><b>哪些高位票不能炸板</b>：百花医药（7板）、秦安股份（4板）、开开实业（5板）竞价与承接。</div>
+    <div class="w-item"><b>哪些信号代表退潮</b>：成交跌破 2 万亿、涨停家数降至 50 以下、炸板率超 40%、跌停家数回升。</div>
+  </div>
+</div>
+
+<div class="footer">
+  <b>⚠️ 风险提示</b>：以上分析基于公开数据（指数行情/涨跌分布/技术指标/K线/板块/连板/龙虎榜，数据时点 2026-08-12 收盘），不构成投资建议。当前处于缩量震荡修复阶段，市场热点轮动快、板块持续性弱，追高风险大；连板个股普遍存在股价偏离基本面的非理性炒作风险，部分已触发异常波动公告或停牌核查。投资者应结合个人风险承受能力独立判断，审慎决策。<br><br>
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+// 图表初始化工具
+function init(id){ return echarts.init(document.getElementById(id)); }
+var UP='#dc2626', DOWN='#16a34a', ACC='#1e3a5f', ACC2='#1e40af', GRAY='#9ca3af';
+
+/* 图1：上证指数近15日收盘 + MA5/MA20 */
+(function(){
+  var dates=['07-23','07-24','07-27','07-28','07-29','07-30','07-31','08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12'];
+  var closes=[3876.78,3814.20,3858.25,3813.31,3828.47,3804.69,3832.26,3809.66,3822.28,3878.43,3900.35,3940.04,3966.59,3934.09,3946.68];
+  function ma(n){
+    var out=[];
+    for(var i=0;i<closes.length;i++){
+      if(i<n-1){ out.push(null); continue; }
+      var s=0; for(var j=i-n+1;j<=i;j++){ s+=closes[j]; }
+      out.push(+(s/n).toFixed(2));
+    }
+    return out;
+  }
+  init('chartKline').setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis'},
+    legend:{data:['收盘','MA5','MA20'],top:0,textStyle:{color:'#374151'}},
+    grid:{left:50,right:20,top:34,bottom:30},
+    xAxis:{type:'category',data:dates,axisLine:{lineStyle:{color:'#d1d5db'}},axisLabel:{color:'#6b7280'}},
+    yAxis:{type:'value',scale:true,splitLine:{lineStyle:{color:'#f0f1f3'}},axisLabel:{color:'#6b7280'}},
+    series:[
+      {name:'收盘',type:'line',data:closes,smooth:true,lineStyle:{width:2,color:ACC2},itemStyle:{color:ACC2},symbolSize:5},
+      {name:'MA5',type:'line',data:ma(5),smooth:true,lineStyle:{width:1.5,color:'#f59e0b'},itemStyle:{color:'#f59e0b'},symbol:'none'},
+      {name:'MA20',type:'line',data:ma(20),smooth:true,lineStyle:{width:1.5,color:GRAY},itemStyle:{color:GRAY},symbol:'none'}
+    ]
+  });
+})();
+
+/* 图2：指数风格对比（当日涨跌幅%） */
+(function(){
+  var data=[
+    {name:'科创50',v:1.61},{name:'创业板指',v:1.49},{name:'国证2000',v:1.41},
+    {name:'中证1000',v:1.24},{name:'深证成指',v:1.09},{name:'中证500',v:0.98},
+    {name:'沪深300',v:0.58},{name:'上证指数',v:0.32},{name:'上证50',v:0.29}
+  ];
+  init('chartStyle').setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){return p[0].name+'：+'+p[0].value+'%';}},
+    grid:{left:100,right:50,top:10,bottom:30},
+    xAxis:{type:'value',axisLabel:{color:'#6b7280',formatter:'{value}%'},splitLine:{lineStyle:{color:'#f0f1f3'}}},
+    yAxis:{type:'category',data:data.map(function(d){return d.name;}),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#374151'}},
+    series:[{
+      type:'bar',data:data.map(function(d){return d.v;}),
+      barWidth:14,
+      itemStyle:{color:function(p){return p.value>=1?UP:'#f87171';},borderRadius:[0,4,4,0]},
+      label:{show:true,position:'right',formatter:'{c}%',color:'#374151'}
+    }]
+  });
+})();
+
+/* 图3：涨跌分布（家数） */
+(function(){
+  var cats=['涨停','>7%','5~7%','2~5%','0~2%','平盘','0~-2%','-2~-5%','-5~-7%','<-7%','跌停'];
+  var vals=[97,71,125,973,2862,135,1093,172,10,5,0];
+  var colors=[UP,UP,UP,UP,'#f87171',GRAY,'#4ade80',DOWN,DOWN,DOWN,DOWN];
+  init('chartDist').setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+    grid:{left:50,right:30,top:10,bottom:30},
+    xAxis:{type:'category',data:cats,axisLabel:{color:'#6b7280',interval:0,rotate:0,fontSize:11},axisLine:{lineStyle:{color:'#d1d5db'}}},
+    yAxis:{type:'value',splitLine:{lineStyle:{color:'#f0f1f3'}},axisLabel:{color:'#6b7280'}},
+    series:[{type:'bar',data:vals.map(function(v,i){return {value:v,itemStyle:{color:colors[i]}};}),barWidth:22,label:{show:true,position:'top',color:'#374151',fontSize:11}}]
+  });
+})();
+
+/* 图4：行业涨幅TOP6 */
+(function(){
+  var data=[
+    {name:'非金属材料',v:4.78},{name:'装修装饰',v:4.11},{name:'通信设备',v:3.84},
+    {name:'房地产开发',v:3.47},{name:'房地产服务',v:3.31},{name:'综合',v:3.09}
+  ];
+  init('chartSector').setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){return p[0].name+'：+'+p[0].value+'%';}},
+    grid:{left:110,right:50,top:10,bottom:30},
+    xAxis:{type:'value',axisLabel:{color:'#6b7280',formatter:'{value}%'},splitLine:{lineStyle:{color:'#f0f1f3'}}},
+    yAxis:{type:'category',data:data.map(function(d){return d.name;}),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#374151'}},
+    series:[{
+      type:'bar',data:data.map(function(d){return d.v;}),
+      barWidth:15,
+      itemStyle:{color:UP,borderRadius:[0,4,4,0]},
+      label:{show:true,position:'right',formatter:'{c}%',color:'#374151'}
+    }]
+  });
+})();
+
+window.addEventListener('resize',function(){
+  ['chartKline','chartStyle','chartDist','chartSector'].forEach(function(id){
+    var el=document.getElementById(id); if(el&&el._echarts_instance_){ echarts.getInstanceByDom(el).resize(); }
+  });
+});
+</script>
+</body>
+</html>
