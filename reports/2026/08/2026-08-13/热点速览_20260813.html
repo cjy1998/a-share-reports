@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-13 A股市场热点复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #fff7ed; --card: #fff; --text: #1c1917; --muted: #9a3412;
+    --border: #fed7aa; --accent: #c2410c; --red: #dc2626; --green: #16a34a;
+    --header-from: #9a3412; --header-to: #ea580c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.88; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 4px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .card .label { font-size: 0.8rem; color: var(--muted); }
+  .card .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 360px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f9fafb; color: var(--muted); font-weight: 500; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px; border-bottom: 1px solid var(--border); }
+  .sector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .sector-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .sector-card .name { font-weight: 600; margin-bottom: 4px; }
+  .note-box { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; font-size: 0.85rem; }
+  .stars { color: #d97706; letter-spacing: 1px; font-size: 0.8rem; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股市场热点复盘报告</h1>
+    <div class="meta">日期：2026-08-13（周四）· 含晚间业绩公告 / 涨价链监控</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日要点</h2>
+    <ul>
+      <li><b>指数放量冲高回落</b>：沪指 -0.50%（3926.96）、深成指 -0.87%、创业板 -0.45%，成交 2.55 万亿较上日放量约 4000 亿；午后日元急拉、日本加息预期升温引发跳水，超 4300 股下跌，赚钱效应约 20%。</li>
+      <li><b>医药 CRO 逆势领涨</b>：医疗服务 +2.41%、生物制品 +1.53%、中药 +0.83%，博济医药/万邦医药/陇神戎发 20cm 涨停；贵金属领跌（国际金价回调），传智教育跌停。</li>
+      <li><b>涨价链持续活跃</b>：覆铜板 6 月来涨超 45%、电子布 8 月环比 +17-18%、六氟化钨价格近翻倍，PCB/CCL/电子特气/MLCC 板块获资金聚焦。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、今日大盘概览</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val down">3926.96</div>
+      <div class="sub down">-0.50% · 成交 1.16 万亿</div>
+    </div>
+    <div class="card">
+      <div class="label">深证成指</div>
+      <div class="val down">14289.44</div>
+      <div class="sub down">-0.87% · 成交 1.39 万亿</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val down">3586.04</div>
+      <div class="sub down">-0.45% · 成交 6615 亿</div>
+    </div>
+  </div>
+  <div class="note-box">两市成交 <b>约 2.55 万亿元</b>（较上日放量约 4000 亿）；上涨 1143 家 / 下跌 4317 家，涨停 62 / 跌停 4。科创50 -1.11%、北证50 -1.62%。午后跳水主因：日元直线拉升、市场预期日本央行 9-10 月加息（7 月 PPI +7.2%），避险情绪升温。</div>
+
+  <h2 class="section">二、5日板块涨幅（TOP15）</h2>
+  <div class="chart-box"><div id="sector5dChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>板块</th><th>5日涨幅</th><th>今日涨幅</th><th>年初至今</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>医疗服务</td><td class="up">+14.74%</td><td class="up">+2.41%</td><td class="up">+40.78%</td></tr>
+      <tr><td>2</td><td>生物制品</td><td class="up">+9.88%</td><td class="up">+1.53%</td><td class="down">-3.83%</td></tr>
+      <tr><td>3</td><td>综合Ⅱ</td><td class="up">+5.52%</td><td class="up">+0.93%</td><td class="up">+11.58%</td></tr>
+      <tr><td>4</td><td>医疗器械</td><td class="up">+3.91%</td><td class="up">+0.78%</td><td class="down">-6.49%</td></tr>
+      <tr><td>5</td><td>中药Ⅱ</td><td class="up">+2.31%</td><td class="up">+0.83%</td><td class="down">-6.71%</td></tr>
+      <tr><td>6</td><td>国有大型银行Ⅱ</td><td class="up">+0.95%</td><td class="up">+1.16%</td><td class="down">-4.31%</td></tr>
+    </tbody>
+  </table>
+  <div class="note-box">数据说明：板块 5 日涨幅为截至 2026-08-13 收盘滚动 5 个交易日；医药方向 5 日维度已明显占优，与今日逆势领涨一致。</div>
+
+  <h2 class="section">三、今日热点板块</h2>
+  <div class="sector-grid">
+    <div class="sector-card">
+      <div class="name">医疗服务 / CRO</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+2.41%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">博济医药 20cm · 创新药 BD 交易热度延续 · 美银上调 CXO 目标价</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">生物制品</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+1.53%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">近岸蛋白 20cm · 减肥药/基因概念走强</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">电力</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">午后回暖</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">大唐发电/京能电力涨停 · 电网投资"十五五"5 万亿 + 广东负荷新高</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">算力/超节点</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">午后分化</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">城地香江 3 连板 · Nebius 营收 +454% / CoreWeave 翻倍</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">大金融</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">相对抗跌</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">财通证券 +7% · 监管鼓励券商并购整合</div>
+    </div>
+    <div class="sector-card">
+      <div class="name" style="color:var(--green)">贵金属</div>
+      <div class="down" style="font-size:1.1rem;font-weight:700">领跌</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">国际金价回调 · 晓程科技跌近 8% · 黄金白银跳水</div>
+    </div>
+  </div>
+
+  <h2 class="section">四、个股成交额 TOP20</h2>
+  <div class="chart-box"><div id="volChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>最新价</th><th>涨跌幅</th><th>成交额(亿)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>sz300308</td><td>中际旭创</td><td>921.04</td><td>0.00%</td><td>277.45</td></tr>
+      <tr><td>2</td><td>sh688825</td><td>长鑫科技</td><td>52.88</td><td class="down">-1.20%</td><td>253.86</td></tr>
+      <tr><td>3</td><td>sh603986</td><td>兆易创新</td><td>404.50</td><td class="down">-2.10%</td><td>229.01</td></tr>
+      <tr><td>4</td><td>sz300502</td><td>新易盛</td><td>429.90</td><td class="up">+0.40%</td><td>194.47</td></tr>
+      <tr><td>5</td><td>sz002384</td><td>东山精密</td><td>202.11</td><td class="up">+0.96%</td><td>172.78</td></tr>
+      <tr><td>6</td><td>sz300394</td><td>天孚通信</td><td>257.16</td><td class="up">+7.13%</td><td>168.59</td></tr>
+      <tr><td>7</td><td>sz000938</td><td>紫光股份</td><td>39.60</td><td class="up">+7.03%</td><td>164.61</td></tr>
+      <tr><td>8</td><td>sh688256</td><td>寒武纪</td><td>1105.50</td><td class="up">+0.01%</td><td>148.35</td></tr>
+      <tr><td>9</td><td>sz300476</td><td>胜宏科技</td><td>271.30</td><td class="down">-2.90%</td><td>145.54</td></tr>
+      <tr><td>10</td><td>sz000636</td><td>风华高科</td><td>62.02</td><td class="down">-6.75%</td><td>133.38</td></tr>
+      <tr><td>11</td><td>sh600487</td><td>亨通光电</td><td>57.25</td><td class="down">-3.46%</td><td>128.46</td></tr>
+      <tr><td>12</td><td>sh600183</td><td>生益科技</td><td>141.74</td><td class="down">-1.04%</td><td>121.00</td></tr>
+      <tr><td>13</td><td>sh603259</td><td>药明康德</td><td>162.33</td><td class="up">+2.07%</td><td>120.28</td></tr>
+      <tr><td>14</td><td>sh600667</td><td>太极实业</td><td>23.78</td><td class="up">+4.71%</td><td>120.17</td></tr>
+      <tr><td>15</td><td>sh600584</td><td>长电科技</td><td>77.82</td><td class="down">-0.46%</td><td>119.81</td></tr>
+      <tr><td>16</td><td>sz000977</td><td>浪潮信息</td><td>79.46</td><td class="up">+5.92%</td><td>119.47</td></tr>
+      <tr><td>17</td><td>sz300058</td><td>蓝色光标</td><td>15.25</td><td class="down">-4.03%</td><td>117.45</td></tr>
+      <tr><td>18</td><td>sh601899</td><td>紫金矿业</td><td>32.21</td><td class="down">-4.08%</td><td>108.57</td></tr>
+      <tr><td>19</td><td>sz300285</td><td>国瓷材料</td><td>70.66</td><td class="down">-4.51%</td><td>108.02</td></tr>
+      <tr><td>20</td><td>sz002428</td><td>云南锗业</td><td>100.21</td><td class="down">-5.44%</td><td>104.86</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">五、主力净流入 TOP20</h2>
+  <div class="chart-box"><div id="inflowChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>涨跌幅</th><th>主力净流入(亿)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>sh601991</td><td>大唐发电</td><td class="up">涨停</td><td class="up">+17.90</td></tr>
+      <tr><td>2</td><td>sz000938</td><td>紫光股份</td><td class="up">+7.03%</td><td class="up">+14.76</td></tr>
+      <tr><td>3</td><td>sh603629</td><td>利通电子</td><td class="up">—</td><td class="up">+11.58</td></tr>
+      <tr><td>4</td><td>sz000977</td><td>浪潮信息</td><td class="up">+5.92%</td><td class="up">+10.87</td></tr>
+      <tr><td>5</td><td>sz300394</td><td>天孚通信</td><td class="up">+7.13%</td><td class="up">+10.59</td></tr>
+      <tr><td>6</td><td>sh603083</td><td>剑桥科技</td><td class="up">—</td><td class="up">+9.90</td></tr>
+      <tr><td>7</td><td>sz002384</td><td>东山精密</td><td class="up">+0.96%</td><td class="up">+9.05</td></tr>
+      <tr><td>8</td><td>sz300502</td><td>新易盛</td><td class="up">+0.40%</td><td class="up">+8.08</td></tr>
+      <tr><td>9</td><td>sh603259</td><td>药明康德</td><td class="up">+2.07%</td><td class="up">+7.75</td></tr>
+      <tr><td>10</td><td>sh603019</td><td>中科曙光</td><td class="up">—</td><td class="up">+7.13</td></tr>
+      <tr><td>11</td><td>sh603296</td><td>华勤技术</td><td class="up">—</td><td class="up">+6.91</td></tr>
+      <tr><td>12</td><td>sh688347</td><td>华虹宏力</td><td class="up">—</td><td class="up">+6.84</td></tr>
+      <tr><td>13</td><td>sh603118</td><td>共进股份</td><td class="up">涨停</td><td class="up">+5.71</td></tr>
+      <tr><td>14</td><td>sz002396</td><td>星网锐捷</td><td class="up">涨停</td><td class="up">+5.71</td></tr>
+      <tr><td>15</td><td>sz002851</td><td>麦格米特</td><td class="up">—</td><td class="up">+5.59</td></tr>
+      <tr><td>16</td><td>sz300750</td><td>宁德时代</td><td class="up">—</td><td class="up">+5.49</td></tr>
+      <tr><td>17</td><td>sh601288</td><td>农业银行</td><td class="up">—</td><td class="up">+5.34</td></tr>
+      <tr><td>18</td><td>sh601398</td><td>工商银行</td><td class="up">—</td><td class="up">+4.94</td></tr>
+      <tr><td>19</td><td>sh600726</td><td>华电能源</td><td class="up">—</td><td class="up">+4.94</td></tr>
+      <tr><td>20</td><td>sz002400</td><td>省广集团</td><td class="up">—</td><td class="up">+4.83</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">六、10日涨幅 TOP20（沪深主板）</h2>
+  <div class="chart-box"><div id="gain10Chart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>最新价</th><th>10日涨幅</th><th>今日</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>sh600721</td><td>百花医药</td><td>14.50</td><td class="up">+111.68%</td><td class="up">+3.35%</td></tr>
+      <tr><td>2</td><td>sz001232</td><td>嘉立创</td><td>167.29</td><td class="up">+98.07%</td><td class="down">-2.00%</td></tr>
+      <tr><td>3</td><td>sh605179</td><td>一鸣食品</td><td>33.43</td><td class="up">+89.84%</td><td class="up">+10.00%</td></tr>
+      <tr><td>4</td><td>sz002552</td><td>宝鼎科技</td><td>58.66</td><td class="up">+84.12%</td><td class="down">-2.35%</td></tr>
+      <tr><td>5</td><td>sz000593</td><td>德龙汇能</td><td>27.80</td><td class="up">+80.75%</td><td class="up">+10.01%</td></tr>
+      <tr><td>6</td><td>sz002827</td><td>高争民爆</td><td>55.10</td><td class="up">+75.20%</td><td class="down">-10.00%</td></tr>
+      <tr><td>7</td><td>sh600683</td><td>京投发展</td><td>12.93</td><td class="up">+73.09%</td><td class="up">+10.04%</td></tr>
+      <tr><td>8</td><td>sz002792</td><td>通宇通讯</td><td>38.63</td><td class="up">+71.31%</td><td class="up">+4.10%</td></tr>
+      <tr><td>9</td><td>sh603758</td><td>秦安股份</td><td>15.35</td><td class="up">+68.50%</td><td class="up">+10.04%</td></tr>
+      <tr><td>10</td><td>sz000802</td><td>北京文化</td><td>6.26</td><td class="up">+62.60%</td><td class="up">+10.02%</td></tr>
+    </tbody>
+  </table>
+  <div class="note-box">主板口径：沪市 60/601/603/605 + 深市 000/001/002/003，剔除创业板（300/301）、科创板（688）及次新"C"字头。绝对涨幅最高的次新股（C超纯应材 +674% 等）不计入。</div>
+
+  <h2 class="section">七、模块 B · 晚间业绩公告（8/13 盘后）</h2>
+  <table>
+    <thead><tr><th>公司</th><th>代码</th><th>业绩核心</th><th>同比</th><th>映射方向</th><th>可信度</th></tr></thead>
+    <tbody>
+      <tr><td>丽人丽妆</td><td>605136.SH</td><td>上半年净利 2252 万，扭亏为盈</td><td>扭亏（上年亏 3276 万）</td><td>电商代运营</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>天数智芯</td><td>—</td><td>上半年预盈 0.6-1.4 亿，扭亏</td><td>扭亏（上年亏 6.09 亿）</td><td>AI 芯片</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>海光信息</td><td>688041.SH</td><td>营收 90.99 亿，净利 17.98 亿</td><td class="up">+49.69%</td><td>国产算力芯片</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>协创数据</td><td>300857.SZ</td><td>营收 126.41 亿，净利 18.63 亿</td><td class="up">+331.11%</td><td>算力硬件/AI</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 快报</td></tr>
+      <tr><td>吉比特</td><td>603444.SH</td><td>净利 10.92 亿，拟 10 派 100</td><td class="up">+69.31%</td><td>游戏</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>宏和科技</td><td>603256.SH</td><td>净利 3.79 亿，电子布售价 +147.6%</td><td class="up">+334.32%</td><td>电子布/CCL 涨价</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>中富电路</td><td>—</td><td>净利 3862 万</td><td class="up">+130.08%</td><td>PCB</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>有研硅</td><td>688432.SH</td><td>净利 1.33 亿</td><td class="up">+25.71%</td><td>半导体硅片</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+      <tr><td>中科曙光</td><td>603019.SH</td><td>净利 9.78 亿</td><td class="up">+34.19%</td><td>算力基础设施</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 快报</td></tr>
+      <tr><td>宝丰能源</td><td>—</td><td>净利 97.28 亿</td><td class="up">+70.14%</td><td>煤化工</td><td><span class="stars">⭐⭐⭐⭐⭐</span> 公告</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">八、模块 B · 涨价链监控（近 3 天）</h2>
+  <table>
+    <thead><tr><th>方向</th><th>涨价内容</th><th>可信度</th><th>相关标的</th></tr></thead>
+    <tbody>
+      <tr><td><b>覆铜板 CCL</b></td><td>6 月以来价格环比累计涨超 45%，高端 M8/M9 涨幅更大；建滔 8 月拟再涨 10-15%；半固化片 PP 年内累计涨约 80%</td><td><span class="stars">⭐⭐⭐⭐</span> 财联社调研+涨价函</td><td>生益科技、华正新材、金安国纪、宏昌电子</td></tr>
+      <tr><td><b>电子布</b></td><td>8 月主流规格均价环比 +17-18%，年内累计 +118-165%；高端薄布/特种布年内约 +165%</td><td><span class="stars">⭐⭐⭐⭐</span> 多源数据</td><td>宏和科技（半年报 +334%）、中国巨石</td></tr>
+      <tr><td><b>铜箔</b></td><td>18μm 加工费较年初 +30%；HVLP4 铜箔月缺口 400 吨（缺口率超 30%）；中一科技高端项目满产</td><td><span class="stars">⭐⭐⭐⭐</span> 行业日报+互动平台</td><td>铜冠铜箔（预增 +486-544%）、嘉元科技、中一科技</td></tr>
+      <tr><td><b>电子特气</b></td><td>六氟化钨价格飙至约 200 万/吨（近乎翻倍）；日本两厂 7 月永久停产退出 2200 吨/年产能（全球高端供给减 1/4）</td><td><span class="stars">⭐⭐⭐⭐</span> 公告+媒体</td><td>中船特气（半年报 +95.63%）、华特气体、中巨芯</td></tr>
+      <tr><td><b>MLCC</b></td><td>三星电机 8/1 起出货价统一 +30%；太阳诱电 9/1 调价；国巨 7 月起全系列涨价约 50%；国内三环/风华/昀冢跟进</td><td><span class="stars">⭐⭐⭐⭐</span> 原厂公告/涨价函</td><td>三环集团、风华高科、昀冢科技、达利凯普</td></tr>
+      <tr><td><b>半导体硅片</b></td><td>海外环球晶圆/信越/SUMCO 称 300mm 供需失衡，现货价开始高于长约价（涨价预期阶段）；A 股明确报涨的是光伏 N 型硅片（8/13 再涨 0.22 元/片）</td><td><span class="stars">⭐⭐⭐</span> 媒体/公司表态</td><td>有研硅（半年报 +25.71%）、立昂微、沪硅产业</td></tr>
+      <tr><td><b>玻纤</b></td><td>电子布景气外溢，玻纤粗纱价格有望进入向上通道；供给受铂金涨价成本约束</td><td><span class="stars">⭐⭐⭐</span> 研报</td><td>中国巨石、国际复材、山东玻纤</td></tr>
+    </tbody>
+  </table>
+  <div class="note-box"><b>核心判断</b>：本轮涨价由 AI 算力需求驱动，呈「电子布—覆铜板—PCB」「铜箔—覆铜板」「六氟化钨—半导体制造」「MLCC 原厂—渠道」全产业链共振；业绩兑现已现（宏和 +334%、中船特气 +95.6%、中富电路 +130%）。需区分口径：明确报涨落地的是电子布/CCL/铜箔/MLCC/六氟化钨与光伏硅片；半导体硅片尚处供给趋紧/涨价预期阶段。</div>
+
+  <div class="footer">本报告仅供参考，不构成投资建议 · 生成时间：2026-08-13 · 数据时点：2026-08-13 收盘</div>
+</div>
+
+<script>
+const riseColor = '#dc2626';
+const fallColor = '#16a34a';
+function pickColor(val) { return !val ? '#9ca3af' : (val > 0 ? riseColor : fallColor); }
+
+const sectorFiveDayData = [
+  { name: '医疗服务', changePct_5d: 14.74 },
+  { name: '生物制品', changePct_5d: 9.88 },
+  { name: '综合Ⅱ', changePct_5d: 5.52 },
+  { name: '医疗器械', changePct_5d: 3.91 },
+  { name: '中药Ⅱ', changePct_5d: 2.31 },
+  { name: '国有大型银行Ⅱ', changePct_5d: 0.95 }
+];
+const volTopData = [
+  { name: '中际旭创', amountYi: 277.45 }, { name: '长鑫科技', amountYi: 253.86 },
+  { name: '兆易创新', amountYi: 229.01 }, { name: '新易盛', amountYi: 194.47 },
+  { name: '东山精密', amountYi: 172.78 }, { name: '天孚通信', amountYi: 168.59 },
+  { name: '紫光股份', amountYi: 164.61 }, { name: '寒武纪', amountYi: 148.35 },
+  { name: '胜宏科技', amountYi: 145.54 }, { name: '风华高科', amountYi: 133.38 }
+];
+const inflowTopData = [
+  { name: '大唐发电', mainNetFlowYi: 17.90 }, { name: '紫光股份', mainNetFlowYi: 14.76 },
+  { name: '利通电子', mainNetFlowYi: 11.58 }, { name: '浪潮信息', mainNetFlowYi: 10.87 },
+  { name: '天孚通信', mainNetFlowYi: 10.59 }, { name: '剑桥科技', mainNetFlowYi: 9.90 },
+  { name: '东山精密', mainNetFlowYi: 9.05 }, { name: '新易盛', mainNetFlowYi: 8.08 },
+  { name: '药明康德', mainNetFlowYi: 7.75 }, { name: '中科曙光', mainNetFlowYi: 7.13 }
+];
+const gainTenDayData = [
+  { name: '百花医药', changePct_10d: 111.68 }, { name: '嘉立创', changePct_10d: 98.07 },
+  { name: '一鸣食品', changePct_10d: 89.84 }, { name: '宝鼎科技', changePct_10d: 84.12 },
+  { name: '德龙汇能', changePct_10d: 80.75 }, { name: '高争民爆', changePct_10d: 75.20 },
+  { name: '京投发展', changePct_10d: 73.09 }, { name: '通宇通讯', changePct_10d: 71.31 },
+  { name: '秦安股份', changePct_10d: 68.50 }, { name: '北京文化', changePct_10d: 62.60 }
+];
+
+function mkBar(el, data, fmt) {
+  echarts.init(document.getElementById(el)).setOption({
+    tooltip: { trigger: 'axis' },
+    grid: { left: 90, right: 30, top: 16, bottom: 24 },
+    xAxis: { type: 'value', axisLabel: { formatter: fmt } },
+    yAxis: { type: 'category', data: data.map(function (e) { return e.name; }), axisLabel: { fontSize: 11 } },
+    series: [{
+      type: 'bar', barWidth: 14,
+      data: data.map(function (e) { return { value: e.v, itemStyle: { color: e.c } }; })
+    }]
+  });
+}
+mkBar('sector5dChart', sectorFiveDayData.map(function (e) { return { name: e.name, v: e.changePct_5d, c: pickColor(e.changePct_5d) }; }), '{value}%');
+mkBar('volChart', volTopData.map(function (e) { return { name: e.name, v: e.amountYi, c: '#2563eb' }; }), '{value}亿');
+mkBar('inflowChart', inflowTopData.map(function (e) { return { name: e.name, v: e.mainNetFlowYi, c: pickColor(e.mainNetFlowYi) }; }), '{value}亿');
+mkBar('gain10Chart', gainTenDayData.map(function (e) { return { name: e.name, v: e.changePct_10d, c: pickColor(e.changePct_10d) }; }), '{value}%');
+</script>
+</body>
+</html>
