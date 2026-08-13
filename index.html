@@ -53,7 +53,12 @@ aside{width:240px;background:var(--card);border-right:1px solid var(--line);over
 .frame-wrap:last-child{border-right:none;}
 .panel-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fafbfc;border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:wrap;}
 .panel-bar .p-label{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;}
-.panel-bar select{font-size:12px;padding:4px 6px;max-width:200px;}
+.panel-bar select{font-size:12px;padding:4px 6px;border-radius:6px;border:1px solid #d1d5db;background:#fff;color:var(--text);outline:none;cursor:pointer;}
+.panel-bar select:hover{border-color:#93c5fd;}
+.panel-bar .sel-year{max-width:86px;}
+.panel-bar .sel-month{max-width:72px;}
+.panel-bar .sel-date{max-width:90px;}
+.panel-bar .sel-report{max-width:170px;font-weight:500;color:var(--accent2);}
 iframe{flex:1;width:100%;border:none;background:#fff;}
 .hidden{display:none !important;}
 .split-bar{width:100%;height:3px;background:linear-gradient(90deg,var(--accent),#3b82f6);flex-shrink:0;}
@@ -262,7 +267,7 @@ function renderSingle(){
   $('singleFrame').src = enc(day.reports[0].file);
 }
 
-/* ========== 分屏对比 ========== */
+/* ========== 分屏对比（级联筛选：年份→月份→日期→报告类型） ========== */
 function enterSplit(){
   mode = 'split';
   $('splitBtn').classList.add('hidden');
@@ -270,23 +275,27 @@ function enterSplit(){
   $('toolbar').classList.add('hidden');
   var stage = $('stage');
   stage.innerHTML = '';
-  // 左面板
   var L = mkPanel('左 · 报告A');
   var R = mkPanel('右 · 报告B');
   stage.appendChild(L.wrap); stage.appendChild(R.wrap);
-  // 默认：左=当前选中报告，右=同日期第二份（或上一份）
+  // 默认：左=当前选中日期第一份，右=同日期第二份（或第一份）
   var y = findYear(curYear);
   var day = curDate ? findDay(y, curDate) : null;
-  if(day && day.reports.length){
-    L.sel.value = day.reports[0].file;
-    R.sel.value = day.reports.length>1 ? day.reports[1].file : day.reports[0].file;
+  if(!day){ // 兜底：最新日期
+    if(y && y.months.length){ var lm=y.months[y.months.length-1]; day=lm.days[lm.days.length-1]; }
   }
-  fillPanelOpts(L); fillPanelOpts(R);
-  loadFrame(L, L.sel.value);
-  loadFrame(R, R.sel.value);
-  renderPanelLabels();
+  var defDate = day ? day.date : null;
+  initPanel(L, defDate);
+  if(day && day.reports.length > 1){
+    initPanel(R, defDate);
+    R.reportSel.value = day.reports[1].file;
+    loadFrame(R);
+  } else {
+    initPanel(R, defDate);
+  }
 }
 
+/* 创建面板：4 级联下拉 + iframe */
 function mkPanel(name){
   var wrap = document.createElement('div');
   wrap.className = 'frame-wrap';
@@ -294,61 +303,120 @@ function mkPanel(name){
   bar.className = 'panel-bar';
   var lab = document.createElement('span');
   lab.className = 'p-label'; lab.textContent = name;
-  var sel = document.createElement('select');
-  bar.appendChild(lab); bar.appendChild(sel);
+  var yearSel = document.createElement('select'); yearSel.className = 'sel-year';
+  var monthSel = document.createElement('select'); monthSel.className = 'sel-month';
+  var dateSel = document.createElement('select'); dateSel.className = 'sel-date';
+  var reportSel = document.createElement('select'); reportSel.className = 'sel-report';
+  bar.appendChild(lab); bar.appendChild(yearSel); bar.appendChild(monthSel); bar.appendChild(dateSel); bar.appendChild(reportSel);
   var ifr = document.createElement('iframe');
   ifr.src = 'about:blank';
   wrap.appendChild(bar); wrap.appendChild(ifr);
-  sel.addEventListener('change', function(){
-    loadFrame({sel:sel,ifr:ifr,lab:lab}, sel.value);
-  });
-  return {wrap:wrap, bar:bar, lab:lab, sel:sel, ifr:ifr};
+  var p = {wrap:wrap, bar:bar, lab:lab, yearSel:yearSel, monthSel:monthSel, dateSel:dateSel, reportSel:reportSel, ifr:ifr};
+  yearSel.addEventListener('change', function(){ fillMonthOpts(p, null); });
+  monthSel.addEventListener('change', function(){ fillDateOpts(p, null); });
+  dateSel.addEventListener('change', function(){ fillReportOpts(p, null); });
+  reportSel.addEventListener('change', function(){ loadFrame(p); });
+  return p;
 }
 
-/* 填充面板下拉：列出全部日期的全部报告 */
-function fillPanelOpts(p){
-  p.sel.innerHTML = '';
+/* 初始化面板：填年份 → 级联到默认日期 → 加载 */
+function initPanel(p, preferDate){
+  p.yearSel.innerHTML = '';
   DATA.years.forEach(function(y){
-    if(curYear && y.year !== curYear) return;   // 只列当前年份
-    y.months.forEach(function(mo){
-      mo.days.forEach(function(d){
-        d.reports.forEach(function(r){
-          var o = document.createElement('option');
-          o.value = r.file;
-          o.textContent = d.date + ' · ' + (r.style ? '['+r.style+'] ' : '') + r.title;
-          p.sel.appendChild(o);
-        });
-      });
-    });
+    var o = document.createElement('option');
+    o.value = y.year; o.textContent = y.year + '年';
+    p.yearSel.appendChild(o);
   });
+  // 年份默认取 preferDate 所在年份，否则最新年份
+  var year = preferDate ? preferDate.slice(0,4) : DATA.years[DATA.years.length-1].year;
+  p.yearSel.value = year;
+  fillMonthOpts(p, preferDate);
 }
 
-function loadFrame(p, file){
-  p.ifr.src = enc(file);
-  var txt = p.sel.options[p.sel.selectedIndex] ? p.sel.options[p.sel.selectedIndex].textContent : '';
-  p.lab.textContent = txt || '报告';
+/* 填充月份（该年份有报告的月份） */
+function fillMonthOpts(p, preferDate){
+  var y = findYear(p.yearSel.value);
+  p.monthSel.innerHTML = '';
+  if(!y){ p.dateSel.innerHTML=''; p.reportSel.innerHTML=''; loadFrame(p); return; }
+  y.months.forEach(function(mo){
+    var o = document.createElement('option');
+    o.value = mo.month; o.textContent = mo.month + '月';
+    p.monthSel.appendChild(o);
+  });
+  var month = preferDate ? preferDate.slice(5,7) : y.months[y.months.length-1].month;
+  p.monthSel.value = month;
+  fillDateOpts(p, preferDate);
+}
+
+/* 填充日期（该月有报告的日期） */
+function fillDateOpts(p, preferDate){
+  var y = findYear(p.yearSel.value);
+  var mo = null;
+  if(y){ for(var i=0;i<y.months.length;i++){ if(y.months[i].month===p.monthSel.value){ mo=y.months[i]; break; } } }
+  p.dateSel.innerHTML = '';
+  if(!mo){ p.reportSel.innerHTML=''; loadFrame(p); return; }
+  mo.days.forEach(function(d){
+    var o = document.createElement('option');
+    o.value = d.date; o.textContent = d.date.slice(5);
+    p.dateSel.appendChild(o);
+  });
+  var date = preferDate && mo.days.some(function(d){ return d.date===preferDate; }) ? preferDate : mo.days[mo.days.length-1].date;
+  p.dateSel.value = date;
+  fillReportOpts(p, null);
+}
+
+/* 填充报告类型（该日期下的报告列表） */
+function fillReportOpts(p, preferFile){
+  var day = null;
+  var y = findYear(p.yearSel.value);
+  if(y){ day = findDay(y, p.dateSel.value); }
+  p.reportSel.innerHTML = '';
+  if(!day || !day.reports.length){ loadFrame(p); return; }
+  day.reports.forEach(function(r){
+    var o = document.createElement('option');
+    o.value = r.file;
+    o.textContent = (r.style ? '['+r.style+'] ' : '') + r.title;
+    p.reportSel.appendChild(o);
+  });
+  if(preferFile){ p.reportSel.value = preferFile; }
+  else if(p.reportSel.options.length){ p.reportSel.selectedIndex = 0; }
+  loadFrame(p);
+}
+
+/* 加载当前选中的报告 */
+function loadFrame(p){
+  if(!p.reportSel.value){ p.ifr.src = 'about:blank'; return; }
+  p.ifr.src = enc(p.reportSel.value);
+  var txt = p.reportSel.options[p.reportSel.selectedIndex] ? p.reportSel.options[p.reportSel.selectedIndex].textContent : '';
+  p.lab.textContent = p.dateSel.value + ' · ' + txt;
+}
+
+/* 将面板定位到指定日期（点击左侧菜单时同步左面板） */
+function setPanelDate(p, date){
+  var y = findYear(date.slice(0,4));
+  var day = y ? findDay(y, date) : null;
+  if(!day || !day.reports.length) return;
+  p.yearSel.value = date.slice(0,4);
+  fillMonthOpts(p, date);
+  fillDateOpts(p, date);
+  fillReportOpts(p, day.reports[0].file);
 }
 
 function syncSplitFromMenu(date){
   // 点击左侧日期时：同步左侧面板为当日第一份，右侧保持不动
-  var y = findYear(curYear);
-  var day = findDay(y, date);
-  if(!day || !day.reports.length) return;
-  var panels = document.querySelectorAll('.frame-wrap .panel-bar select');
+  var panels = document.querySelectorAll('.frame-wrap');
   if(panels.length){
-    panels[0].value = day.reports[0].file;
-    var p0 = panels[0].closest('.frame-wrap');
-    loadFrame({sel:panels[0], ifr:p0.querySelector('iframe'), lab:p0.querySelector('.p-label')}, day.reports[0].file);
+    setPanelDate(getPanel(panels[0]), date);
   }
 }
 
-function renderPanelLabels(){
-  document.querySelectorAll('.frame-wrap').forEach(function(w){
-    var sel = w.querySelector('select');
-    var lab = w.querySelector('.p-label');
-    var txt = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '';
-    lab.textContent = txt || lab.textContent;
-  });
+function getPanel(wrapEl){
+  return {
+    wrap:wrapEl, lab:wrapEl.querySelector('.p-label'),
+    yearSel:wrapEl.querySelector('.sel-year'), monthSel:wrapEl.querySelector('.sel-month'),
+    dateSel:wrapEl.querySelector('.sel-date'), reportSel:wrapEl.querySelector('.sel-report'),
+    ifr:wrapEl.querySelector('iframe')
+  };
 }
 
 function exitSplit(){
