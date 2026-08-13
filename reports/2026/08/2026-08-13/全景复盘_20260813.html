@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全景复盘 · A股每日复盘 2026-08-13</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --red:#dc2626; --green:#16a34a; --accent:#1e40af;
+    --bg:#f6f7fb; --card:#ffffff; --border:#e5e7eb;
+    --text:#1f2937; --muted:#6b7280; --soft:#eef2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:24px 16px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a5f,#1e40af);color:#fff;border-radius:14px;padding:26px 30px;margin-bottom:18px;}
+  header h1{font-size:25px;letter-spacing:1px;}
+  header .sub{margin-top:6px;font-size:14px;opacity:.85;}
+  header .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 14px;font-size:12px;margin-top:10px;}
+  .tldr{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:12px;padding:18px 24px;margin-bottom:20px;}
+  .tldr h2{font-size:16px;color:var(--accent);margin-bottom:8px;}
+  .tldr p{font-size:14px;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:18px;}
+  section h2{font-size:18px;color:var(--accent);border-bottom:2px solid var(--soft);padding-bottom:8px;margin-bottom:12px;}
+  section h3{font-size:14px;color:#374151;margin:14px 0 6px;}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0;}
+  .card{background:#fafbff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .card .k{font-size:12px;color:var(--muted);}
+  .card .v{font-size:18px;font-weight:700;margin-top:2px;}
+  .card .d{font-size:12px;margin-top:2px;}
+  .chart{width:100%;height:360px;margin:10px 0;}
+  .chart-sm{width:100%;height:300px;margin:10px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+  th,td{padding:8px 10px;border:1px solid var(--border);text-align:left;}
+  th{background:var(--soft);color:#374151;font-weight:600;white-space:nowrap;}
+  tr:nth-child(even){background:#fafbff;}
+  .up{color:var(--red);} .down{color:var(--green);}
+  .judge{background:var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14px;}
+  .judge b{color:var(--accent);}
+  .note{font-size:12px;color:var(--muted);margin-top:6px;}
+  .disclaimer{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 18px;font-size:13px;color:#9a3412;margin-top:14px;}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:16px 0 8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>全景复盘 · A股每日复盘</h1>
+  <div class="sub">2026年8月13日（周四）收盘 · 八大板块系统化复盘</div>
+  <span class="tag">路径四：全景复盘</span>
+</header>
+
+<div class="tldr">
+  <h2>今日一句话</h2>
+  <p>三大指数高开冲高回落、尾盘集体翻绿收跌，两市成交放量至 2.55 万亿；医药（CRO/创新药/医疗服务）逆势成为唯一强主线，有色金属、贵金属、房地产领跌，呈「权重抗跌、题材普跌」的分化格局——修复行情进入放量分歧阶段。</p>
+</div>
+
+<!-- 1 六大指数收盘 -->
+<section>
+  <h2>一、六大指数收盘</h2>
+  <div class="card-grid">
+    <div class="card"><div class="k">上证指数</div><div class="v">3926.96</div><div class="d down">-0.50% · 成交11642亿</div></div>
+    <div class="card"><div class="k">深证成指</div><div class="v">14289.44</div><div class="d down">-0.87% · 成交13867亿</div></div>
+    <div class="card"><div class="k">创业板指</div><div class="v">3586.04</div><div class="d down">-0.45%</div></div>
+    <div class="card"><div class="k">科创50</div><div class="v">1717.75</div><div class="d down">-1.11%</div></div>
+    <div class="card"><div class="k">中证500</div><div class="v">7968.38</div><div class="d down">-0.96%</div></div>
+    <div class="card"><div class="k">中证1000</div><div class="v">7715.89</div><div class="d down">-1.00%</div></div>
+  </div>
+  <div class="chart" id="chart-index"></div>
+  <div class="judge"><b>解读：</b>中小盘（中证500/1000、科创50）跌幅明显大于上证，但近5日仍为上涨（中证1000 +2.46%、创业板 +2.00%），说明今日是修复过程中的回踩而非趋势破坏；上证跌幅最小，权重（银行/白酒）相对抗跌。</div>
+  <div class="note">指数行情数据：交易所公开行情（2026-08-13 收盘）。</div>
+</section>
+
+<!-- 2 市场特征 -->
+<section>
+  <h2>二、市场特征</h2>
+  <div class="card-grid">
+    <div class="card"><div class="k">两市成交</div><div class="v up">2.55万亿</div><div class="d up">▲ 放量约3985亿</div></div>
+    <div class="card"><div class="k">上涨家数</div><div class="v up">1143</div><div class="d">涨停62</div></div>
+    <div class="card"><div class="k">下跌家数</div><div class="v down">4317</div><div class="d">跌停4</div></div>
+    <div class="card"><div class="k">赚钱效应</div><div class="v">≈20%</div><div class="d">上涨占比偏低</div></div>
+    <div class="card"><div class="k">炸板率</div><div class="v down">≈39%</div><div class="d">封板率60.78%</div></div>
+    <div class="card"><div class="k">两融余额(8/12)</div><div class="v up">2.64万亿</div><div class="d up">+93.88亿 · 7日连增</div></div>
+  </div>
+  <div class="chart-sm" id="chart-breadth"></div>
+  <div class="judge"><b>解读：</b>量能放大但指数收跌、涨跌家数1:3.8，属「放量普跌」——上方抛压与低位承接并存；放量下跌意味着分歧加剧，短线情绪从昨日高位回落。风格上小盘成长（科创50 -1.11%）弱于权重蓝筹，但近5日小盘修复幅度仍领先，风格未根本逆转。</div>
+  <div class="note">涨跌分布数据：交易所公开统计（2026-08-13 收盘）；两融为 T+1 口径（截至 8/12）。</div>
+</section>
+
+<!-- 3 标的动态 -->
+<section>
+  <h2>三、标的动态（按层级分层）</h2>
+  <table>
+    <thead><tr><th>层级</th><th>标的</th><th>当日表现 / 逻辑</th></tr></thead>
+    <tbody>
+      <tr><td><b>核心龙头</b></td><td>誉衡药业（002437）、博济医药（300404）、亚泰集团（600881）</td><td>誉衡药业 5天4板 +10.1%、博济医药 20cm涨停；医药主线辨识度最高的梯队，创新药BD出海+政策+业绩共振</td></tr>
+      <tr><td><b>容量中军</b></td><td>药明康德（603259）、生益科技（600183）、紫光股份（000938）</td><td>药明康德 +2.07%（禁令利好）、主力净流入7.75亿；生益科技为覆铜板涨价链中军；紫光股份 +7.03%、主力净流入14.76亿居前</td></tr>
+      <tr><td><b>20cm弹性</b></td><td>万邦医药（301520）、南模生物（688265）、近岸蛋白（688137）</td><td>全部20cm涨停，医药产业链高弹性标的，换手率居前（万邦医药49.3%）</td></tr>
+      <tr><td><b>低位补涨</b></td><td>大唐发电（601991）、京能电力、会稽山（601579）、皇氏集团（002329）</td><td>电力防御承接、食品饮料低位活跃；大唐发电涨停、主力净流入17.90亿居首</td></tr>
+      <tr><td><b>风险回避</b></td><td>百花医药（昨日7板断板）、传智教育（跌停）、高争民爆（跌停）、晓程科技（-8.98%）</td><td>高位分歧/退潮方向，亏钱效应扩散，谨慎回避</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 4 核心驱动 -->
+<section>
+  <h2>四、核心驱动（当日最关键事件）</h2>
+  <div class="judge"><b>驱动一：创新药 BD 出海进入「高频落地期」+ 药明康德禁令利好 —— 医药成为当日最强主线。</b></div>
+  <p>事实：8月10日单日国内创新药落地三起重磅对外授权（百济神州×Revolution Medicines、信达生物×第一三共、甘李药业 GLP-1 授权欧洲）；药明康德公告美国法院批准初步禁令动议，诉讼期间免受 1260H 名单认定的即时不利影响。</p>
+  <p>解读：BD 交易高频落地 + 药明康德外部扰动缓解，叠加 2026 上半年中国创新药 License-out 交易总值 1051 亿美元（同比+73%）、全球医药交易 TOP10 中国占 8 席——产业逻辑从「事件催化」转向「海外商业化兑现」。</p>
+  <p>映射：创新药（誉衡药业 5天4板、亚泰集团 3连板）、CXO/CRO（博济医药、万邦医药、南模生物 20cm）、医疗服务（江河集团 4天3板）全面开花，医药生物行业涨停 14 家居行业首位。</p>
+  <p>操作：主线明确但已连续两日走强，追高风险累积，重点跟踪龙头次日溢价与容量票（药明康德）承接。</p>
+  <div class="judge"><b>驱动二：央行流动性呵护（隔夜逆回购月中首秀 + 买断式逆回购 1 万亿投放预期）—— 资金面平稳。</b></div>
+  <p>事实：央行 8月13日 7天逆回购零操作（连续第7天），但公告将于 8月14日、17-19日开展隔夜逆回购（单日上限6000亿），系月中首次；尾盘公告次日 6 个月期买断式逆回购投放 1 万亿。DR007 加权约 1.40%。</p>
+  <p>解读：央行「放短缩长、精准滴灌」，呵护税期与 9 月地方债发行放量前的流动性；对 A 股是底部支撑而非强刺激。</p>
+  <p>映射：资金利率平稳 → 高股息/银行防御方向获支撑（国有大行 +1.16%）；债市尾盘走强，10年期国债收益率下破 1.69%。</p>
+</section>
+
+<!-- 5 领涨领跌 -->
+<section>
+  <h2>五、领涨 / 领跌板块</h2>
+  <div class="chart" id="chart-sector"></div>
+  <table>
+    <thead><tr><th>方向</th><th>TOP 板块（涨跌幅）</th><th>领涨 / 领跌股</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4" style="font-weight:700;color:var(--red);vertical-align:top;">领涨</td>
+        <td>医疗服务 +2.41% / CRO +4.31%（概念）</td><td>博济医药 20cm、南模生物 20cm</td></tr>
+      <tr><td>生物制品 +1.53% / 中药 +0.83%</td><td>近岸蛋白 20cm、陇神戎发 20cm</td></tr>
+      <tr><td>国有大型银行 +1.16%</td><td>中国银行 +2.06%</td></tr>
+      <tr><td>综合 +0.93% / 医疗器械 +0.78%</td><td>亚泰集团 +10.19%</td></tr>
+      <tr><td rowspan="4" style="font-weight:700;color:var(--green);vertical-align:top;">领跌</td>
+        <td>有色金属 -3.63%（行业第一）</td><td>晓程科技 -8.98%、天山铝业、招金黄金</td></tr>
+      <tr><td>贵金属 / 工业金属 / 小金属</td><td>兴业银锡、湖南白银、赤峰黄金</td></tr>
+      <tr><td>教育 -（传智教育跌停）</td><td>传智教育 -9.99%</td></tr>
+      <tr><td>房地产 / 光伏设备 / 玻璃玻纤</td><td>跌超5%个股较多</td></tr>
+    </tbody>
+  </table>
+  <div class="note">行业涨幅口径为申万一级；CRO 为概念板块。数据来源：板块行情（2026-08-13 收盘）。</div>
+</section>
+
+<!-- 6 偏差复核 -->
+<section>
+  <h2>六、偏差复核</h2>
+  <div class="judge"><b>对照：</b>上周（8/3-8/7）A股走出「先抑后扬、四连涨」强修复，国证2000 单周 +9.21%、上证重回 3900；彼时主流预判是「震荡反弹延续、结构分化，量能与 4000 点为关键」。</div>
+  <p><b>今日实际：</b>上证 3926.96（-0.50%），修复方向延续但节奏转为放量回调，符合「震荡反弹、遇阻分化」的预期框架；指数未能向 4000 点发起有效进攻，反而在 3968 即遇阻回落。</p>
+  <p><b>偏差原因：</b>① 有色/贵金属受大宗价格走弱拖累大幅杀跌，拖累指数；② 半导体设备、机器人等前期热点退潮，高位股亏钱效应扩散；③ 医药独强未能带动整体赚钱效应（上涨占比仅20%）。修复的「宽度」不及预期。</p>
+  <div class="note">说明：本报告为当日首份，此处偏差复核以周度修复逻辑为对照基准。</div>
+</section>
+
+<!-- 7 下一日推演 -->
+<section>
+  <h2>七、下一日推演（8/14 周五）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>方向</th><th>预计区间</th><th>推演逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>上证指数</td><td>震荡偏弱</td><td>-0.8% ~ +0.5%（3900-3960）</td><td>今日放量收阴后短线需消化，MA20（3862）为强支撑，上方3988-4000压力；央行买断式逆回购投放落地或构成盘中托底</td></tr>
+      <tr><td>深证成指</td><td>震荡</td><td>-1.0% ~ +0.6%</td><td>跟随上证，医药权重若延续则相对抗跌</td></tr>
+      <tr><td>创业板指</td><td>震荡偏弱</td><td>-1.2% ~ +0.5%</td><td>半导体设备/机器人退潮压力未消，医药（创权重）提供对冲</td></tr>
+      <tr><td>科创50</td><td>偏弱</td><td>-1.5% ~ +0.3%</td><td>前期涨幅大、今日跌幅居前，短期继续消化估值</td></tr>
+      <tr><td>中证红利</td><td>相对抗跌</td><td>-0.5% ~ +0.8%</td><td>防御属性+央行流动性呵护，银行/电力支撑</td></tr>
+      <tr><td>中证1000</td><td>震荡</td><td>-1.2% ~ +0.5%</td><td>超跌修复后高位整理，关注国证2000能否守住MA20（9442）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">推演需考虑：8/14 央行买断式逆回购 1 万亿投放、隔夜逆回购操作落地；周五为股指期货交割周，尾盘或有波动；中报披露进入高峰期。</div>
+</section>
+
+<!-- 8 宏观快照 -->
+<section>
+  <h2>八、宏观快照</h2>
+  <div class="card-grid">
+    <div class="card"><div class="k">人民币中间价</div><div class="v">6.7888</div><div class="d">调贬6基点 · 在岸6.7456</div></div>
+    <div class="card"><div class="k">10年期国债</div><div class="v">1.69%</div><div class="d down">尾盘下破1.69%</div></div>
+    <div class="card"><div class="k">Shibor隔夜</div><div class="v">1.367%</div><div class="d">资金面平稳</div></div>
+    <div class="card"><div class="k">WTI原油</div><div class="v down">81.59</div><div class="d down">-2.02% · 库存大增</div></div>
+    <div class="card"><div class="k">COMEX黄金</div><div class="v down">4442</div><div class="d down">-0.57% · 美元走强</div></div>
+    <div class="card"><div class="k">COMEX铜</div><div class="v down">6.59</div><div class="d down">-0.35%</div></div>
+  </div>
+  <p style="font-size:14px;"><b>传导逻辑：</b>人民币中间价调贬、美元指数回升（约100）→ 压制贵金属与有色（今日领跌的直接触发）；油价因美国原油库存超预期大增而回落，利好中下游成本端；10年期国债收益率低位徘徊，权益市场风险偏好中性——外部环境对 A 股呈「温和压力」，核心变量仍是内部中报业绩与政策流动性。</p>
+  <div class="note">宏观数据时点：2026-08-13（汇率/债市/Shibor）；大宗商品为当日盘中/收盘延时行情。</div>
+</section>
+
+<div class="disclaimer">
+  <b>风险提示：</b>以上分析基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+<footer>全景复盘 · A股每日复盘 | 数据截至 2026-08-13 收盘 | 行情来源：交易所公开行情（腾讯自选股）；消息面来源：综合公开财经信息整理</footer>
+</div>
+
+<script>
+/* ===================== 指数涨跌幅对比 ===================== */
+echarts.init(document.getElementById('chart-index')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['当日', '近5日', '近20日'], top: 0 },
+  grid: { left: 50, right: 20, top: 40, bottom: 30 },
+  xAxis: { type: 'category', data: ['上证指数', '深证成指', '创业板指', '科创50', '中证500', '中证1000'] },
+  yAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  series: [
+    { name: '当日', type: 'bar', data: [-0.5, -0.87, -0.45, -1.11, -0.96, -1.00], itemStyle: { color: '#16a34a' } },
+    { name: '近5日', type: 'bar', data: [0.68, 1.27, 2.0, 0.97, 1.78, 2.46], itemStyle: { color: '#dc2626' } },
+    { name: '近20日', type: 'bar', data: [3.21, 7.55, 10.52, 8.14, 9.01, 11.81], itemStyle: { color: '#f59e0b' } }
+  ]
+});
+
+/* ===================== 涨跌分布 ===================== */
+echarts.init(document.getElementById('chart-breadth')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 40, right: 16, top: 20, bottom: 40 },
+  xAxis: { type: 'category',
+    data: ['涨停', '7%+', '5~7%', '2~5%', '0~2%', '平盘', '0~-2%', '-2~-5%', '-5~-7%', '-7%以下', '跌停'],
+    axisLabel: { rotate: 40, fontSize: 11 } },
+  yAxis: { type: 'value', name: '家数' },
+  series: [{
+    type: 'bar', barMaxWidth: 30,
+    data: [
+      { value: 62, itemStyle: { color: '#dc2626' } }, { value: 50, itemStyle: { color: '#dc2626' } },
+      { value: 55, itemStyle: { color: '#dc2626' } }, { value: 262, itemStyle: { color: '#dc2626' } },
+      { value: 714, itemStyle: { color: '#dc2626' } }, { value: 83, itemStyle: { color: '#9ca3af' } },
+      { value: 2447, itemStyle: { color: '#16a34a' } }, { value: 1743, itemStyle: { color: '#16a34a' } },
+      { value: 91, itemStyle: { color: '#16a34a' } }, { value: 32, itemStyle: { color: '#16a34a' } },
+      { value: 4, itemStyle: { color: '#16a34a' } }
+    ]
+  }]
+});
+
+/* ===================== 板块涨跌 ===================== */
+echarts.init(document.getElementById('chart-sector')).setOption({
+  tooltip: { trigger: 'axis', formatter: function (p) { return p[0].name + '：' + p[0].value + '%'; } },
+  grid: { left: 110, right: 40, top: 10, bottom: 30 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: ['医疗服务', '生物制品', '国有大行', '综合', '中药', '医疗器械', 'CRO(概念)', '有色金属'] },
+  series: [{
+    type: 'bar', barMaxWidth: 22,
+    data: [2.41, 1.53, 1.16, 0.93, 0.83, 0.78, 4.31, -3.63].map(function (v) {
+      return { value: v, itemStyle: { color: v >= 0 ? '#dc2626' : '#16a34a' } };
+    }),
+    label: { show: true, position: 'right', formatter: '{c}%', fontSize: 11 }
+  }]
+});
+</script>
+</body>
+</html>

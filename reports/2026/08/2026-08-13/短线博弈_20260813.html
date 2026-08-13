@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短线博弈复盘 · A股每日复盘 2026-08-13</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --red:#dc2626; --green:#16a34a; --accent:#1e40af;
+    --bg:#f6f7fb; --card:#ffffff; --border:#e5e7eb;
+    --text:#1f2937; --muted:#6b7280; --soft:#eef2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:24px 16px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a5f,#1e40af);color:#fff;border-radius:14px;padding:26px 30px;margin-bottom:18px;}
+  header h1{font-size:25px;letter-spacing:1px;}
+  header .sub{margin-top:6px;font-size:14px;opacity:.85;}
+  header .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 14px;font-size:12px;margin-top:10px;}
+  .tldr{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:12px;padding:18px 24px;margin-bottom:20px;}
+  .tldr h2{font-size:16px;color:var(--accent);margin-bottom:8px;}
+  .tldr p{font-size:14px;}
+  .tldr ul{padding-left:1.2em;font-size:14px;}
+  .tldr li{margin:4px 0;}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin-bottom:18px;}
+  section h2{font-size:18px;color:var(--accent);border-bottom:2px solid var(--soft);padding-bottom:8px;margin-bottom:12px;}
+  section h3{font-size:14px;color:#374151;margin:14px 0 6px;}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0;}
+  .card{background:#fafbff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .card .k{font-size:12px;color:var(--muted);}
+  .card .v{font-size:18px;font-weight:700;margin-top:2px;}
+  .card .d{font-size:12px;margin-top:2px;}
+  .chart-sm{width:100%;height:300px;margin:10px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+  th,td{padding:8px 10px;border:1px solid var(--border);text-align:left;}
+  th{background:var(--soft);color:#374151;font-weight:600;white-space:nowrap;}
+  tr:nth-child(even){background:#fafbff;}
+  .up{color:var(--red);} .down{color:var(--green);}
+  .judge{background:var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14px;}
+  .judge b{color:var(--accent);}
+  .stage{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:2px 12px;font-size:13px;font-weight:600;}
+  .risk{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;margin:10px 0;font-size:14px;color:#991b1b;}
+  .risk b{color:#b91c1c;}
+  .note{font-size:12px;color:var(--muted);margin-top:6px;}
+  .disclaimer{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 18px;font-size:13px;color:#9a3412;margin-top:14px;}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:16px 0 8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>短线博弈复盘 · A股每日复盘</h1>
+  <div class="sub">2026年8月13日（周四）收盘 · 六步博弈分析</div>
+  <span class="tag">路径三：短线博弈</span>
+</header>
+
+<div class="tldr">
+  <h2>今日一句</h2>
+  <p>市场处于<span class="stage">退潮分歧初期</span>——涨停62家（较昨日100家明显收缩）、连板高度从7板降至5板、炸板率39%，高位股亏钱效应扩散（传智教育、高争民爆跌停）；医药是唯一有产业逻辑支撑的强主线，其余题材多为碎片化。短线操作以「防守为主、只做医药主线分歧低吸」为基调。</p>
+</div>
+
+<!-- 1 周期定位 -->
+<section>
+  <h2>一、周期定位：情绪周期进入退潮分歧初期</h2>
+  <div class="card-grid">
+    <div class="card"><div class="k">涨停家数</div><div class="v down">62</div><div class="d">昨日100 → 明显收缩</div></div>
+    <div class="card"><div class="k">连板高度</div><div class="v down">5板</div><div class="d">昨日7板 → 降级</div></div>
+    <div class="card"><div class="k">炸板率</div><div class="v down">≈39%</div><div class="d">40股封板未遂</div></div>
+    <div class="card"><div class="k">昨日涨停今日溢价</div><div class="v">45%</div><div class="d">溢价一般</div></div>
+    <div class="card"><div class="k">连板晋级率</div><div class="v">56.25%</div><div class="d">9/16晋级</div></div>
+    <div class="card"><div class="k">上涨占比</div><div class="v down">≈20%</div><div class="d">全市场普跌</div></div>
+  </div>
+  <p style="font-size:14px;"><b>周期判断依据：</b>涨停家数从昨日 100 只收缩至 62 只（-38%），连板高度从 7 板（百花医药）降至 5 板（秦安股份），百花医药断板、传智教育/高争民爆双双跌停——这是典型的<b>主升转分歧/退潮初期</b>特征。但连板晋级率仍达 56.25%（昨日7只3连板中6只晋级），说明分歧并非全面崩溃，属于「高位退潮、中低位仍有承接」的过渡期。对应操作：<b>降低仓位、回避中位股、只做两端</b>。</p>
+</section>
+
+<!-- 2 龙头梯队：绝对高位 -->
+<section>
+  <h2>二、龙头梯队：绝对高位（只观察，不参与追高）</h2>
+  <table>
+    <thead><tr><th>龙头</th><th>连板/涨幅</th><th>题材</th><th>质量评级</th></tr></thead>
+    <tbody>
+      <tr><td>一鸣食品（605179）</td><td>13天9板</td><td>烘焙消费（低位妖股）</td><td class="up">S级（辨识度最高，纯情绪龙头）</td></tr>
+      <tr><td>德龙汇能（000593）</td><td>10天6板</td><td>被举牌+氢能</td><td class="up">S级</td></tr>
+      <tr><td>蓝盾光电（300862）</td><td>4连板（20cm）</td><td>光电监测+低空经济</td><td>A级（4日翻倍，估值溢价126%）</td></tr>
+      <tr><td>誉衡药业（002437）</td><td>5天4板</td><td>创新药/医药主线龙头</td><td>A级（主线龙，机构净卖1.91亿需警惕）</td></tr>
+      <tr><td>秦安股份（603758）</td><td>5连板</td><td>机器人/发动机零部件（最高板）</td><td>A级</td></tr>
+      <tr><td>亚泰集团（600881）</td><td>3连板</td><td>创新药/猴痘</td><td>A级</td></tr>
+      <tr><td>城地香江（603887）</td><td>3连板</td><td>算力租赁</td><td>B级（机构净卖1940万）</td></tr>
+    </tbody>
+  </table>
+  <div class="risk"><b>高位风险提示：</b>一鸣食品13天9板、德龙汇能10天6板已属极限高度，游资接力一致性极强，兑现风险大；百花医药昨日7板今日断板即是前车之鉴。高位龙头追涨的赔率最差——<b>只观察情绪温度，不参与追高</b>。高位股（传智教育、高争民爆）今日已率先跌停，明日若扩散至更多高标，则确认全面退潮。</div>
+</section>
+
+<!-- 3 低位试错 -->
+<section>
+  <h2>三、低位试错：绝对低位（医药首板是主要试错池）</h2>
+  <table>
+    <thead><tr><th>方向</th><th>代表首板/低位股</th><th>试错逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>医药首板（20cm）</td><td>博济医药、万邦医药、南模生物、近岸蛋白、陇神戎发、药易购</td><td>主线扩散，首板质量高（20cm涨停+换手充分），次日溢价可期，是次日最强试错方向</td></tr>
+      <tr><td>医药连板接力</td><td>誉衡药业（5天4板）、亚泰集团（3板）、江河集团（4天3板）、澳洋健康（2板）</td><td>主线内接力，注意高位分歧</td></tr>
+      <tr><td>电力低位</td><td>大唐发电、京能电力、华电能源、惠天热电</td><td>防御+高温用电，低位补涨逻辑，适合资金避险</td></tr>
+      <tr><td>算力/超节点</td><td>共进股份、星网锐捷、锐捷网络</td><td>板块内部割裂（低价小票爆炒、中大盘缩量），仅观察</td></tr>
+    </tbody>
+  </table>
+  <div class="judge"><b>低位试错要点：</b>次日核心试错方向是<b>医药主线首板/一进二</b>——具备产业逻辑（BD出海+政策+业绩）+ 涨停梯队完整（誉衡药业5天4板带队），符合「低位+主线」双条件。电力为防御性备选。其余碎片化题材（股权转让、游戏、热泵）无板块效应，放弃。</div>
+</section>
+
+<!-- 4 亏钱效应扫描 -->
+<section>
+  <h2>四、亏钱效应扫描</h2>
+  <div class="card-grid">
+    <div class="card"><div class="k">高位断板</div><div class="v down">百花医药</div><div class="d">昨日7板 → 今日断板</div></div>
+    <div class="card"><div class="k">跌停</div><div class="v down">4只</div><div class="d">传智教育、高争民爆、甘咨询、麦迪科技</div></div>
+    <div class="card"><div class="k">大面股</div><div class="v down">跌幅&gt;7%</div><div class="d">32家</div></div>
+    <div class="card"><div class="k">昨日涨停今日表现</div><div class="v">45%上涨</div><div class="d">追高者亏损概率过半</div></div>
+    <div class="card"><div class="k">机构龙虎榜</div><div class="v down">净买入仅2909万</div><div class="d">整体兑现</div></div>
+    <div class="card"><div class="k">炸板</div><div class="v down">40股</div><div class="d">封板率60.78%</div></div>
+  </div>
+  <p style="font-size:14px;"><b>判断：</b>亏钱效应已在高位股显性扩散（百花医药断板、双高标跌停、机构龙虎榜净卖誉衡药业1.91亿/杰克科技1.01亿），但尚未传导至中低位（连板晋级率仍过半）。这是典型的<b>「高位退潮、中低位分歧」</b>结构——机会集中在医药主线低位，陷阱集中在前期高位题材（有色、半导体设备、机器人）。</p>
+</section>
+
+<!-- 5 板块轮动与题材时机 -->
+<section>
+  <h2>五、板块轮动与题材时机</h2>
+  <div class="chart-sm" id="chart-theme"></div>
+  <table>
+    <thead><tr><th>题材</th><th>所处阶段</th><th>判断依据</th><th>策略匹配</th></tr></thead>
+    <tbody>
+      <tr><td><b>医药（创新药/CRO）</b></td><td>发酵期→高潮初期</td><td>连板上升（誉衡5天4板、亚泰3板）、20cm批量涨停、中军药明康德走强、产业逻辑扎实（BD出海+政策+业绩）</td><td>发酵期策略：分歧低吸+加中军；高潮期只看龙头。当前偏发酵末段，可低吸不可追高</td></tr>
+      <tr><td><b>电力/公用</b></td><td>启动期</td><td>大唐发电、京能电力涨停，高温+特高压催化</td><td>启动期追龙头（大唐发电），容量小，轻仓</td></tr>
+      <tr><td><b>算力/超节点</b></td><td>分歧期</td><td>海外业绩催化但板块内部割裂、中大盘缩量回落</td><td>分歧期观望，等新一轮一致性</td></tr>
+      <tr><td><b>有色金属</b></td><td>退潮期</td><td>-3.63%领跌，金价回调+获利了结</td><td>退潮期回避，等调整后看能否反包</td></tr>
+    </tbody>
+  </table>
+  <div class="judge"><b>题材时机判断：</b>医药题材是市场「无标的可炒」时的被迫选择，还是真正有生命力？——答案是<b>真正有生命力</b>：它由产业趋势（License-out 交易高频落地、海外商业化兑现）驱动，而非纯情绪。但两日大涨后短线进入兑现窗口，追高风险上升，次日看龙头溢价决定是否继续参与。</div>
+</section>
+
+<!-- 6 连板梯队 -->
+<section>
+  <h2>六、连板梯队（完整性检查）</h2>
+  <table>
+    <thead><tr><th>梯队</th><th>个股</th><th>换手质量</th></tr></thead>
+    <tbody>
+      <tr><td><b class="up">5板</b></td><td>秦安股份（603758）</td><td>机器人题材，连续换手板</td></tr>
+      <tr><td><b class="up">4板</b></td><td>一鸣食品（13天9板）、蓝盾光电（20cm）、京投发展、北京文化、皇氏集团、同力天启</td><td>一鸣/蓝盾为高位换手妖股，蓝盾封单10.38亿居首</td></tr>
+      <tr><td><b class="up">3板</b></td><td>城地香江、亚泰集团</td><td>亚泰（医药）换手充分，城地机构净卖</td></tr>
+      <tr><td><b>2板</b></td><td>兆日科技、澳洋健康、金螳螂、坤泰股份、中鼎股份、华西股份、惠天热电、风语筑、天洋新材、望变电气、誉衡药业(5天4板)、江河集团(4天3板)、德龙汇能(10天6板)等</td><td>医药2板（澳洋健康、誉衡）换手健康；德龙汇能换手极高（被举牌）</td></tr>
+      <tr><td><b>首板</b></td><td>39只（博济医药、万邦医药、南模生物、近岸蛋白、大唐发电等）</td><td>医药20cm首板质量最高</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:14px;"><b>梯队完整性：</b>5→4→3→2→1 板梯队基本完整，无断层，但<b>中位股（3进4、4进5）是最危险区</b>——高位退潮期接力中位股 = 高位站岗。梯队完整不代表安全，情绪退潮期中位股最容易先死。</p>
+</section>
+
+<!-- 7 龙虎榜博弈 -->
+<section>
+  <h2>七、龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>主体</th><th>动向</th><th>信号解读</th></tr></thead>
+    <tbody>
+      <tr><td>机构席位</td><td>合计净买入仅2909.7万；净卖誉衡药业-1.91亿、杰克科技-1.01亿、托伦斯-1.03亿</td><td>机构在医药高位兑现，警惕誉衡药业次日分歧</td></tr>
+      <tr><td>作手新一</td><td>净买+1.35亿：中鼎股份、星网锐捷</td><td>知名游资转向汽车零部件/算力硬件</td></tr>
+      <tr><td>知春路</td><td>净买+7942万：誉衡药业</td><td>游资逆机构买入医药龙头，分歧明显</td></tr>
+      <tr><td>东北猛男</td><td>净卖-1.61亿</td><td>大游资大幅兑现，情绪降温信号</td></tr>
+      <tr><td>北向资金</td><td>参与17只净买+1.34亿（深股通+2.69亿）</td><td>深股通逆势买天娱数科+1.58亿，与机构在誉衡、星网锐捷上分歧</td></tr>
+    </tbody>
+  </table>
+  <div class="judge"><b>博弈解读：</b>「机构卖、游资买」的分歧结构在医药龙头（誉衡药业）上最明显——机构兑现、游资知春路承接。龙虎榜只代表波动不代表趋势，但高位医药龙头的机构卖出值得警惕：<b>医药主线的确定性来自产业逻辑，但短线筹码已开始松动</b>。</div>
+</section>
+
+<!-- 8 风险评估 -->
+<section>
+  <h2>八、风险评估与仓位纪律</h2>
+  <div class="risk">
+    <b>当前风险等级：中高（短线防守）。</b><br>
+    ① 情绪退潮初期：涨停收缩、高度降级、亏钱效应扩散，短线赚钱难度上升；<br>
+    ② 高位股风险：一鸣食品、德龙汇能等极限妖股随时可能崩板，高位持仓者需果断纪律；<br>
+    ③ 主线过热风险：医药连续两日大涨，次日若龙头溢价不及预期（低开/炸板），主线也进入兑现窗口；<br>
+    ④ 大盘放量收阴：指数层面调整压力未释放完毕，MA20（3862）是生命线。<br>
+    <b>仓位纪律：总仓位降至防守档（≤5成）；不追高、不打板中位股；只做医药主线低位试错（轻仓）+ 电力防御。</b>
+  </div>
+</section>
+
+<!-- 9 明日策略 -->
+<section>
+  <h2>九、明日策略（8/14）</h2>
+  <table>
+    <thead><tr><th>情景</th><th>观察信号</th><th>应对</th></tr></thead>
+    <tbody>
+      <tr><td>医药主线延续</td><td>誉衡药业/亚泰集团高开不炸、博济医药等首板有溢价、药明康德不破位</td><td>轻仓试错医药首板/一进二，或分歧低吸主线中军</td></tr>
+      <tr><td>主线分歧加剧</td><td>医药高位股低开、炸板率继续抬升、涨停数&lt;50</td><td>空仓等待，看新题材能否接棒</td></tr>
+      <tr><td>全面退潮</td><td>高位妖股（一鸣/德龙）崩板、跌停扩散、指数破3862</td><td>防守为主，现金为王，等待亏钱效应收敛</td></tr>
+    </tbody>
+  </table>
+  <div class="judge"><b>空仓检验：</b>假设明天空仓，今天哪只票是舒服的买点？——坦白说，<b>没有特别舒服的买点</b>。医药首板追高赔率一般、高位妖股风险大、中位股是陷阱。若医药主线给出分歧低吸机会（龙头回踩不破位），才是相对舒服的试错点；否则空仓等待比强行交易更好。</div>
+</section>
+
+<div class="disclaimer">
+  <b>风险提示：</b>以上分析基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。短线博弈风险极高，任何投资决策应结合个人风险承受能力独立判断。过往表现不预示未来收益。
+</div>
+
+<footer>短线博弈复盘 · A股每日复盘 | 数据截至 2026-08-13 收盘 | 行情来源：交易所公开行情（腾讯自选股）；消息面来源：综合公开财经信息整理</footer>
+</div>
+
+<script>
+/* 题材阶段可视化：得分 0-100（阶段强度） */
+echarts.init(document.getElementById('chart-theme')).setOption({
+  tooltip: { trigger: 'axis' },
+  radar: {
+    indicator: [
+      { name: '涨停扩散', max: 100 },
+      { name: '连板高度', max: 100 },
+      { name: '中军承接', max: 100 },
+      { name: '产业逻辑', max: 100 },
+      { name: '资金强度', max: 100 },
+      { name: '持续性', max: 100 }
+    ],
+    radius: '62%'
+  },
+  series: [{
+    type: 'radar',
+    data: [
+      { name: '医药', value: [85, 80, 90, 95, 85, 88], areaStyle: { color: 'rgba(220,38,38,0.2)' } },
+      { name: '电力', value: [55, 45, 50, 60, 55, 58], areaStyle: { color: 'rgba(30,64,175,0.15)' } },
+      { name: '算力', value: [60, 55, 45, 75, 45, 55], areaStyle: { color: 'rgba(234,88,12,0.12)' } },
+      { name: '有色', value: [20, 25, 30, 40, 25, 20], areaStyle: { color: 'rgba(22,163,74,0.12)' } }
+    ]
+  }]
+});
+</script>
+</body>
+</html>

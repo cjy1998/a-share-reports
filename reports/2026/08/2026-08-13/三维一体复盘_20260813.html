@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三维一体看盘 · A股每日复盘 2026-08-13</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --red:#dc2626; --green:#16a34a; --accent:#1e40af;
+    --bg:#f6f7fb; --card:#ffffff; --border:#e5e7eb;
+    --text:#1f2937; --muted:#6b7280; --soft:#eef2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:24px 16px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  header{background:linear-gradient(135deg,#1e3a5f,#1e40af);color:#fff;border-radius:14px;padding:28px 30px;margin-bottom:18px;}
+  header h1{font-size:26px;letter-spacing:1px;}
+  header .sub{margin-top:6px;font-size:14px;opacity:.85;}
+  header .tag{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 14px;font-size:12px;margin-top:10px;}
+  .tldr{background:var(--card);border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:12px;padding:20px 24px;margin-bottom:22px;}
+  .tldr h2{font-size:17px;color:var(--accent);margin-bottom:10px;}
+  .tldr .verdict{font-size:16px;font-weight:600;margin-bottom:10px;}
+  .tldr .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px;}
+  .tldr .cell{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;}
+  .tldr .cell b{display:block;font-size:18px;}
+  .up{color:var(--red);} .down{color:var(--green);}
+  section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 24px;margin-bottom:18px;}
+  section h2{font-size:19px;color:var(--accent);border-bottom:2px solid var(--soft);padding-bottom:8px;margin-bottom:14px;}
+  section h3{font-size:15px;color:#374151;margin:16px 0 8px;}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0;}
+  .card{background:#fafbff;border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .card .k{font-size:12px;color:var(--muted);}
+  .card .v{font-size:20px;font-weight:700;margin-top:2px;}
+  .card .d{font-size:12px;margin-top:2px;}
+  .chart{width:100%;height:400px;margin:10px 0;}
+  .chart-sm{width:100%;height:320px;margin:10px 0;}
+  .verdict-box{background:var(--soft);border-radius:10px;padding:14px 18px;margin:12px 0;font-size:14px;}
+  .verdict-box b{color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;}
+  th,td{padding:8px 10px;border:1px solid var(--border);text-align:left;}
+  th{background:var(--soft);color:#374151;font-weight:600;white-space:nowrap;}
+  tr:nth-child(even){background:#fafbff;}
+  .badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12px;color:#fff;}
+  .b-p0{background:#dc2626;} .b-p1{background:#ea580c;} .b-p2{background:#2563eb;} .b-p3{background:#6b7280;}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0;}
+  .step{background:#fafbff;border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:10px;padding:14px;}
+  .step h4{font-size:14px;margin-bottom:6px;}
+  .step p{font-size:13px;color:#374151;}
+  ul.clean{margin:8px 0 8px 20px;}
+  ul.clean li{margin-bottom:6px;font-size:14px;}
+  .note{font-size:12px;color:var(--muted);margin-top:6px;}
+  .disclaimer{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:14px 18px;font-size:13px;color:#9a3412;margin-top:14px;}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:16px 0 8px;}
+  .flex{display:flex;gap:8px;flex-wrap:wrap;}
+  .pill{border:1px solid var(--border);background:#fff;border-radius:20px;padding:2px 12px;font-size:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>三维一体看盘 · A股每日复盘</h1>
+  <div class="sub">2026年8月13日（周四）收盘 · 风险面 / 进攻面 / 情绪面 三维共振研判</div>
+  <span class="tag">路径一：技术面三维分析</span>
+</header>
+
+<!-- ===================== TLDR ===================== -->
+<div class="tldr">
+  <h2>首屏结论卡</h2>
+  <div class="verdict">今日定性：<span style="color:var(--accent)">「修复中继、短线退潮信号初现」</span> —— 指数冲高回落放量收阴，权重抗跌、题材普跌；三维共振结论：<span class="up">风险面宜谨慎</span> / <span class="up">进攻面待确认</span> / <span class="down">情绪面降温</span></div>
+  <div class="grid">
+    <div class="cell">上证指数<b>3926.96</b><span class="down">▼ -0.50%</span></div>
+    <div class="cell">深证成指<b>14289.44</b><span class="down">▼ -0.87%</span></div>
+    <div class="cell">创业板指<b>3586.04</b><span class="down">▼ -0.45%</span></div>
+    <div class="cell">两市成交<b>2.55万亿</b><span class="up">▲ 放量3985亿</span></div>
+    <div class="cell">涨 / 跌<b class="up">1143</b> / <b class="down">4317</b><span>赚钱效应≈20%</span></div>
+    <div class="cell">涨停 / 跌停<b class="up">62</b> / <b class="down">4</b><span>炸板率≈39%</span></div>
+  </div>
+  <div class="note">数据时点：2026-08-13 收盘（行情接口 / 交易所公开数据）；两融为 T+1 口径（截至 8/12）。</div>
+</div>
+
+<!-- ===================== 盘面总览 ===================== -->
+<section>
+  <h2>盘面总览：高开冲高回落，放量普跌</h2>
+  <p>早盘受隔夜海外科技股走强带动三大指数集体高开（创业板一度涨超 2%），午后资金兑现、尾盘集体跳水翻绿。上证指数跌幅最小（-0.50%），中证1000（-1.00%）、科创50（-1.11%）等中小盘跌幅居前，呈<b>权重相对抗跌、题材个股普跌</b>的分化格局。两市成交 2.55 万亿，较上日放量约 3985 亿，属「放量下跌」——上方抛压与低位承接并存，多空分歧明显加剧。</p>
+  <div class="card-grid">
+    <div class="card"><div class="k">上证指数</div><div class="v">3926.96</div><div class="d down">-0.50% · 5日+0.68%</div></div>
+    <div class="card"><div class="k">深证成指</div><div class="v">14289.44</div><div class="d down">-0.87% · 5日+1.27%</div></div>
+    <div class="card"><div class="k">创业板指</div><div class="v">3586.04</div><div class="d down">-0.45% · 5日+2.00%</div></div>
+    <div class="card"><div class="k">科创50</div><div class="v">1717.75</div><div class="d down">-1.11% · 5日+0.97%</div></div>
+    <div class="card"><div class="k">沪深300</div><div class="v">4663.95</div><div class="d down">-0.57% · 5日+0.27%</div></div>
+    <div class="card"><div class="k">中证500</div><div class="v">7968.38</div><div class="d down">-0.96% · 5日+1.78%</div></div>
+    <div class="card"><div class="k">中证1000</div><div class="v">7715.89</div><div class="d down">-1.00% · 5日+2.46%</div></div>
+    <div class="card"><div class="k">国证2000</div><div class="v">10036.35</div><div class="d down">-1.07% · 5日+2.58%</div></div>
+  </div>
+  <h3>涨跌分布（全市场温度）</h3>
+  <div id="chart-dist" class="chart-sm"></div>
+  <div class="note">全市场 1143 家上涨（含涨停62）、4317 家下跌（含跌停4）、平盘83；上涨家数占比约 20%，属近一年约 27% 交易日才会出现的偏低热度区间。数据来源：交易所公开统计，2026-08-13 收盘。</div>
+</section>
+
+<!-- ===================== 维度一 风险面 ===================== -->
+<section>
+  <h2>维度一 · 风险面：上证指数 —— 修复结构未坏，上方三重压制</h2>
+  <div class="verdict-box"><b>一句话定性：宜谨慎。</b> 指数站上 20 日线、MACD 低位金叉红柱放大，7 月中旬以来的修复结构未破坏；但今日高开低走收阴，KDJ 已入超买区，且上方 60 日线（3988）与年线（3972）构筑密集压力带，短线冲高即遇抛压，需要放量才能突破。</div>
+  <div class="card-grid">
+    <div class="card"><div class="k">MA5 / MA10</div><div class="v">3943 / 3896</div><div class="d">现价跌破MA5、站上MA10</div></div>
+    <div class="card"><div class="k">MA20 / MA60</div><div class="v">3862 / 3988</div><div class="d">站上20日线、受压60日线</div></div>
+    <div class="card"><div class="k">年线 MA250</div><div class="v">3972</div><div class="d">现价 3927 低于年线</div></div>
+    <div class="card"><div class="k">MACD</div><div class="v up">红柱39.4</div><div class="d">DIF -7.0 &gt; DEA -26.7 金叉</div></div>
+    <div class="card"><div class="k">KDJ</div><div class="v up">K83 / D82 / J86</div><div class="d">高位超买区</div></div>
+    <div class="card"><div class="k">BOLL</div><div class="v">3746-3978</div><div class="d">中轨3862，现价贴近上轨</div></div>
+  </div>
+  <h3>上证指数 · 日K线（近60个交易日）</h3>
+  <div id="chart-sh-day" class="chart"></div>
+  <h3>上证指数 · 周K线（近12周）—— 7月中旬周线-5.81%后连续三周修复</h3>
+  <div id="chart-sh-week" class="chart-sm"></div>
+  <p style="font-size:14px;">周线视角：7月17日当周大跌 5.81% 构成周线级别低点转折，其后连续三周反弹（+1.33% / +0.47% / +2.81%），本周暂 -0.33%。当前处于<b>跌破年线后的反抽修复阶段</b>，3988-4000 区间（60日线+整数关口）是修复能否延续的关键试金石。</p>
+</section>
+
+<!-- ===================== 维度二 进攻面 ===================== -->
+<section>
+  <h2>维度二 · 进攻面：国证2000 —— 短线进攻性强，但已进入高位钝化区</h2>
+  <div class="verdict-box"><b>方向判断：短线可进攻、追高需谨慎。</b> 国证2000 近10日大涨 13.2%、上周单周 +9.21%，是这轮修复行情中反弹斜率最陡的小盘宽基，短期均线多头排列、MACD 红柱放大，进攻性显著强于上证；但今日已现回调（-1.07%），KDJ 高位钝化（K90/D89/J93）、现价仍受 60/120/250 日线压制，属「超跌强反弹」而非「趋势反转确立」——可进攻，但等回踩确认而非追高。</div>
+  <div class="card-grid">
+    <div class="card"><div class="k">收盘</div><div class="v">10036.35</div><div class="d down">-1.07% · 近10日+13.2%</div></div>
+    <div class="card"><div class="k">MA5 / MA20</div><div class="v">10043 / 9442</div><div class="d">现价贴近MA5、远高于MA20</div></div>
+    <div class="card"><div class="k">MA60 / MA250</div><div class="v">10456 / 10235</div><div class="d">现价受两条长均线压制</div></div>
+    <div class="card"><div class="k">MACD</div><div class="v up">红柱319</div><div class="d">DIF -58 &gt; DEA -218 金叉发散</div></div>
+    <div class="card"><div class="k">KDJ</div><div class="v up">K90 / D89 / J93</div><div class="d">高位钝化（超买）</div></div>
+    <div class="card"><div class="k">BOLL</div><div class="v">8608-10276</div><div class="d">现价贴近上轨10276</div></div>
+  </div>
+  <h3>国证2000 · 日K线（近45个交易日）</h3>
+  <div id="chart-gz2000" class="chart"></div>
+  <p style="font-size:14px;">相对强弱：国证2000 近10日 +13.2% vs 上证 +3.21%，小盘显著跑赢大盘，显示本轮修复以<b>超跌小盘弹性修复</b>为主线。7月以来中证2000/国证2000相关ETF合计净流入近70亿元，份额增长近120%，资金对小市值方向配置意愿回升。但短线斜率过陡、超买钝化，年线 10235 是第一道强阻力，突破前视为「修复行情」而非「趋势主升」。</p>
+</section>
+
+<!-- ===================== 维度三 情绪面 ===================== -->
+<section>
+  <h2>维度三 · 情绪面：全A温度 —— 温度偏低、短线情绪降温</h2>
+  <div class="verdict-box"><b>情绪定位：退潮分歧初期。</b> 上涨占比约20%、涨停62家但炸板率升至39%（40股封板未遂）、高位人气股亏钱效应扩散（传智教育、高争民爆跌停，百花医药断板、连板高度降至5板）——短线情绪较昨日明显降温，赚钱效应集中于医药等少数方向，亏钱效应开始在高位股显现。量能虽放大，但属于<b>分歧换手</b>而非一致性做多。</div>
+  <div class="card-grid">
+    <div class="card"><div class="k">涨停 / 跌停</div><div class="v up">62 / 4</div><div class="d">封板率60.78% · 炸板率≈39%</div></div>
+    <div class="card"><div class="k">连板股</div><div class="v">22只</div><div class="d">最高5板（秦安股份）</div></div>
+    <div class="card"><div class="k">昨日涨停今日表现</div><div class="v">45%</div><div class="d">溢价一般</div></div>
+    <div class="card"><div class="k">两市成交</div><div class="v up">2.55万亿</div><div class="d up">▲ 放量约3985亿</div></div>
+    <div class="card"><div class="k">两融余额(8/12)</div><div class="v up">2.64万亿</div><div class="d up">+93.88亿 · 7日连增</div></div>
+    <div class="card"><div class="k">北向(龙虎榜口径)</div><div class="v up">+1.34亿</div><div class="d">深股通+2.69亿</div></div>
+  </div>
+
+  <h3>连板梯队（高度降至5板，高位亏钱效应初现）</h3>
+  <table>
+    <thead><tr><th>梯队</th><th>个股</th><th>题材 / 备注</th></tr></thead>
+    <tbody>
+      <tr><td><b class="up">5板</b></td><td>秦安股份</td><td>柔性触觉传感器 / 发动机零部件 · 全市场最高板</td></tr>
+      <tr><td><b class="up">4板</b></td><td>一鸣食品（13天9板）、蓝盾光电（20cm）、京投发展、北京文化、皇氏集团、同力天启</td><td>消费 / 光电监测 / 地产 / 影视 / 乳业 / 算电协同</td></tr>
+      <tr><td><b class="up">3板</b></td><td>城地香江（算力租赁）、亚泰集团（创新药/猴痘）、誉衡药业（5天4板）、德龙汇能（10天6板）、江河集团（4天3板）</td><td>算力 / 医药 / 氢能 / 医疗建筑</td></tr>
+      <tr><td><b>2板</b></td><td>兆日科技、澳洋健康、金螳螂、坤泰股份、中鼎股份、华西股份、惠天热电、风语筑、天洋新材、望变电气等14只</td><td>多题材分散</td></tr>
+      <tr><td><b class="down">断板警示</b></td><td>百花医药（昨日7板断板）、传智教育、高争民爆（跌停）、风范股份、恒银科技（跌超6%）</td><td>高位股亏钱效应扩散</td></tr>
+    </tbody>
+  </table>
+  <div class="note">连板梯队数据来源：交易所/财联社口径（2026-08-13）；涨停62只中含3只ST股，不含ST口径为59只、封板率63%。</div>
+
+  <h3>龙虎榜博弈：机构兑现高位、游资分歧</h3>
+  <table>
+    <thead><tr><th>主体</th><th>动向</th><th>代表个股</th></tr></thead>
+    <tbody>
+      <tr><td>机构席位</td><td>合计净买入 2909.7万（净买13 / 净卖15），整体偏谨慎</td><td>净买：麦迪科技+2.95亿（逆势抄底跌停股）；净卖：誉衡药业-1.91亿、杰克科技-1.01亿、托伦斯-1.03亿</td></tr>
+      <tr><td>知名游资</td><td>作手新一 +1.35亿（买中鼎股份/星网锐捷）；知春路 +7942万（买誉衡药业）；东北猛男 -1.61亿（大额卖出）</td><td>游资接力算力/汽车零部件，高位兑现医药</td></tr>
+      <tr><td>北向资金</td><td>参与17只净买+1.34亿（沪股通-1.35亿 / 深股通+2.69亿）；全天成交3147.7亿占两市12.3%</td><td>净买：天娱数科+1.58亿；与机构在通宇通讯、誉衡药业、星网锐捷上方向相反</td></tr>
+      <tr><td>融资盘</td><td>两融余额7日连增，电子行业融资净买入44.87亿居首</td><td>天孚通信+6.85亿、香农芯创、永鼎股份</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== 主线面 ===================== -->
+<section>
+  <h2>主线面：医药一枝独秀，防御方向承接</h2>
+  <div class="verdict-box"><b>主线判断：医药（CRO/创新药/医疗服务）是唯一具备持续性的强主线。</b> 领涨板块高度聚焦于医药产业链（估值低位 + BD出海放量 + 政策红利 + 业绩修复 + 药明康德禁令利好五重共振），涨停14只居行业首位；电力、大金融（银行/券商）以防御属性承接资金；有色金属/贵金属、教育、房地产、光伏设备领跌，前期热门成长方向（半导体设备、机器人、存储）同步调整。</div>
+  <h3>领涨 / 领跌板块（有精确口径数据）</h3>
+  <div id="chart-sector" class="chart-sm"></div>
+  <div class="note">行业涨幅口径：申万一级；CRO为概念板块（+4.31%）。领跌方向（贵金属、工业金属、教育、房地产、光伏设备、玻璃玻纤等）跌幅居前，具体数值口径分散未逐项展示。数据来源：板块行情（2026-08-13 收盘）。</div>
+  <h3>板块轮动优先级（次日盯盘排序）</h3>
+  <table>
+    <thead><tr><th>级别</th><th>方向</th><th>逻辑</th><th>操作含义</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-p0">P0</span></td><td>医药（CRO / 创新药 / 医疗服务）</td><td>BD出海放量+政策+业绩+估值低位，当日最强主线、涨停最集中</td><td>次日最核心盯盘方向，重点看龙头能否延续</td></tr>
+      <tr><td><span class="badge b-p1">P1</span></td><td>电力 / 公用事业</td><td>高温用电+特高压规划+防御属性，大唐发电、京能电力涨停</td><td>有较强承接，关注能否升级为补涨主线</td></tr>
+      <tr><td><span class="badge b-p2">P2</span></td><td>算力 / 超节点（光通信、PCB）</td><td>海外算力业绩超预期（Nebius +454%、CoreWeave翻倍），但板块内部割裂、中大盘缩量</td><td>逻辑存在但资金未聚焦，只做观察</td></tr>
+      <tr><td><span class="badge b-p3">P3</span></td><td>有色 / 贵金属、高位连板股</td><td>金价回落、大宗走弱；高位股亏钱效应扩散</td><td>退潮方向，谨慎回避</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== 买点推演 ===================== -->
+<section>
+  <h2>买点推演：三档建仓参考（条件 → 操作 → 止损）</h2>
+  <div class="steps">
+    <div class="step">
+      <h4>第1档 · 左侧试探</h4>
+      <p><b>条件：</b>上证回踩 MA20（3862）与布林中轨区域，缩量止跌 + 出现底分型。</p>
+      <p><b>操作：</b>轻仓试探医药主线低位票 / 防御方向。</p>
+      <p><b>止损：</b>跌破 3820（7月下旬平台）即离场，不扛单。</p>
+    </div>
+    <div class="step">
+      <h4>第2档 · 趋势跟进</h4>
+      <p><b>条件：</b>放量收复 MA60（3988）并站稳 4000 整数关口，MACD 红柱延续。</p>
+      <p><b>操作：</b>回补仓位，顺势跟主线；国证2000 需同步站上年线 10235。</p>
+      <p><b>止损：</b>回踩失守 3960（5日线）减仓一半。</p>
+    </div>
+    <div class="step">
+      <h4>第3档 · 突破加仓</h4>
+      <p><b>条件：</b>放量突破前高 4070-4080 一带（7月中旬压力区）并确认。</p>
+      <p><b>操作：</b>突破确认后加仓，主攻主线板块。</p>
+      <p><b>止损：</b>假突破回落到 4000 下方止损。</p>
+    </div>
+  </div>
+  <p style="font-size:13px;color:var(--muted);">当前判断：未满足任何一档条件——今日为「放量收阴+短线退潮」结构，宜等待信号确认而非提前押注；宁可错过机会，不做无把握的决策。第1档的回踩点最值得优先跟踪。</p>
+</section>
+
+<!-- ===================== 次日关注 ===================== -->
+<section>
+  <h2>次日开盘关注清单</h2>
+  <ul class="clean">
+    <li><b>主线验证：</b>医药方向（誉衡药业、亚泰集团、博济医药等）次日溢价如何？必须强于旧主线，若高开低走则主线退潮风险上升。</li>
+    <li><b>容量票底线：</b>药明康德（+2.07%）等医药容量票不能破位；银行、电力等防御容量票维持承接。</li>
+    <li><b>高位票警示：</b>一鸣食品（13天9板）、德龙汇能（10天6板）、秦安股份（5板）不能炸板——炸板即情绪退潮确认。</li>
+    <li><b>量能信号：</b>成交额能否维持 2.2 万亿以上；缩量回落为正常洗盘，继续放量下跌则调整未结束。</li>
+    <li><b>退潮信号：</b>涨停家数降至 50 以下、炸板率继续抬升、跌停家数扩大、医药补跌——任一出现即确认退潮，仓位降至防守档。</li>
+    <li><b>资金信号：</b>两融能否延续净流入（连续7日增后是否停滞）；北向（龙虎榜口径）是否延续深股通净买。</li>
+  </ul>
+  <div class="disclaimer">
+    <b>风险提示：</b>以上分析基于公开数据与量化统计，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+</section>
+
+<footer>
+  三维一体看盘 · A股每日复盘 | 数据截至 2026-08-13 收盘 | 行情来源：交易所公开行情（腾讯自选股）；消息面来源：综合公开财经信息整理<br>
+  本报告由复盘流程自动生成，仅供研究参考，不构成投资建议。
+</footer>
+
+</div>
+
+<script>
+/* ===================== 工具函数 ===================== */
+function calcMA(data, n) {
+  var res = [], sum = 0;
+  for (var i = 0; i < data.length; i++) {
+    sum += data[i];
+    if (i >= n) sum -= data[i - n];
+    res.push(i >= n - 1 ? +(sum / n).toFixed(2) : null);
+  }
+  return res;
+}
+var RED = '#dc2626', GREEN = '#16a34a';
+
+/* ===================== 涨跌分布 ===================== */
+echarts.init(document.getElementById('chart-dist')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 40, right: 16, top: 30, bottom: 40 },
+  xAxis: { type: 'category',
+    data: ['涨停','7%以上','5~7%','2~5%','0~2%','平盘','0~-2%','-2~-5%','-5~-7%','-7%以下','跌停'],
+    axisLabel: { rotate: 40, fontSize: 11 } },
+  yAxis: { type: 'value', name: '家数' },
+  series: [{
+    name: '家数', type: 'bar', barMaxWidth: 30,
+    data: [
+      { value: 62, itemStyle: { color: RED } },
+      { value: 50, itemStyle: { color: RED } },
+      { value: 55, itemStyle: { color: RED } },
+      { value: 262, itemStyle: { color: RED } },
+      { value: 714, itemStyle: { color: RED } },
+      { value: 83, itemStyle: { color: '#9ca3af' } },
+      { value: 2447, itemStyle: { color: GREEN } },
+      { value: 1743, itemStyle: { color: GREEN } },
+      { value: 91, itemStyle: { color: GREEN } },
+      { value: 32, itemStyle: { color: GREEN } },
+      { value: 4, itemStyle: { color: GREEN } }
+    ]
+  }]
+});
+
+/* ===================== 上证日K ===================== */
+(function () {
+  var dates = ['2026-05-21','2026-05-22','2026-05-25','2026-05-26','2026-05-27','2026-05-28','2026-05-29','2026-06-01','2026-06-02','2026-06-03','2026-06-04','2026-06-05','2026-06-08','2026-06-09','2026-06-10','2026-06-11','2026-06-12','2026-06-15','2026-06-16','2026-06-17','2026-06-18','2026-06-22','2026-06-23','2026-06-24','2026-06-25','2026-06-26','2026-06-29','2026-06-30','2026-07-01','2026-07-02','2026-07-03','2026-07-06','2026-07-07','2026-07-08','2026-07-09','2026-07-10','2026-07-13','2026-07-14','2026-07-15','2026-07-16','2026-07-17','2026-07-20','2026-07-21','2026-07-22','2026-07-23','2026-07-24','2026-07-27','2026-07-28','2026-07-29','2026-07-30','2026-07-31','2026-08-03','2026-08-04','2026-08-05','2026-08-06','2026-08-07','2026-08-10','2026-08-11','2026-08-12','2026-08-13'];
+  var ohlc = [
+    [4174.38,4077.28,4074.22,4199.53],[4096.17,4112.90,4067.75,4120.09],[4126.34,4152.57,4119.80,4153.88],[4137.32,4145.37,4104.46,4150.29],[4138.81,4093.73,4077.62,4153.56],[4080.30,4098.64,4055.83,4110.78],[4110.52,4068.57,4055.89,4112.96],
+    [4067.16,4057.74,4045.69,4093.04],[4061.46,4075.10,4032.58,4089.57],[4068.34,4083.97,4059.91,4107.05],[4053.67,4057.78,4043.43,4080.72],[4044.83,4027.74,4015.06,4078.93],[3938.71,3959.34,3927.85,4007.49],[3977.54,4010.03,3955.91,4010.87],[3985.12,3993.23,3963.44,4006.31],[3979.71,3987.01,3958.44,3997.48],[4017.86,4031.51,4008.18,4060.27],[4053.58,4096.47,4051.07,4097.17],[4094.21,4091.89,4077.87,4103.93],[4074.29,4108.08,4073.73,4109.96],[4094.23,4090.48,4080.29,4117.45],
+    [4093.95,4163.10,4070.17,4164.42],[4153.59,4106.25,4085.59,4175.35],[4090.10,4110.81,4075.49,4117.28],[4103.48,4120.28,4093.01,4133.10],[4098.69,4027.26,4007.86,4099.78],[4026.69,4073.90,3992.55,4075.33],[4058.17,4094.40,4052.17,4097.42],[4090.76,4112.45,4087.54,4143.31],[4054.09,4028.90,4019.21,4093.68],[4031.34,4043.64,4027.26,4073.88],
+    [4059.19,4041.24,4005.41,4060.07],[4019.49,3990.24,3971.71,4028.51],[3996.81,3970.88,3967.91,4016.03],[3977.55,4036.59,3938.88,4040.54],[4031.54,3996.16,3995.81,4074.83],[3966.02,3913.79,3900.67,3983.05],[3909.27,3967.13,3869.30,3967.13],[3963.73,3955.58,3943.70,3981.67],[3912.38,3882.41,3867.60,3940.45],[3865.32,3764.15,3745.17,3869.21],[3791.66,3796.28,3741.11,3831.66],[3812.16,3864.37,3743.36,3864.60],[3839.67,3867.03,3839.67,3884.44],[3868.09,3876.78,3851.71,3878.83],[3853.63,3814.20,3808.64,3861.04],[3808.90,3858.25,3793.45,3858.31],[3823.13,3813.31,3797.37,3844.01],[3823.29,3828.47,3782.48,3845.77],[3812.11,3804.69,3767.50,3839.34],[3833.54,3832.26,3822.37,3847.09],
+    [3812.61,3809.66,3797.64,3827.64],[3816.37,3822.28,3799.52,3831.94],[3815.12,3878.43,3815.12,3884.40],[3864.27,3900.35,3864.27,3902.05],[3896.49,3940.04,3885.62,3940.93],[3943.82,3966.59,3938.63,3967.59],[3950.71,3934.09,3930.64,3966.39],[3933.55,3946.68,3927.55,3950.62],[3957.16,3926.96,3924.64,3968.48]
+  ];
+  var closes = ohlc.map(function (o) { return o[1]; });
+  var vols = [7272187,5894596,6159309,6547778,6604674,6211800,7315977,6760258,6422447,6684526,6211948,6629186,6592936,5765701,5986947,5685452,7431311,6789078,6156683,6080774,6581161,7436994,7090039,6445275,6704599,6601087,6591999,5984122,6723318,6562336,6020097,5903649,5144531,4962294,5530640,6274501,5909074,5799821,5762095,5352819,6504510,7092341,7350219,6142552,5621226,5082039,5048795,4948291,5712264,5922989,5975294,5245170,5403249,5921551,5885553,5649886,5421181,5294909,5032570,5727937];
+  echarts.init(document.getElementById('chart-sh-day')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+    legend: { data: ['日K', 'MA5', 'MA10', 'MA20', 'MA60', '成交量'], top: 0 },
+    grid: [{ left: 60, right: 16, top: 40, height: '58%' }, { left: 60, right: 16, top: '76%', height: '16%' }],
+    xAxis: [
+      { type: 'category', data: dates, gridIndex: 0, axisLabel: { fontSize: 10 } },
+      { type: 'category', data: dates, gridIndex: 1, axisLabel: { show: false } }
+    ],
+    yAxis: [
+      { scale: true, gridIndex: 0, splitLine: { lineStyle: { color: '#eef0f4' } } },
+      { gridIndex: 1, splitLine: { show: false }, axisLabel: { show: false } }
+    ],
+    dataZoom: [{ type: 'inside', xAxisIndex: [0, 1], start: 20, end: 100 }],
+    series: [
+      { name: '日K', type: 'candlestick', data: ohlc,
+        itemStyle: { color: RED, color0: GREEN, borderColor: RED, borderColor0: GREEN } },
+      { name: 'MA5', type: 'line', data: calcMA(closes, 5), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#f59e0b' } },
+      { name: 'MA10', type: 'line', data: calcMA(closes, 10), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#3b82f6' } },
+      { name: 'MA20', type: 'line', data: calcMA(closes, 20), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#8b5cf6' } },
+      { name: 'MA60', type: 'line', data: calcMA(closes, 60), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#64748b' } },
+      { name: '成交量', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: vols.map(function (v) { return v; }), itemStyle: { color: '#c7d2fe' } }
+    ]
+  });
+})();
+
+/* ===================== 上证周K ===================== */
+(function () {
+  var dates = ['2026-05-29','2026-06-05','2026-06-12','2026-06-18','2026-06-26','2026-07-03','2026-07-10','2026-07-17','2026-07-24','2026-07-31','2026-08-07','2026-08-13'];
+  var ohlc = [
+    [4126.34,4068.57,4055.83,4153.88],[4067.16,4027.74,4015.06,4107.05],[3938.71,4031.51,3927.85,4060.27],[4053.58,4090.48,4051.07,4117.45],[4093.95,4027.26,4007.86,4175.35],[4026.69,4043.64,3992.55,4143.31],[4059.19,3996.16,3938.88,4074.83],[3966.02,3764.15,3745.17,3983.05],[3791.66,3814.20,3741.11,3884.44],[3808.90,3832.26,3767.50,3858.31],[3812.61,3940.04,3797.64,3940.93],[3943.82,3926.96,3924.64,3968.48]
+  ];
+  echarts.init(document.getElementById('chart-sh-week')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+    grid: { left: 60, right: 16, top: 30, bottom: 40 },
+    xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10, rotate: 20 } },
+    yAxis: { scale: true, splitLine: { lineStyle: { color: '#eef0f4' } } },
+    series: [{ name: '周K', type: 'candlestick', data: ohlc,
+      itemStyle: { color: RED, color0: GREEN, borderColor: RED, borderColor0: GREEN } }]
+  });
+})();
+
+/* ===================== 国证2000 日K ===================== */
+(function () {
+  var dates = ['2026-06-11','2026-06-12','2026-06-15','2026-06-16','2026-06-17','2026-06-18','2026-06-22','2026-06-23','2026-06-24','2026-06-25','2026-06-26','2026-06-29','2026-06-30','2026-07-01','2026-07-02','2026-07-03','2026-07-06','2026-07-07','2026-07-08','2026-07-09','2026-07-10','2026-07-13','2026-07-14','2026-07-15','2026-07-16','2026-07-17','2026-07-20','2026-07-21','2026-07-22','2026-07-23','2026-07-24','2026-07-27','2026-07-28','2026-07-29','2026-07-30','2026-07-31','2026-08-03','2026-08-04','2026-08-05','2026-08-06','2026-08-07','2026-08-10','2026-08-11','2026-08-12','2026-08-13'];
+  var ohlc = [
+    [10594.46,10601.91,10499.46,10679.95],[10765.16,10661.05,10619.37,10854.61],[10739.89,11055.24,10739.89,11055.24],[11061.98,11210.47,11031.05,11246.62],[11126.47,11254.67,11126.22,11277.94],[11214.47,11336.77,11196.30,11369.75],[11387.71,11451.23,11121.25,11451.30],[11431.10,11295.39,11227.09,11508.55],[11249.90,11394.36,11134.41,11402.07],[11402.20,11380.33,11287.73,11468.26],[11313.47,11088.80,11046.56,11324.60],[11103.52,11062.33,10826.96,11165.88],[11035.11,11335.65,10987.85,11340.81],[11353.63,11462.91,11342.27,11531.61],[11252.66,11192.79,11158.32,11492.19],[11194.47,11189.64,11104.42,11317.99],[11230.71,10990.10,10939.34,11272.98],[10943.73,10719.78,10674.24,11008.85],[10738.19,10485.82,10477.39,10750.33],[10529.67,10690.70,10277.24,10703.17],[10692.07,10604.18,10604.18,10898.08],[10522.08,10047.39,10020.65,10564.98],[10051.66,10204.30,9849.87,10214.84],[10239.53,10090.29,10048.49,10292.88],[9966.63,9880.07,9830.79,10136.13],[9839.29,9271.69,9246.30,9847.17],[9383.01,8982.84,8809.67,9438.62],[8999.34,9305.66,8571.20,9308.02],[9224.71,9187.62,9131.89,9359.47],[9188.72,9259.74,9134.58,9305.87],[9148.28,9000.00,9000.00,9230.45],[8978.54,9306.25,8969.07,9306.25],[9198.95,9085.66,9043.12,9293.72],[9079.41,9144.23,8918.45,9192.91],[9091.94,8866.24,8812.46,9164.55],[9082.34,9130.20,9082.34,9272.69],[9120.54,9163.45,9106.70,9200.12],[9233.35,9430.38,9201.93,9458.08],[9412.96,9707.01,9412.96,9737.76],[9654.64,9784.07,9652.24,9822.69],[9792.57,9971.30,9663.84,9971.88],[10022.10,10058.63,9912.25,10059.68],[10004.86,10004.48,9925.88,10113.56],[10013.93,10145.08,10004.88,10149.61],[10206.81,10036.35,10036.35,10248.43]
+  ];
+  var closes = ohlc.map(function (o) { return o[1]; });
+  echarts.init(document.getElementById('chart-gz2000')).setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+    legend: { data: ['日K', 'MA5', 'MA20', 'MA60', 'MA250'], top: 0 },
+    grid: { left: 70, right: 16, top: 40, bottom: 40 },
+    xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 10, rotate: 30 } },
+    yAxis: { scale: true, splitLine: { lineStyle: { color: '#eef0f4' } } },
+    dataZoom: [{ type: 'inside', start: 0, end: 100 }],
+    series: [
+      { name: '日K', type: 'candlestick', data: ohlc,
+        itemStyle: { color: RED, color0: GREEN, borderColor: RED, borderColor0: GREEN } },
+      { name: 'MA5', type: 'line', data: calcMA(closes, 5), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#f59e0b' } },
+      { name: 'MA20', type: 'line', data: calcMA(closes, 20), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#8b5cf6' } },
+      { name: 'MA60', type: 'line', data: calcMA(closes, 60), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#64748b' } },
+      { name: 'MA250', type: 'line', data: calcMA(closes, 250), smooth: true, symbol: 'none', lineStyle: { width: 1, color: '#1e40af' } }
+    ]
+  });
+})();
+
+/* ===================== 板块涨跌 ===================== */
+(function () {
+  var names = ['医疗服务','生物制品','国有大行','综合','中药','医疗器械','CRO(概念)','有色金属'];
+  var vals = [2.41, 1.53, 1.16, 0.93, 0.83, 0.78, 4.31, -3.63];
+  echarts.init(document.getElementById('chart-sector')).setOption({
+    tooltip: { trigger: 'axis', formatter: function (p) { return p[0].name + '：' + p[0].value + '%'; } },
+    grid: { left: 110, right: 40, top: 10, bottom: 30 },
+    xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+    yAxis: { type: 'category', data: names },
+    series: [{
+      type: 'bar', barMaxWidth: 22,
+      data: vals.map(function (v) {
+        return { value: v, itemStyle: { color: v >= 0 ? RED : GREEN, borderRadius: v >= 0 ? [0,4,4,0] : [4,0,0,4] } };
+      }),
+      label: { show: true, position: 'right', formatter: '{c}%', fontSize: 11 }
+    }]
+  });
+})();
+</script>
+</body>
+</html>
