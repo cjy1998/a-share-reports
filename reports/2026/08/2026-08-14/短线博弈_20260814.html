@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-14 短线博弈复盘</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --red: #dc2626; --green: #16a34a;
+    --header-from: #1a1a2e; --header-to: #1e3a5f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 26px 28px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; }
+  .header .meta { opacity: .88; font-size: .85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
+  }
+  .tldr h2 { font-size: .95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.15em; font-size: .9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 700; margin: 30px 0 12px;
+    padding: 8px 12px; border-left: 4px solid var(--accent);
+    background: #eef2ff; border-radius: 4px; color: var(--header-from);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 14px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: .8rem; color: var(--muted); }
+  .card .val { font-size: 1.35rem; font-weight: 700; margin-top: 3px; }
+  .card .sub { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: .88rem; margin-bottom: 14px; }
+  .note b { color: var(--header-from); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .chart-box .chart { width: 100%; height: 320px; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #eef2ff; color: var(--header-from); font-weight: 600; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 600; white-space: nowrap; }
+  .b-red { background: #fef2f2; color: #b91c1c; }
+  .b-amber { background: #fffbeb; color: #b45309; }
+  .b-green { background: #f0fdf4; color: #15803d; }
+  .b-blue { background: #eff6ff; color: #1d4ed8; }
+  .b-gray { background: #f1f5f9; color: #475569; }
+  .risk-high { color: #b91c1c; font-weight: 700; }
+  .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; text-align: center; }
+  .src { font-size: .72rem; color: #94a3b8; margin: 2px 0 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>短线博弈复盘 · 六步博弈分析</h1>
+    <div class="meta">2026-08-14（周五）收盘 · 数据时点：当日收盘</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>周期定位：高位震荡后的退潮初期</b>——涨停家数从 96 家回落至 64 家，连板高度从 5 板压缩至 3 板，晋级率仅 27%，昨日涨停今日溢价 44.6%，赚钱效应衰减。</li>
+      <li><b>两端逻辑</b>：绝对高位（蓝盾光电 5 连板、开开实业 7 天 5 板）与绝对低位（算力租赁首板、医药首板）各有标的；中位股（三进四/四进五）全面退潮，属高风险区。</li>
+      <li><b>资金态度</b>：机游合力做多算力硬件（网宿科技净买 9.72 亿），同时批量兑现高位老题材（秦安股份、德龙汇能等），高低切换特征明显。</li>
+      <li><b>空仓检验</b>：假设空仓，今日舒服的买点只有算力主线的回踩低吸（且需等次日确认），其余方向无把握——<b>没找到确定性的机会，宁可空仓</b>。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、大盘概览</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">上证指数</div><div class="val">3927.18</div><div class="sub up">+0.01% · 缩量十字星</div></div>
+    <div class="card"><div class="label">创业板指</div><div class="val">3626.30</div><div class="sub up">+1.12% · V 型反包</div></div>
+    <div class="card"><div class="label">两市成交</div><div class="val">2.14 万亿</div><div class="sub down">缩量 4081 亿</div></div>
+    <div class="card"><div class="label">涨停/跌停</div><div class="val" style="color:var(--red)">64 / 13</div><div class="sub">炸板 19-22 只</div></div>
+    <div class="card"><div class="label">连板晋级率</div><div class="val">约 27%</div><div class="sub">昨日涨停今溢价 44.62%</div></div>
+    <div class="card"><div class="label">上涨占比</div><div class="val">43%</div><div class="sub">2400 涨 / 2970 跌</div></div>
+  </div>
+  <div class="src">数据来源：两市市场宽度统计（neodata）、涨停复盘（财联社），2026-08-14。</div>
+
+  <h2 class="section">二、周期定位（核心板块）</h2>
+  <div class="note">
+    <b>当前情绪周期阶段判断：高位震荡 → 退潮初期</b>。判断依据四要素：<br>
+    ① <b>涨停家数趋势</b>：96（8/13）→ 64（8/14），趋势向下，情绪降温；<br>
+    ② <b>连板高度</b>：5 板（蓝盾光电断板风险）→ 梯队压缩至 3 板，高度塌陷；<br>
+    ③ <b>昨日涨停今日溢价</b>：44.62%——不足五成，追高者大面积亏损，亏钱效应确认；<br>
+    ④ <b>炸板率走势</b>：今日炸板 19-22 只、封板率 74%-77%，虽未极端恶化但高位股批量跌停（秦安股份、京投发展天地板、德龙汇能）显示退潮压力释放。
+    <br><b>退潮期的纪律</b>：降低仓位、不接力高位、只做低位首板或主线回踩，等待亏钱效应收敛后的新周期。
+  </div>
+
+  <h2 class="section">三、龙头梯队：绝对高位</h2>
+  <table>
+    <thead><tr><th>标的</th><th>板数</th><th>属性</th><th>换手/结构</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>蓝盾光电 300862</td><td class="up">20CM 5 连板</td><td>并购重组（市场最高板）</td><td>开板承接，本周累涨 148.76%，公司已发严重异常波动公告</td><td><span class="badge b-amber">高位分歧</span>：重组审批不确定 + 业绩承压（2025 亏、26Q1 续亏），只观察不参与</td></tr>
+      <tr><td>开开实业 600272</td><td class="up">7 天 5 板</td><td>医药（反包板）</td><td>医药板块人气核心，带动澳洋健康 3 连板</td><td><span class="badge b-amber">高位分歧</span>：医药支线龙头，但 5 板以上接力风险大</td></tr>
+      <tr><td>秦安股份 603758</td><td class="down">昨 5 连板→今跌停</td><td>人形机器人（证伪）</td><td>公司澄清"不涉及人形机器人"，题材证伪</td><td><span class="risk-high">退潮标杆</span>：禁止抄底，作为情绪退潮的风向标观察</td></tr>
+      <tr><td>京投发展 600683</td><td class="down">昨 4 连板→天地板</td><td>地产+题材</td><td>上演"天地板"，亏钱效应扩散</td><td><span class="risk-high">退潮标杆</span>：同 秦安股份</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>框架定义</b>：绝对高位是情绪周期的高标，退潮期的高位断板是亏钱效应的起点。蓝盾光电作为新高度板，其走势决定市场情绪修复还是继续退潮——<b>若其断板后 A 杀，短线进入防守；若能温和换手，情绪或有修复窗口</b>。</div>
+
+  <h2 class="section">四、低位试错：绝对低位</h2>
+  <table>
+    <thead><tr><th>标的</th><th>板数</th><th>逻辑</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>网宿科技 300017</td><td class="up">20CM 涨停</td><td>算力租赁 + CDN 涨价，主力净流入 20.7 亿，机游合力（深股通 5.01 亿 + 机构 1.84 亿 + 紫阳东路 2.08 亿）</td><td><span class="badge b-red">低位核心</span>：主线辨识度最高，但 20CM 高位换手 20.3%，只做回踩低吸不追高</td></tr>
+      <tr><td>数据港 603881 / 利通电子 603629 / 莲花控股</td><td class="up">涨停</td><td>算力租赁补涨，DeepSeek 8/17 调价 + 上海算力补贴催化</td><td><span class="badge b-blue">低位补涨</span>：跟风主线，看网宿脸色，确认强于网宿时才参与</td></tr>
+      <tr><td>神奇制药 / 博济医药</td><td class="up">2 连板</td><td>创新药/CRO，药明康德中报超预期催化</td><td><span class="badge b-blue">低位补涨</span>：医药支线 2 板，晋级率低背景下参与性价比一般</td></tr>
+      <tr><td>康盛股份 002418</td><td class="up">涨停</td><td>液冷服务器，国标发布催化</td><td><span class="badge b-blue">低位试错</span>：液冷分支弹性标的</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>框架定义</b>：绝对低位（首板/一进二）是退潮期唯一允许试错的区域。算力租赁方向因 DeepSeek 调价 + 上海补贴双催化，题材具有"真实生命力"而非单纯情绪，是当前低位首选方向——但需等高位龙头（网宿）次日承接确认后再进。</div>
+
+  <h2 class="section">五、亏钱效应扫描</h2>
+  <table>
+    <thead><tr><th>维度</th><th>今日状态</th><th>风险评级</th></tr></thead>
+    <tbody>
+      <tr><td>昨日追高者盈亏</td><td>昨日涨停今日溢价仅 44.62%，追高者半数亏损</td><td><span class="badge b-red">高风险</span></td></tr>
+      <tr><td>高位股是否补跌</td><td>秦安股份、宝鹰股份、德龙汇能、京投发展跌停；皇氏集团、同力天启触及跌停</td><td><span class="badge b-red">高风险</span></td></tr>
+      <tr><td>炸板股次日表现</td><td>炸板 19-22 只，封板率回落至 74%-77%</td><td><span class="badge b-amber">中风险</span></td></tr>
+      <tr><td>跌停家数</td><td>13 家（昨 10 家），跌停扩散中</td><td><span class="badge b-amber">中风险</span></td></tr>
+      <tr><td>证伪公告冲击</td><td>秦安股份（人形机器人）、城地香江（算力租赁）、德龙汇能（半导体注入）盘后集中澄清</td><td><span class="badge b-red">高风险</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>解读</b>：亏钱效应已在扩散而非收敛。退潮初期最常见的陷阱是"以为跌停够多了去抄底"，实际高位股往往 2-3 个跌停才出清。策略上回避一切高位老题材，等亏钱效应明显收敛（跌停家数回落至个位数、晋级率回升至 50%）再考虑进攻。</div>
+
+  <h2 class="section">六、板块轮动与题材时机</h2>
+  <div class="note">
+    <b>时机判断：算力硬件是"有生命力的新主线"，电力是"一日游旧题材"。</b><br>
+    - <b>CPO/光通信</b>：中际旭创入股中石科技 + 中芯国际 Q2 营收首破 30 亿美元 + 电信空芯光缆集采，三重产业催化共振，题材从情绪炒作转向业绩验证，具生命力——P0。<br>
+    - <b>算力租赁</b>：DeepSeek 8/17 调价（峰谷定价）重塑算力定价逻辑 + 上海算力补贴，题材新且有产业逻辑——P1。<br>
+    - <b>稀土</b>：涨价驱动（氧化镨钕 H1 +22.4%），但游资机构分歧巨大（中国稀土 3 家机构买 3.11 亿 vs 方新侠卖 1.14 亿），短线震荡——P2。<br>
+    - <b>电力</b>：昨日"十五五"电网规划刺激后今日集体重挫（立新能源跌停），典型一日游，题材生命周期终结——P3 回避。<br>
+    <b>核心结论</b>：题材出现的时机比内容重要。算力在"高位股退潮、市场无强主线"的真空期走强，具备接棒成为新主线的条件，但需次日确认资金持续度。
+  </div>
+
+  <h2 class="section">七、连板梯队</h2>
+  <div class="chart-box"><div id="ladderChart" class="chart"></div></div>
+  <div class="src">数据来源：当日涨停复盘（财联社/证券时报/金融界），2026-08-14。</div>
+  <table>
+    <thead><tr><th>高度</th><th>标的</th><th>封板质量评级</th><th>核心逻辑</th></tr></thead>
+    <tbody>
+      <tr><td class="up">5 连板（20CM）</td><td>蓝盾光电 300862</td><td><span class="badge b-amber">B 级</span>（开板承接+高位分歧）</td><td>并购重组，本周最牛股 +148.76%</td></tr>
+      <tr><td class="up">7 天 5 板</td><td>开开实业 600272</td><td><span class="badge b-amber">B 级</span>（反包板，板块带动强）</td><td>医药人气核心</td></tr>
+      <tr><td class="up">3 连板（5 只）</td><td>天洋新材 603330 / 华西股份 000936 / 澳洋健康 002172 / 金螳螂 002081 / 坤泰股份 001260</td><td><span class="badge b-blue">C 级</span>（天洋一字、金螳螂炸板回封）</td><td>CPO 光芯片 / 医药 / 半导体洁净室 / 汽零</td></tr>
+      <tr><td class="up">2 连板</td><td>神奇制药 600613 / 博济医药 300404 / 共进股份 603118</td><td><span class="badge b-blue">C 级</span></td><td>医药 / PCB 超节点</td></tr>
+      <tr><td class="up">3 天 2 板</td><td>越剑智能</td><td><span class="badge b-gray">D 级</span></td><td>独立行情</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>评级说明</b>：S=缩量一字/秒板封单最强；A=封板早、封单大、带动板块；B=有开板但回封、板块共振；C=炸板回封/纯情绪；D=独立行情无联动。<b>今日无 S/A 级</b>，最高 B 级，整体梯队质量一般，与退潮期特征吻合。</div>
+
+  <h2 class="section">八、龙虎榜博弈</h2>
+  <div class="note">
+    <b>机构动向</b>：32 只个股龙虎榜现机构身影，合计净买入 3.22 亿（净买 15 / 净卖 17）。机构净买前三：炬光科技（5.33 亿）、中国稀土（2.53 亿）、网宿科技（1.84 亿）；净卖前三：长盈通（-3.31 亿）、誉衡药业（-1.36 亿）、万邦医药（-1.09 亿）。<br>
+    <b>游资动向</b>：紫阳东路（今日最强多头）三线作战——网宿科技 2.06 亿、杭电股份 1.09 亿、经纬辉开 6503 万，主攻算力通信；章盟主 1.65 亿跟进网宿；上海超短大举高低切换（买中国稀土 1.46 亿、卖陇神戎发/鸿博股份/亚泰集团等老热点）；方胖砸龙旗科技 -1.21 亿。<br>
+    <b>博弈结论</b>：资金在算力硬件（网宿、杭电）形成合力，这是次日核心观察标的；中国稀土机游对轰（机构买 vs 方新侠卖），分歧巨大不宜追；龙旗科技遭北向 + 游资双杀，抛压未释放完。
+  </div>
+
+  <h2 class="section">九、风险评估与仓位纪律</h2>
+  <div class="note">
+    <b>综合风险评级：中高（退潮初期）</b>。<br>
+    - 市场风险：缩量弱反弹 + 指数受中期均线压制，趋势未反转；<br>
+    - 情绪风险：晋级率 27%、高位批量跌停、亏钱效应扩散；<br>
+    - 个股风险：题材证伪集中（人形机器人/算力租赁/半导体注入）、高位股 2-3 连跌风险；<br>
+    - 外部风险：美国拟无限期封锁伊朗，地缘与油价扰动风险偏好。
+    <br><b>仓位纪律</b>：退潮期仓位上限降至 3-5 成，只做低吸不做追涨；单票亏损 -5% 无条件止损；连续 2 笔亏损即空仓休息，不逆势加仓摊平。
+  </div>
+
+  <h2 class="section">十、明日策略</h2>
+  <div class="note">
+    <b>核心观察（决定次日操作）：</b><br>
+    ① 网宿科技（算力主线核心）：能否承接不炸板，决定算力方向持续性；<br>
+    ② 蓝盾光电（高度标杆）：断板后是温和换手还是 A 杀，决定情绪修复与否；<br>
+    ③ 秦安股份等高位退潮股：止跌则亏钱效应收敛，继续跌停则防守。<br>
+    <b>策略</b>：<br>
+    - 若算力主线确认（网宿承接 + 板块批量跟涨）：回踩低吸低位算力/CPO 票，仓位 3-5 成；<br>
+    - 若高位退潮延续（蓝盾 A 杀 + 跌停扩散）：空仓或仅 1-2 成试错低位首板，等待亏钱效应收敛；<br>
+    - 禁止：接力 3 板以上中位股（三进四/四进五高风险区）、抄底证伪题材股、追高 20CM 高换手票。
+  </div>
+
+  <div class="footer">以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。<br>数据时点 2026-08-14 收盘；龙虎榜/涨停数据来自公开盘后信息。</div>
+</div>
+
+<script>
+// 连板梯队分布
+echarts.init(document.getElementById('ladderChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 60, right: 30, top: 16, bottom: 28 },
+  xAxis: { type: 'category', data: ['1板', '2板', '3板', '4板', '5板(20CM)', '7天5板'] },
+  yAxis: { type: 'value', name: '家数' },
+  series: [{
+    type: 'bar', barWidth: '50%',
+    data: [
+      { value: 44, itemStyle: { color: '#64748b' } },
+      { value: 3, itemStyle: { color: '#b45309' } },
+      { value: 5, itemStyle: { color: '#b45309' } },
+      { value: 0, itemStyle: { color: '#b91c1c' } },
+      { value: 1, itemStyle: { color: '#b91c1c' } },
+      { value: 1, itemStyle: { color: '#b91c1c' } }
+    ]
+  }]
+});
+</script>
+</body>
+</html>

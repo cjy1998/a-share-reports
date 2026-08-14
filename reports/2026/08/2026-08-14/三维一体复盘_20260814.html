@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-14 三维一体复盘 · 技术面分析</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --red: #dc2626; --green: #16a34a;
+    --header-from: #0f2557; --header-to: #1e3a5f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 26px 28px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; }
+  .header .meta { opacity: .88; font-size: .85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
+  }
+  .tldr h2 { font-size: .95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.15em; font-size: .9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 700; margin: 30px 0 12px;
+    padding: 8px 12px; border-left: 4px solid var(--accent);
+    background: #eef2ff; border-radius: 4px; color: var(--header-from);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 14px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: .8rem; color: var(--muted); }
+  .card .val { font-size: 1.35rem; font-weight: 700; margin-top: 3px; }
+  .card .sub { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: .88rem; margin-bottom: 14px; }
+  .note b { color: var(--header-from); }
+  .verdict {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 14px; border-left: 4px solid var(--accent);
+  }
+  .verdict .t { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  .verdict .c { font-size: 1.05rem; font-weight: 700; margin-top: 4px; color: var(--header-from); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #eef2ff; color: var(--header-from); font-weight: 600; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+  .b-blue { background: #eff6ff; color: #1d4ed8; }
+  .b-amber { background: #fffbeb; color: #b45309; }
+  .b-green { background: #f0fdf4; color: #15803d; }
+  .b-red { background: #fef2f2; color: #b91c1c; }
+  .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; text-align: center; }
+  .src { font-size: .72rem; color: #94a3b8; margin: 2px 0 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>三维一体看盘 · 技术面复盘</h1>
+    <div class="meta">2026-08-14（周五）收盘 · 数据时点：当日收盘技术指标</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>当前阶段的判断是：缩量弱反弹、结构可操作但指数未转强。</b>上证指数 0 轴下方金叉、短期均线站回但受制于 60/120/250 日均线密集压力带；国证2000 反弹动能强但 KDJ 深度超买。</li>
+      <li><b>风险面（上证）：宜谨慎</b>——缩量十字星，上方 3935/3950/4000 三重压力，中期均线（3986-4025）压制，反弹未升级为反转。</li>
+      <li><b>进攻面（国证2000）：可进攻但需等回踩</b>——MACD 红柱 +303.9 动能强于上证，近 10 日 +10.79%，但 KDJ J 值 90 深度超买，追高风险大。</li>
+      <li><b>情绪面（全A）：中性偏弱</b>——上涨占比仅 43%、涨停 64 家回落、连板晋级率 27%，亏钱效应（高位股批量跌停）未出清。</li>
+      <li><b>买点纪律：等信号确认而非提前押注</b>——宁可错过机会也不做无把握的决策。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、风险面 · 上证指数判风险</h2>
+  <div class="verdict"><div class="t">定性结论</div><div class="c">宜谨慎：阴线结构消化中，反弹未确认反转，中期均线压力待突破</div></div>
+  <div class="chart-box"><div id="shChart" class="chart"></div></div>
+  <div class="src">数据来源：腾讯自选股日K线，2026-08-14 收盘。</div>
+  <div class="note">
+    <b>K 线结构</b>：8/14 收缩量小阳线/十字星（开 3930.02、收 3927.18、高 3932.64、低 3903.70），日内波幅仅 12 点；昨日（8/13）放量中阴跌破 5 日线，今日缩量勉强收红，属抛压衰竭后的被动修复，而非主动进攻。<br>
+    <b>MACD 状态</b>：DIF=-4.68、DEA=-22.33，MACD 柱 +35.29（红柱）——0 轴下方金叉，超跌反弹修复特征，尚未站上 0 轴，不构成趋势反转信号。<br>
+    <b>均线站位</b>：收盘 3927.18 站上 MA5(3940)/MA10(3905)/MA20(3870)，短期转多；但 MA60(3986)、MA120(4025)、MA250(3973) 仍在上方形成 3930-4030 密集压力带——中期趋势未扭转。<br>
+    <b>周/月趋势</b>：周线三连阳后本周回调（周跌 0.33%），月线 7 月主跌后 8 月主修复，日线级别仍是"下跌后的反弹结构"而非新趋势起点。
+  </div>
+
+  <h2 class="section">二、进攻面 · 国证2000 判进攻</h2>
+  <div class="verdict"><div class="t">定性结论</div><div class="c">可进攻但需等回踩：反弹动能最强，但 J 值 90 深度超买，直接追高风险大</div></div>
+  <div class="chart-box"><div id="gzChart" class="chart"></div></div>
+  <div class="src">数据来源：腾讯自选股日K线，2026-08-14 收盘。</div>
+  <div class="note">
+    <b>相对强弱</b>：国证2000 收 10115.47（+0.79%），近 10 日 +10.79%、近 20 日 +9.10%，显著强于上证（近 10 日 +2.48%）；7 月末以来中小盘反弹幅度（9.21% 周涨幅）领跑全市场，资金回流中小盘迹象明确。<br>
+    <b>MACD</b>：DIF=-27.93、DEA=-179.89，红柱 +303.92——0 轴下方金叉后加速修复，动能远超上证，是当前市场的进攻引擎。<br>
+    <b>风险点</b>：KDJ J=90.10（深度超买）、收盘逼近布林上轨（10366），近 8 日从 9107 反弹至 10115（约 +11%），短线乖离过大，随时有回踩 9900-10000 平台的需求。<br>
+    <b>方向判断</b>：中期（反弹结构未破坏）偏多，短线（超买）需等 1-2 根阴线回踩后再定进攻时机。
+  </div>
+
+  <h2 class="section">三、情绪面 · 全 A 判情绪</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">涨跌家数</div><div class="val">2400 / 2970</div><div class="sub">上涨占比 43%，近六成下跌</div></div>
+    <div class="card"><div class="label">涨停 / 跌停</div><div class="val" style="color:var(--red)">64 / 13</div><div class="sub">昨涨停约 96 家，今日明显回落</div></div>
+    <div class="card"><div class="label">成交额</div><div class="val">2.14 万亿</div><div class="sub down">缩量 4081 亿（-16%）</div></div>
+    <div class="card"><div class="label">连板晋级率</div><div class="val">约 27%</div><div class="sub">连板高度 5 板压缩至 3 板</div></div>
+  </div>
+  <div class="src">数据来源：两市市场宽度统计（neodata）、涨停复盘（财联社），2026-08-14。</div>
+  <div class="note">
+    <b>温度</b>：涨停 64 家 vs 昨日约 96 家，热度显著回落；跌停 13 家、炸板 19-22 只、封板率 74%-77%，短线情绪从"热"转"温"。<br>
+    <b>极端情绪信号</b>：高位股批量跌停（秦安股份昨 5 连板今跌停、京投发展天地板、德龙汇能/宝鹰股份/皇氏集团跌停或触及跌停），前期人气股"证伪"集中兑现，亏钱效应开始扩散——这是情绪退潮的典型特征。<br>
+    <b>参与度</b>：成交 2.14 万亿为近四日首次跌破 2.2 万亿，量能退潮速度超预期（2.55 万亿→2.14 万亿仅两日），资金参与意愿下降。
+    <br><b>情绪定位</b>：高位震荡后的退潮初期，赚钱效应一般、亏钱效应显现，不宜追高，等待亏钱效应收敛或新主线确认。
+  </div>
+
+  <h2 class="section">四、主线面 · 板块共振判断</h2>
+  <div class="note">
+    <b>领涨共振</b>：AI 算力硬件链条全链路共振——CPO/光模块（中石科技、剑桥科技、华西股份涨停）、算力租赁（网宿科技、数据港、利通电子涨停）、液冷服务器（康盛股份涨停）、PCB/覆铜板（华正新材、共进股份涨停）、电子化学品（中石科技 +20%）。资金沿"光模块→散热→PCB 材料"逐级扩散，主线辨识度高、延续性好。<br>
+    <b>独立逻辑</b>：稀土永磁（中国稀土涨停，氧化镨钕 H1 +22.4% 涨价逻辑）与创新药/CRO（博济医药 2 连板，药明康德中报超预期）为两条景气支线。<br>
+    <b>主线评级</b>：AI 算力硬件 P0（次日核心，重点参与回踩机会）、稀土/医药 P1（有催化，关注确认）、电力/消费 P3（退潮或弱势，回避）。
+  </div>
+
+  <h2 class="section">五、买点推演 · 三档建仓参考</h2>
+  <table>
+    <thead><tr><th>档位</th><th>类型</th><th>依据（当前状态）</th><th>操作框架</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-blue">第 1 档</span></td><td>左侧试探</td><td>支撑位 + 缩量止跌：上证 3900 整数关 / 3880 中期均线，国证2000 9900-10000 平台</td><td>仅在回踩支撑且出现缩量十字星/底分型时小仓试探，破位即离场</td></tr>
+      <tr><td><span class="badge b-amber">第 2 档</span></td><td>趋势跟进</td><td>均线收复 + MACD 拐头：上证需放量收复 3935（5 日线）并站稳 3950；国证2000 回踩 10000 不破</td><td>等指数回踩不破关键均线、MACD 红柱不缩时右侧跟进主线龙头</td></tr>
+      <tr><td><span class="badge b-red">第 3 档</span></td><td>突破加仓</td><td>前高突破 + 放量确认：上证放量（&gt;2.3 万亿）突破 3986-4025 中期均线压力带</td><td>突破回踩确认后加仓，目标看 4000-4050；缩量假突破则减仓</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>当前建议</b>：三档均未完全满足——第 1 档需等回踩，第 2/3 档需等放量信号。短线以低吸算力主线回调票为主，指数层面保持观望，等信号确认而非提前押注。</div>
+
+  <h2 class="section">六、后续关注（3-6 个关键观察维度）</h2>
+  <table>
+    <thead><tr><th>观察维度</th><th>信号含义</th></tr></thead>
+    <tbody>
+      <tr><td>① 两市量能</td><td>能否重回 2.3 万亿：放量上攻 = 反弹升级；持续缩量 = 做多动能衰竭，谨防二次回踩</td></tr>
+      <tr><td>② 上证 3935/3950 压力</td><td>放量突破 = 短期趋势修复；无量触及回落 = 维持 3900-3935 震荡</td></tr>
+      <tr><td>③ 国证2000 J 值修复</td><td>KDJ 从 90 回落至 60 以下 + 指数守住 10000 = 洗盘完成后第二波进攻机会</td></tr>
+      <tr><td>④ 高位股亏钱效应</td><td>秦安股份等是否止跌、连板晋级率能否回到 50% 上方：亏钱效应收敛 = 情绪见底</td></tr>
+      <tr><td>⑤ 中报业绩兑现</td><td>8 月披露最密集窗口，AI 硬件（中芯国际链/光模块）业绩能否兑现：决定主线持续性</td></tr>
+      <tr><td>⑥ 地缘与油价</td><td>美国对伊朗封锁措施落地节奏：油价冲高强化红利/黄金防御，但压制成长风险偏好</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。<br>技术指标口径：MACD(12,26,9)、KDJ(9,3,3)、BOLL(20)、MA(5/10/20/60/120/250)。数据时点 2026-08-14 收盘。</div>
+</div>
+
+<script>
+const red = '#dc2626', green = '#16a34a';
+// 上证指数近20日收盘（2026-07-20 ~ 08-14）
+const shDates = ['07-20','07-21','07-22','07-23','07-24','07-27','07-28','07-29','07-30','07-31','08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12','08-13','08-14'];
+const shClose = [3796.28, 3864.37, 3867.03, 3876.78, 3814.20, 3858.25, 3813.31, 3828.47, 3804.69, 3832.26, 3809.66, 3822.28, 3878.43, 3900.35, 3940.04, 3966.59, 3934.09, 3946.68, 3926.96, 3927.18];
+// 国证2000 近20日收盘
+const gzDates = ['07-20','07-21','07-22','07-23','07-24','07-27','07-28','07-29','07-30','07-31','08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12','08-13','08-14'];
+const gzClose = [8982.84, 9305.66, 9187.62, 9259.74, 9000.00, 9306.25, 9085.66, 9144.23, 8866.24, 9130.20, 9163.45, 9430.38, 9707.01, 9784.07, 9971.30, 10058.63, 10004.48, 10145.08, 10036.35, 10115.47];
+
+function lineChart(el, dates, closes, color) {
+  echarts.init(document.getElementById(el)).setOption({
+    tooltip: { trigger: 'axis' },
+    grid: { left: 60, right: 60, top: 20, bottom: 28 },
+    xAxis: { type: 'category', data: dates },
+    yAxis: { type: 'value', scale: true },
+    series: [{
+      type: 'line', data: closes, smooth: true, symbol: 'none',
+      lineStyle: { width: 2, color: color },
+      areaStyle: { color: color, opacity: 0.06 }
+    }]
+  });
+}
+lineChart('shChart', shDates, shClose, '#1e40af');
+lineChart('gzChart', gzDates, gzClose, '#b45309');
+</script>
+</body>
+</html>

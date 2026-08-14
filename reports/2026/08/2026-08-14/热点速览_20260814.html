@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-14 A股市场热点复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #fff7ed; --card: #fff; --text: #1c1917; --muted: #9a3412;
+    --border: #fed7aa; --accent: #c2410c; --red: #dc2626; --green: #16a34a;
+    --header-from: #9a3412; --header-to: #ea580c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.88; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 4px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .card .label { font-size: 0.8rem; color: var(--muted); }
+  .card .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 360px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f9fafb; color: var(--muted); font-weight: 500; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px; border-bottom: 1px solid var(--border); }
+  .sector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .sector-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .sector-card .name { font-weight: 600; margin-bottom: 4px; }
+  .stars { color: #f59e0b; letter-spacing: 1px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .src { font-size: 0.72rem; color: #b45309; margin: 2px 0 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股市场热点复盘报告</h1>
+    <div class="meta">日期：2026-08-14（周五）· 数据时点：当日收盘</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日要点</h2>
+    <ul>
+      <li>缩量弱反弹：三大指数收红，沪指 +0.01%、创业板 +1.12%，两市 2.14 万亿缩量 4081 亿，超 2900 只个股下跌</li>
+      <li>主线：AI 算力硬件（CPO/光通信、算力租赁、液冷、PCB/覆铜板）共振领涨，中际旭创入股中石科技 + 中芯国际 Q2 营收破 30 亿美元双催化</li>
+      <li>主力资金：通信 +81.6 亿居首，网宿科技净流入 20.7 亿居个股第一；高位股批量跌停，情绪退潮</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、今日大盘概览</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val up">3927.18</div>
+      <div class="sub up">+0.01% · 成交 9904 亿</div>
+    </div>
+    <div class="card">
+      <div class="label">深证成指</div>
+      <div class="val up">14354.31</div>
+      <div class="sub up">+0.45% · 成交 1.15 万亿</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val up">3626.30</div>
+      <div class="sub up">+1.12% · V 型反包</div>
+    </div>
+  </div>
+  <div class="src">数据来源：腾讯自选股结构化行情，2026-08-14 收盘。</div>
+
+  <h2 class="section">二、今日热点板块</h2>
+  <div class="sector-grid">
+    <div class="sector-card">
+      <div class="name">CPO / 光通信</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+2.95%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">中石科技、剑桥科技、华西股份涨停 · 主力 +111.1 亿</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">算力租赁</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">快速回暖</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">网宿科技 20CM、数据港、利通电子涨停 · DeepSeek 8/17 调价</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">液冷服务器</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">活跃</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">康盛股份涨停、阿莱德 +20% · 主力 +111.6 亿</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">稀土永磁</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">强势</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">中国稀土、金田股份、华宏科技涨停 · 氧化镨钕 H1 +22.4%</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">PCB / 覆铜板</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">涨幅居前</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">华正新材、共进股份涨停 · 6 月来 CCL 涨价超 45%</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">创新药 / CRO</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">反复活跃</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">神奇制药、博济医药 2 连板 · 药明康德中报超预期</div>
+    </div>
+  </div>
+  <div class="src">数据来源：板块涨跌排行与当日涨停复盘（neodata / 财联社），2026-08-14。</div>
+
+  <h2 class="section">三、行业板块涨幅（申万 TOP）</h2>
+  <div class="chart-box"><div id="sectorChart" class="chart"></div></div>
+  <div class="src">数据来源：申万行业指数当日涨幅（neodata 板块排行），2026-08-14。</div>
+
+  <h2 class="section">四、个股成交额 TOP10</h2>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>最新价</th><th>涨跌幅</th><th>成交额(亿)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>300017</td><td>网宿科技</td><td>17.33</td><td class="up">+20.01%</td><td>76.6</td></tr>
+      <tr><td>2</td><td>600487</td><td>亨通光电</td><td>62.98</td><td class="up">+10.01%</td><td>封单 8.44 亿</td></tr>
+      <tr><td>3</td><td>300684</td><td>中石科技</td><td>67.36</td><td class="up">+20.01%</td><td>封单 10.43 亿</td></tr>
+      <tr><td>4</td><td>300502</td><td>新易盛</td><td>—</td><td class="up">+4%~5%</td><td>主力 +18.4 亿</td></tr>
+      <tr><td>5</td><td>300394</td><td>天孚通信</td><td>—</td><td class="up">+4%~5%</td><td>主力 +12.6 亿</td></tr>
+      <tr><td>6</td><td>000831</td><td>中国稀土</td><td>60.95</td><td class="up">+10.00%</td><td>机构净买 2.53 亿</td></tr>
+      <tr><td>7</td><td>301419</td><td>阿莱德</td><td>37.62</td><td class="up">+20.00%</td><td>CPO+液冷+存储</td></tr>
+      <tr><td>8</td><td>603618</td><td>杭电股份</td><td>—</td><td class="up">涨停</td><td>光纤概念</td></tr>
+      <tr><td>9</td><td>300476</td><td>胜宏科技</td><td>—</td><td class="down">净流出居首</td><td>主力 -13.5 亿</td></tr>
+      <tr><td>10</td><td>300059</td><td>东方财富</td><td>—</td><td class="down">净流出</td><td>主力 -10.8 亿</td></tr>
+    </tbody>
+  </table>
+  <div class="src">数据来源：当日涨停复盘/龙虎榜公开信息（证券时报、财联社），成交额/资金为亿级近似，2026-08-14。</div>
+
+  <h2 class="section">五、主力资金动向</h2>
+  <div class="chart-box"><div id="inflowChart" class="chart"></div></div>
+  <div class="src">数据来源：板块主力资金监控（neodata），2026-08-14。</div>
+  <table>
+    <thead><tr><th>净流入板块</th><th>金额(亿)</th><th>净流出板块</th><th>金额(亿)</th></tr></thead>
+    <tbody>
+      <tr><td class="up">5G</td><td class="up">+127.5</td><td class="down">电子</td><td class="down">-43.3</td></tr>
+      <tr><td class="up">液冷服务器</td><td class="up">+111.6</td><td class="down">公用事业</td><td class="down">-23.5</td></tr>
+      <tr><td class="up">CPO</td><td class="up">+111.1</td><td class="down">传媒</td><td class="down">-10+</td></tr>
+      <tr><td class="up">数据中心 AIDC</td><td class="up">+93.1</td><td class="down">医药生物</td><td class="down">-10+</td></tr>
+      <tr><td class="up">一带一路</td><td class="up">+85.7</td><td class="down">非银金融</td><td class="down">-10+</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">六、模块 B · 晚间业绩公告（盘后 H1 预增/扭亏）</h2>
+  <table>
+    <thead><tr><th>公司</th><th>代码</th><th>业绩核心</th><th>同比</th><th>映射方向</th><th>可信度</th></tr></thead>
+    <tbody>
+      <tr><td>宏和科技</td><td>603256</td><td>H1 归母净利 3.79 亿元</td><td class="up">+334.32%</td><td>电子布（CCL 上游，涨价链直接受益）</td><td><span class="stars">★★★★★</span> 正式半年报</td></tr>
+      <tr><td>中富电路</td><td>300931</td><td>H1 净利 3861.86 万元，营收 +38%</td><td class="up">+130.08%</td><td>PCB（算力硬件链）</td><td><span class="stars">★★★★★</span> 正式半年报</td></tr>
+      <tr><td>海光信息</td><td>688041</td><td>H1 营收近 91 亿（+66.5%），净利近 18 亿</td><td class="up">+49.69%</td><td>国产算力 CPU/DCU</td><td><span class="stars">★★★★★</span> 正式半年报</td></tr>
+      <tr><td>沧州大化</td><td>600230</td><td>H1 净利 1.01 亿元</td><td class="up">+330.75%</td><td>化工</td><td><span class="stars">★★★★★</span> 正式半年报</td></tr>
+      <tr><td>必易微</td><td>688045</td><td>H1 净利 3760 万元，Q2 单季 +455%</td><td class="up">扭亏为盈</td><td>电源管理芯片</td><td><span class="stars">★★★★★</span> 正式半年报</td></tr>
+      <tr><td>中泰化学</td><td>002092</td><td>H1 净利 7484 万元</td><td class="up">扭亏为盈</td><td>氯碱/粘胶/煤化工</td><td><span class="stars">★★★★★</span> 正式半年报</td></tr>
+      <tr><td>凯普生物</td><td>300639</td><td>H1 净利 3126 万元</td><td class="up">扭亏为盈</td><td>体外诊断</td><td><span class="stars">★★★★☆</span> 正式半年报</td></tr>
+      <tr><td>丽人丽妆</td><td>605136</td><td>H1 净利 2252 万元，总代业务 +200%</td><td class="up">扭亏为盈</td><td>化妆品电商</td><td><span class="stars">★★★★☆</span> 正式半年报</td></tr>
+    </tbody>
+  </table>
+  <div class="src">数据来源：8/12-8/14 盘后半年报/业绩预告公开公告（上证报、财联社整理），2026-08-14。</div>
+
+  <h2 class="section">七、模块 B · 涨价链监控</h2>
+  <table>
+    <thead><tr><th>方向</th><th>涨价内容</th><th>可信度</th><th>相关标的</th></tr></thead>
+    <tbody>
+      <tr><td>PCB / 覆铜板 CCL</td><td>建滔 7/6 年内第六轮提价（FR-4 +15%、PP +15%）；6 月以来价格环比累计涨超 45%，8 月现货价预计再涨 10-15%；高端 M8/M9 供不应求</td><td><span class="stars">★★★★★</span> 涨价函+媒体采访交叉</td><td>生益科技 600183、金安国纪 002636、华正新材 603186、建滔积层板 01888.HK</td></tr>
+      <tr><td>铜箔</td><td>8/1 统一上调加工费（6μm +1500 元/吨、3/4.5μm +2000 元、HVLP +3000 元）；HVLP 高端铜箔加工费 1.5 万→3.5 万/吨（+130%），全球高端缺口近 50%；8/10 头部企业再议全品类涨价</td><td><span class="stars">★★★★★</span> 行业渠道确认</td><td>铜冠铜箔 301217（入 MSCI）、中一科技 301150、德福科技 301511</td></tr>
+      <tr><td>电子特气</td><td>六氟化钨因日本两厂 7 月停产（砍 25% 全球产能），价格从年初 80 万→220-300 万/吨（半年 +190%）；G5 电子级氢氟酸半年 +75%</td><td><span class="stars">★★★★☆</span> 产业链信息</td><td>中巨芯 688549、和远气体 002971、华特气体 688268</td></tr>
+      <tr><td>MLCC</td><td>三星电机 8/1 起全系 MLCC 出货价 +30%（第三轮，无缓冲期）；太阳诱电 9/1 再调价；高端高容交期 8 周拉长至 20+ 周，现货加价 2-3 倍</td><td><span class="stars">★★★★☆</span> 原厂函件+渠道</td><td>三环集团 300408、风华高科 000636、洁美科技 002859</td></tr>
+      <tr><td>半导体硅片</td><td>信越/SUMCO/环球晶圆 5 月开启年内第二轮提价；Q2 全球硅片出货 3573 MSI（同比 +7.4%）；AI 服务器对 12 英寸硅片需求为通用服务器 3.8 倍</td><td><span class="stars">★★★★☆</span> SEMI 数据+原厂</td><td>立昂微 605358（H1 扭亏）、沪硅产业 688126、TCL 中环 002129</td></tr>
+      <tr><td>玻纤 / 电子布</td><td>8 月电子布主流系列均价环比 +17-18%（年内单月最大涨幅）；7628 系列 10.1 元/米、年内 +120%，高端薄布 +165%；织布机订单排至 2030 年</td><td><span class="stars">★★★★★</span> 行业报价+业绩交叉</td><td>宏和科技 603256（H1 +334%）、中国巨石 600176、中材科技 002080、菲利华 300395</td></tr>
+    </tbody>
+  </table>
+  <div class="src">数据来源：8/12-8/14 产业链涨价消息（财联社、SMM、证券时报等公开渠道交叉核对），2026-08-14。</div>
+
+  <div class="footer">本报告仅供参考，不构成投资建议 · 生成时间：2026-08-14 20:00 · 行情/业绩/涨价数据均来自当日可信数据通道，标注来源与时点</div>
+</div>
+
+<script>
+const riseColor = '#dc2626';
+const fallColor = '#16a34a';
+function pickColor(val) { return !val ? '#9ca3af' : (val > 0 ? riseColor : fallColor); }
+
+// 申万行业当日涨幅 TOP
+const sectorData = [
+  { name: '玻璃玻纤', v: 4.31 }, { name: '通信设备', v: 3.63 }, { name: '电子化学品', v: 3.44 },
+  { name: '小金属', v: 3.04 }, { name: '非金属材料', v: 3.01 }, { name: '游戏', v: 2.81 }
+];
+echarts.init(document.getElementById('sectorChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 100, right: 24, top: 16, bottom: 24 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: sectorData.map(function (e) { return e.name; }) },
+  series: [{
+    type: 'bar', barWidth: '55%',
+    data: sectorData.map(function (e) {
+      return { value: e.v, itemStyle: { color: pickColor(e.v) } };
+    })
+  }]
+});
+
+// 主力资金净流入板块 TOP
+const inflowData = [
+  { name: '5G', v: 127.5 }, { name: '液冷服务器', v: 111.6 }, { name: 'CPO', v: 111.1 },
+  { name: '数据中心', v: 93.1 }, { name: '一带一路', v: 85.7 }
+];
+echarts.init(document.getElementById('inflowChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 90, right: 30, top: 16, bottom: 24 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}亿' } },
+  yAxis: { type: 'category', data: inflowData.map(function (e) { return e.name; }) },
+  series: [{
+    type: 'bar', barWidth: '55%',
+    data: inflowData.map(function (e) { return { value: e.v, itemStyle: { color: '#c2410c' } }; })
+  }]
+});
+</script>
+</body>
+</html>
