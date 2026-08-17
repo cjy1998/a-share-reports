@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-17 A股全景复盘 · 八大板块</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e40af; --red: #dc2626; --green: #16a34a;
+    --header-from: #0f2557; --header-to: #1e40af;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 26px 28px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: .5px; }
+  .header .meta { opacity: .88; font-size: .85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
+  }
+  .tldr h2 { font-size: .95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.15em; font-size: .9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 700; margin: 30px 0 12px;
+    padding: 8px 12px; border-left: 4px solid var(--accent);
+    background: #eef2ff; border-radius: 4px; color: var(--header-from);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 14px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: .8rem; color: var(--muted); }
+  .card .val { font-size: 1.35rem; font-weight: 700; margin-top: 3px; }
+  .card .sub { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: .88rem; margin-bottom: 14px; }
+  .note b { color: var(--header-from); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .chart-box .chart { width: 100%; height: 320px; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #eef2ff; color: var(--header-from); font-weight: 600; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+  .b-red { background: #fef2f2; color: #b91c1c; }
+  .b-green { background: #f0fdf4; color: #15803d; }
+  .b-blue { background: #eff6ff; color: #1d4ed8; }
+  .b-amber { background: #fffbeb; color: #b45309; }
+  .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; text-align: center; }
+  .src { font-size: .72rem; color: #94a3b8; margin: 2px 0 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A 股全景复盘 · 八大板块</h1>
+    <div class="meta">2026-08-17（周一）收盘 · 数据时点：当日收盘行情</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>放量普涨、科技主线全面爆发</b>：三大指数集体大涨，沪指 +1.41% 报 3982.65，创业板指 +3.14%，科创50 +4.14% 领涨；两市成交 2.39 万亿，放量约 2446 亿；全市场 4335 家上涨、仅 1064 家下跌，涨停 110 家、跌停 1 家。</li>
+      <li><b>主线高度集中</b>：半导体/存储/算力硬件（CPO、PCB、先进封装、液冷、电子化学品）全面共振，长鑫科技 +12% 创新高、总市值重回 4 万亿上方；白酒（茅台中报净利负增长）、影视、游戏逆势杀跌，高低切换极致。</li>
+      <li><b>情绪偏热但有隐忧</b>：涨停 110 家为近月高位，但连板高度仅 4 板、晋级率约 26%，短线投机与指数强度背离；技术面 KDJ 双双进入超买区（上证 J=94、国证2000 J=98），追高风险上升。</li>
+      <li><b>条件→操作→止损</b>：指数站上 5/20 日线、逼近 60 日线（3983），放量突破则看 4000 整数关；参与主线仅在回踩不破 5 日线时右侧跟进；KDJ 超买、若量能无法维持 2.3 万亿以上需防冲高回落，破位即减。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、六大指数收盘</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">上证指数</div><div class="val">3982.65</div><div class="sub up">+1.41% · 成交 11128 亿</div></div>
+    <div class="card"><div class="label">中证500</div><div class="val">8184.64</div><div class="sub up">+2.43% · 滚动PE 37.7</div></div>
+    <div class="card"><div class="label">科创50</div><div class="val">1788.85</div><div class="sub up">+4.14% · 滚动PE 191.9</div></div>
+    <div class="card"><div class="label">创业板指</div><div class="val">3740.16</div><div class="sub up">+3.14% · 滚动PE 63.8</div></div>
+    <div class="card"><div class="label">中证红利</div><div class="val">5500.06</div><div class="sub up">+0.40% · 滚动PE 8.4</div></div>
+    <div class="card"><div class="label">中证1000</div><div class="val">7968.38</div><div class="sub up">+2.56% · 滚动PE 47.1</div></div>
+  </div>
+  <div class="src">数据来源：结构化行情接口（westock quote），2026-08-17 收盘。</div>
+  <div class="note"><b>解读</b>：全线普涨、成长显著占优——科创50（+4.14%）、创业板指（+3.14%）、中证1000（+2.56%）、中证500（+2.43%）领涨，上证指数与中证红利温和上行（+1.41% / +0.40%）。指数间涨幅梯度清晰反映资金全面涌向科技成长与小盘弹性，价值/红利明显跑输，为典型"风险偏好抬升 + 成长进攻"日。估值端科创50（191.9 倍）与创业板（63.8 倍）仍处高位，中证红利（8.4 倍）是唯一低估值洼地，风格天平短期强烈偏成长，但高位波动风险同步放大。</div>
+
+  <h2 class="section">二、市场特征</h2>
+  <div class="grid grid-4">
+    <div class="card"><div class="label">两市成交额</div><div class="val">2.39 万亿</div><div class="sub up">较昨放量 2446 亿（+11.4%）</div></div>
+    <div class="card"><div class="label">涨 / 跌家数</div><div class="val">4335 / 1064</div><div class="sub">平盘 145 · 停牌 3</div></div>
+    <div class="card"><div class="label">涨停 / 跌停</div><div class="val" style="color:var(--red)">110 / 1</div><div class="sub">昨涨停 65 家</div></div>
+    <div class="card"><div class="label">封板率</div><div class="val">90%</div><div class="sub">连板股 15 只 · 炸板 12 只</div></div>
+  </div>
+  <div class="src">数据来源：两市市场宽度统计（neodata），2026-08-17 收盘；封板率口径不含 ST/退市股。</div>
+  <div class="note"><b>解读</b>：
+    <b>量能</b>——2.39 万亿较昨日放量 2446 亿，连续第 16 个交易日站稳 2 万亿，增量资金明显回流，量价配合健康，扭转了 8/13-8/14 的"放量跌、缩量涨"背离格局。
+    <b>风格</b>——成长/小盘全面占优（科创50 +4.14%、中证1000 +2.56%），稳定/红利（+0.40%）垫底；31 个申万一级行业 26 涨 5 跌，上涨占比约 78%，赚钱效应显著回暖。
+    <b>情绪</b>——涨停 110 家创近期新高、跌停仅 1 家，涨 7% 以上 170 家，短线情绪从"一般"升至"偏热"；但连板高度仅 4 板、晋级率 26%，题材股与指数的强度存在温差。</div>
+
+  <h2 class="section">三、标的动态</h2>
+  <table>
+    <thead><tr><th>层级</th><th>标的</th><th>收盘/涨跌</th><th>当日消息与逻辑</th><th>短期预判</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-red">核心龙头</span></td><td>长鑫科技 688825</td><td class="up">61.80 +12.00%</td><td>存储芯片总龙头，股价创新高，总市值重回 4.13 万亿，主力净流入 37.96 亿居两市第一；SK 会长称明年为存储供应缺口最大一年</td><td>主线定海神针，量能充沛，跟踪 5 日线承接，缩量滞涨警惕</td></tr>
+      <tr><td><span class="badge b-red">核心龙头</span></td><td>通富微电 002156</td><td class="up">+10.01% 涨停</td><td>先进封装龙头，龙虎榜净买入 10.21 亿居首，机构+北向合力买入；中芯/长鑫产能扩张传导封测景气</td><td>机构与北向共同净买入，主线容量核心，回踩关注</td></tr>
+      <tr><td><span class="badge b-red">核心龙头</span></td><td>太辰光 300570</td><td class="up">193.80 +20.00%</td><td>CPO/光通信 20cm 涨停，英伟达 Spectrum-X 全面量产催化，华鑫上海陆家嘴 1.08 亿买入</td><td>博通概念领涨股，弹性大波动大，断板风险需防</td></tr>
+      <tr><td><span class="badge b-blue">容量中军</span></td><td>中际旭创 300308 / 新易盛 300502</td><td class="up">成交 352.7 / 265.7 亿</td><td>光模块龙头放量上攻，成交额居两市前二；"FCC 豁免"传闻与美元走弱共振，盘中直线拉升</td><td>机构主导的算力核心资产，量价齐升，回踩 5 日线关注</td></tr>
+      <tr><td><span class="badge b-blue">容量中军</span></td><td>京东方A 000725 / 兆易创新 603986</td><td class="up">主力净流入 16.8 / 16.2 亿</td><td>面板/存储大市值资金流入居前，随电子板块全面走强</td><td>容量承接盘扎实，跟随主线节奏</td></tr>
+      <tr><td><span class="badge b-amber">20cm 弹性</span></td><td>中石科技 300684 / 苏州天脉 301626</td><td class="up">+20% / +20%</td><td>散热/消费电子，中石科技 2 连板（20cm 一字），机构净买苏州天脉 1.16 亿</td><td>主线最强弹性标的，一字板追高需防分歧</td></tr>
+      <tr><td><span class="badge b-amber">20cm 弹性</span></td><td>天准科技 688003 / 聚和材料 688503</td><td class="up">+20% / +20.01%</td><td>先进封装/碳基半导体，PCB/先进封装板块涨停潮成员</td><td>机构净买天准 6035 万但北向净卖，分歧加大</td></tr>
+      <tr><td><span class="badge b-green">低位补涨</span></td><td>金健米业 600127 / 农发种业 600313</td><td class="up">涨停</td><td>农业/种业，摩根大通警告全球粮食危机（厄尔尼诺+霍尔木兹断供风险）催化</td><td>事件驱动补涨，持续性看消息面演化</td></tr>
+      <tr><td><span class="badge b-green">低位补涨</span></td><td>药明康德 603259</td><td class="up">+4% 创历史新高</td><td>CRO 龙头 A/H 齐创历史新高，A+H 总市值突破 5000 亿，誉衡药业 7 天 5 板带动医药修复</td><td>创新药主线容量票，趋势上行</td></tr>
+      <tr><td><span class="badge b-green">风险回避</span></td><td>贵州茅台 600519</td><td class="down">1293.09 -3.64%</td><td>中报净利 445.17 亿、同比 -1.95%，十年首现净利负增长，Q2 环比降 36%，失守 1300 元</td><td>消费白马信仰动摇，资金抽离，反弹承压</td></tr>
+      <tr><td><span class="badge b-green">风险回避</span></td><td>北京文化 000802 / 儒意电影 002739</td><td class="down">跌停 / -8.34%</td><td>影视院线"暑期档利好出尽"集体杀跌，儒意电影龙虎榜净流出 1.95 亿居首</td><td>高位补跌+资金出逃，严禁左侧抄底</td></tr>
+    </tbody>
+  </table>
+  <div class="src">数据来源：当日涨停复盘、龙虎榜与公开资讯（财联社/证券时报等），标的为盘面代表性个股，非推荐。</div>
+
+  <h2 class="section">四、核心驱动</h2>
+  <div class="note">
+    <b>驱动一 · 英伟达 CPO 交换机全面量产 → 光通信全链重估（事实→解读→映射→操作）</b><br>
+    <b>事实</b>：英伟达 8/14 宣布基于新一代 Spectrum-6 交换芯片的 Spectrum-X CPO 交换机进入全面量产，激光器数量减少 4 倍、功耗降低 5 倍、MTBF 提升 10 倍；光通信产业链今日全面提振，太辰光、天准科技、中瓷电子等多股涨停。<br>
+    <b>解读</b>：CPO 从"概念"走向"量产兑现"，受益通道数由十余芯向 32/64 芯甚至更高演进，无源器件、MPO 连接器、保偏光纤等细分环节价值量跃升；叠加中际旭创/新易盛"FCC 豁免"传闻与美元走弱共振，算力硬件成为全场最强主线。<br>
+    <b>映射</b>：直接受益为光模块（中际旭创、新易盛、天孚通信）、CPO 光芯片与器件（太辰光、中瓷电子、仕佳光子、长芯博创）、散热（中石科技、苏州天脉）与 PCB（华正新材、生益科技）；并外溢至液冷、电子化学品。<br>
+    <b>操作</b>：主线确定性最高，但龙头短期涨幅巨大（太辰光 20cm 涨停），仅回踩 5/10 日线不破时右侧参与；若高位放量滞涨或断板扩散，先减后看。
+  </div>
+  <div class="note">
+    <b>驱动二 · 贵州茅台中报净利负增长 → 消费白马信仰松动（事实→解读→映射→操作）</b><br>
+    <b>事实</b>：贵州茅台 2026 半年报归母净利润 445.17 亿元，同比 -1.95%，为近十年首次中报净利负增长，Q2 环比降约 36%；今日大跌 3.64% 失守 1300 元，白酒板块整体 -3.18%。<br>
+    <b>解读</b>：消费基本面（社零 7 月仅 +0.6%）与茅台量价表现叠加证伪"消费复苏"预期，白酒作为前期抱团防御方向开始失血；资金并非离场，而是从消费蓝筹向科技硬核（电子单日净流入 549 亿）腾挪，呈现极致高低切换。<br>
+    <b>映射</b>：白酒（迎驾贡酒 -4.53%、古井贡酒）、影视（北京文化跌停）、游戏（-1.89%）、医美等消费/传媒方向集体承压；资金流出方向成为科技主线最直接的对冲注。<br>
+    <b>操作</b>：消费白马短期不宜接飞刀，等中报冲击消化与量价企稳；反之科技主线获增量资金确定性更强，但需提防涨速过快后的技术性回调。
+  </div>
+
+  <h2 class="section">五、领涨 / 领跌板块</h2>
+  <div class="chart-box"><div id="sectorChart" class="chart"></div></div>
+  <div class="src">数据来源：行业/概念板块涨跌幅排行（neodata 板块排行），2026-08-17。</div>
+  <table>
+    <thead><tr><th>排名</th><th>领涨板块</th><th>涨跌幅</th><th>领涨股</th><th>排名</th><th>领跌板块</th><th>涨跌幅</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>电子化学品Ⅱ</td><td class="up">+5.61%</td><td>中石科技 +20%</td><td>1</td><td>白酒Ⅱ</td><td class="down">-3.18%</td></tr>
+      <tr><td>2</td><td>半导体</td><td class="up">+5.46%</td><td>中微半导 +16.81%</td><td>2</td><td>游戏Ⅱ</td><td class="down">-1.89%</td></tr>
+      <tr><td>3</td><td>通信设备</td><td class="up">+4.77%</td><td>太辰光 +20%</td><td>3</td><td>影视院线</td><td class="down">-1.66%</td></tr>
+      <tr><td>4</td><td>其他电子Ⅱ</td><td class="up">+4.22%</td><td>盈方微 +10.07%</td><td>4</td><td>电视广播Ⅱ</td><td class="down">-1.17%</td></tr>
+      <tr><td>5</td><td>种植业</td><td class="up">+4.16%</td><td>神农种业 +11.13%</td><td>5</td><td>商用车</td><td class="down">-0.72%</td></tr>
+      <tr><td>6</td><td>橡胶</td><td class="up">+4.06%</td><td>震安科技 +11.61%</td><td>6</td><td>食品饮料(申万)</td><td class="down">-1.87%</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>解读</b>：领涨端几乎被"算力硬件产业链"垄断——电子化学品（散热/材料）、半导体（存储/封测/设备）、通信设备（CPO/光通信）、其他电子（消费电子）构成四连结构，种植业（粮食危机）与橡胶为独立催化；领跌端集中于大消费与传媒（白酒、影视、游戏、医美），本质是存量资金"卖消费买科技"的高低切换，而非系统性风险。</div>
+
+  <h2 class="section">六、偏差复核</h2>
+  <table>
+    <thead><tr><th>指数</th><th>8/14 推演</th><th>8/17 实际</th><th>方向/幅度评估</th><th>偏差原因</th></tr></thead>
+    <tbody>
+      <tr><td>上证指数</td><td>震荡 3900~3950</td><td class="up">3982.65 +1.41%</td><td>方向看涨正确，幅度明显超出上沿（+32 点）</td><td>周末消息面共振：英伟达 CPO 量产 + 美元走弱 + 美联储加息预期降温，量能 2.39 万亿超预期回补突破</td></tr>
+      <tr><td>创业板指</td><td>看涨(谨慎) 3590~3680</td><td class="up">3740.16 +3.14%</td><td>方向正确且大幅强于上沿（+60 点）</td><td>AI 硬件（CPO/存储/先进封装）全面爆发，赚钱效应扩散，非"谨慎反弹"而是"普涨进攻"</td></tr>
+      <tr><td>科创50</td><td>震荡 1680~1750</td><td class="up">1788.85 +4.14%</td><td>方向正确，幅度超上沿（+39 点）</td><td>半导体中报兑现（中微半导净利 +98%）+ 存储涨价逻辑，成长风格极致演绎</td></tr>
+      <tr><td>中证红利</td><td>看涨(防御) 5450~5520</td><td class="up">5500.06 +0.40%</td><td>方向正确，恰落在区间上沿</td><td>防御资金并未大幅流入——风险偏好抬升日红利被冷落，涨幅垫底</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>小结</b>：8/14 推演方向全部正确但"强度全面低估"——最大偏差源于对周末信息面（英伟达 CPO 量产、美元指数走弱至两个月低点、CME 加息预期降温）的预判不足，同时中报披露窗口业绩兑现（中微半导、生益科技等）为科技主线提供了基本面接力。复盘启示：量能能否站稳 2.3 万亿是判断反弹能否升级为趋势的关键变量。</div>
+
+  <h2 class="section">七、下一日推演（8/18 周二）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>方向</th><th>预计区间</th><th>推演逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>上证指数</td><td>看涨（防冲高回落）</td><td>3960 ~ 4020</td><td>站上 5/20 日线、逼近 60 日线（3983.65）与布林上轨（3994），放量突破则看 4000 整数关；但 KDJ J 值 94 超买，若量能萎缩至 2.2 万亿以下防冲高回落</td></tr>
+      <tr><td>创业板指</td><td>看涨（谨慎）</td><td>3680 ~ 3800</td><td>AI 硬件主线延续，但 3 日累计涨幅大、KDJ 极度超买，防高位获利盘回吐，回调不破 3650 则强势</td></tr>
+      <tr><td>科创50</td><td>震荡</td><td>1740 ~ 1830</td><td>半导体景气验证支撑，但 191.9 倍 PE 高位波动加剧，轻指数重个股，防情绪退潮</td></tr>
+      <tr><td>中证红利</td><td>震荡</td><td>5450 ~ 5530</td><td>风格极端偏成长时红利防御价值仍在，但资金短期难回流，防御配置属性大于进攻</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>事件提醒</b>：8/18 国新办举行"激发下沉市场活力、活跃县域消费"发布会（商务部/农业农村部/文旅部/市场监管总局，利好大消费预期，留意白酒能否止跌）；华阳集团（002906）控股股东筹划控制权变更停牌；中报密集披露窗口继续，业绩确定性仍是定价第一权重；关注英伟达 CPO 链在 A 股的联动扩散。</div>
+
+  <h2 class="section">八、宏观快照</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">人民币汇率 USDCNY</div><div class="val">6.7391</div><div class="sub up">升值 0.04% · 年内升值约 3.55%</div></div>
+    <div class="card"><div class="label">10 年期国债</div><div class="val">1.6964%</div><div class="sub">8/14 数据 · 低位下行</div></div>
+    <div class="card"><div class="label">WTI / 布伦特</div><div class="val">82.5 / 88.7 美元</div><div class="sub">布油 +0.23% · 霍尔木兹扰动缓和</div></div>
+    <div class="card"><div class="label">伦敦金 / 上海金</div><div class="val">4452.5 美元 / 953 元</div><div class="sub up">金价 +0.34% · 避险与美元走弱</div></div>
+    <div class="card"><div class="label">北向资金</div><div class="val">8/13 净流出 416 亿</div><div class="sub">最近交易日；当周估算净流出 3 亿</div></div>
+    <div class="card"><div class="label">两融余额</div><div class="val">26395 亿</div><div class="sub">8/14 · 杠杆资金做多情绪一般</div></div>
+  </div>
+  <div class="src">数据来源：外汇/大宗行情接口（westock/neodata）、财联社国债报价、融资融券数据，2026-08-17（国债/两融为最近披露日）。</div>
+  <div class="note"><b>传导逻辑</b>：美元指数走弱至近两个月低点 + 市场放弃美联储加息预期（CME FedWatch 下月加息概率降至 30%，较一周前 50% 大幅下降），是本轮全球风险偏好回升、A 股科技成长爆发的宏观背景——人民币升值缓解外资流出压力，流动性宽松预期利好成长估值；10 年国债 1.70% 下方 + 央行维持流动性平稳，债市偏强为权益提供估值底；油价高位回落、金价温和上涨，商品端对制造业成本扰动趋缓，避险资产与成长资产罕见同涨，反映市场定价"宽松 + 风险偏好抬升"组合。</div>
+
+  <h2 class="section">次日开盘关注清单</h2>
+  <div class="note">
+    · <b>量能</b>：两市能否站稳 2.3 万亿，缩量代表普涨难持续、主线将分化。<br>
+    · <b>主线</b>：CPO/光通信（太辰光、中石科技）能否延续不炸板；长鑫科技、通富微电能否不补跌；半导体（中微半导）承接是否良性。<br>
+    · <b>信号</b>：若沪指放量突破 3994（布林上轨）则进攻升级看 4000+；若缩量跌破 3960（5 日线附近）则回归震荡。<br>
+    · <b>风险</b>：KDJ 全线超买 + 连板高度仅 4 板，谨防高位股炸板潮引发情绪退潮；白酒/影视若继续杀跌则资金切换延续。
+  </div>
+
+  <div class="footer">以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。<br>本报告数据来自结构化行情与公开财经资讯（2026-08-17 收盘时点）。</div>
+</div>
+
+<script>
+const red = '#dc2626', green = '#16a34a';
+function c(v) { return v >= 0 ? red : green; }
+const sectors = [
+  { n: '电子化学品Ⅱ', v: 5.61 }, { n: '半导体', v: 5.46 }, { n: '通信设备', v: 4.77 },
+  { n: '其他电子Ⅱ', v: 4.22 }, { n: '种植业', v: 4.16 }, { n: '橡胶', v: 4.06 },
+  { n: '商用车', v: -0.72 }, { n: '电视广播Ⅱ', v: -1.17 }, { n: '影视院线', v: -1.66 },
+  { n: '游戏Ⅱ', v: -1.89 }, { n: '白酒Ⅱ', v: -3.18 }
+];
+echarts.init(document.getElementById('sectorChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 110, right: 30, top: 12, bottom: 24 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: sectors.map(function (s) { return s.n; }).reverse() },
+  series: [{
+    type: 'bar', barWidth: '55%',
+    data: sectors.map(function (s) { return { value: s.v, itemStyle: { color: c(s.v) } }; }).reverse()
+  }]
+});
+</script>
+</body>
+</html>

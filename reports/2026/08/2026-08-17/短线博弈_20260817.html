@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-17 短线博弈复盘 · 六步</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e40af; --red: #dc2626; --green: #16a34a;
+    --header-from: #3b0a0a; --header-to: #b91c1c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 26px 28px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: .5px; }
+  .header .meta { opacity: .88; font-size: .85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
+  }
+  .tldr h2 { font-size: .95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.15em; font-size: .9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 700; margin: 30px 0 12px;
+    padding: 8px 12px; border-left: 4px solid var(--accent);
+    background: #fef2f2; border-radius: 4px; color: var(--header-from);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 14px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: .8rem; color: var(--muted); }
+  .card .val { font-size: 1.35rem; font-weight: 700; margin-top: 3px; }
+  .card .sub { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: .88rem; margin-bottom: 14px; }
+  .note b { color: var(--header-from); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .chart-box .chart { width: 100%; height: 300px; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #fef2f2; color: var(--header-from); font-weight: 600; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+  .b-red { background: #fef2f2; color: #b91c1c; }
+  .b-green { background: #f0fdf4; color: #15803d; }
+  .b-blue { background: #eff6ff; color: #1d4ed8; }
+  .b-amber { background: #fffbeb; color: #b45309; }
+  .b-purple { background: #faf5ff; color: #7c3aed; }
+  .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; text-align: center; }
+  .src { font-size: .72rem; color: #94a3b8; margin: 2px 0 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>短线博弈复盘 · 六步</h1>
+    <div class="meta">2026-08-17（周一）收盘 · 数据时点：当日收盘行情</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>周期定位：低位→主升的过渡段，情绪从「修复」切向「进攻」</b>——涨停 110 家（昨日 65 家）近翻倍、跌停仅 1 家、封板率 90%，但连板高度仅 4 板、晋级率 26%，主线权重（半导体/CPO/存储）与题材妖股（一鸣食品 15 天 10 板）并行，是"主线进攻 + 题材分化"的典型结构。</li>
+      <li><b>两端分化极致</b>：绝对高位=一鸣食品（15 天 10 板）/风范股份（11 天 7 板）/誉衡药业（7 天 5 板）；绝对低位=半导体存储/CPO 的 20cm 首板群（太辰光、天准科技、苏州天脉）；中位股（三进四/四进五）批量淘汰。</li>
+      <li><b>时机判断</b>：今日主线（算力硬件）是"有生命力的真题材"——英伟达 CPO 量产 + 存储涨价 + 中报兑现三重催化，非无标可炒的过渡题材；农业/消费为事件驱动补涨，持续性待验证。</li>
+      <li><b>空仓检验</b>：明日假设空仓，舒服的买点在哪里？——主线龙头明日大概率高开，追高即"买在情绪顶"，无舒服买点 → 等回踩或等分歧后再右侧；若明日指数缩量滞涨，空仓观望优于追涨。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、大盘概览</h2>
+  <div class="grid grid-4">
+    <div class="card"><div class="label">上证指数</div><div class="val up">3982.65</div><div class="sub up">+1.41%</div></div>
+    <div class="card"><div class="label">创业板指</div><div class="val up">3740.16</div><div class="sub up">+3.14%</div></div>
+    <div class="card"><div class="label">科创50</div><div class="val up">1788.85</div><div class="sub up">+4.14%</div></div>
+    <div class="card"><div class="label">两市成交</div><div class="val">2.39 万亿</div><div class="sub up">放量 2446 亿</div></div>
+  </div>
+  <div class="note"><b>盘面定性</b>：放量普涨日，全市场 4335 家上涨、110 家涨停、仅 1 家跌停。指数强度（科创50 +4.14%）显著强于题材高度（最高 4 板），说明今日是"机构主导的权重+主线行情"，而非游资主导的纯题材行情——这对短线策略的含义是：跟着主线权重做趋势，比博弈连板晋级性价比更高。</div>
+
+  <h2 class="section">二、周期定位 · 核心板块</h2>
+  <div class="chart-box"><div id="cycleChart" class="chart"></div></div>
+  <div class="src">数据来源：涨停/连板/晋级率统计（neodata/财联社），2026-08-17。</div>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">涨停家数</div><div class="val" style="color:var(--red)">110 家</div><div class="sub">昨日 65 家 · 近翻倍</div></div>
+    <div class="card"><div class="label">连板高度</div><div class="val">4 板</div><div class="sub">一鸣 15天10板 · 风范 11天7板</div></div>
+    <div class="card"><div class="label">晋级率</div><div class="val">26.31%</div><div class="sub">昨 19 只连板 · 三连板以上仅 5 只</div></div>
+  </div>
+  <div class="note"><b>周期判断</b>：情绪周期处于<b>「低位震荡→主升」的过渡段</b>。依据：①涨停家数 65→110 放量扩张，赚钱效应显著回升；②但连板高度仅 4 板（前高 5 板被压缩），晋级率 26% 偏低，说明资金宁愿打低位首板（半导体/CPO 20cm 群）也不愿接高位板，这是主升初期的典型特征——高度未打开但广度已扩散；③昨日涨停今日溢价良好（昨日连板指数 +5.68%），短线资金风险偏好回升。结论：市场正从"冰点修复"向"主线进攻"切换，但高度未突破前，连板博弈仍属高风险区。</div>
+
+  <h2 class="section">三、龙头梯队 · 绝对高位</h2>
+  <table>
+    <thead><tr><th>龙头</th><th>高度</th><th>逻辑</th><th>质量评级</th><th>风险提示</th></tr></thead>
+    <tbody>
+      <tr><td><b>一鸣食品</b> 605179</td><td>15 天 10 板（35.10 元）</td><td>县域消费+下沉市场预期，叠加"朱一明"同音长鑫概念玄学，PE 262 倍远超行业均值</td><td><span class="badge b-amber">B 级 · 情绪龙头</span></td><td>涨幅 165% 与业绩（Q1 净利仅 0.16 亿）严重脱节，纯资金博弈，追高=接盘</td></tr>
+      <tr><td><b>风范股份</b> 601700</td><td>11 天 7 板</td><td>电网设备+特高压</td><td><span class="badge b-amber">B 级 · 高标反包</span></td><td>反包板高位波动大，国泰海通成都北一环 6275 万买入，游资接力属性强</td></tr>
+      <tr><td><b>誉衡药业</b> 002437</td><td>7 天 5 板</td><td>医药+创新药修复，陇神戎发人气带动</td><td><span class="badge b-amber">B 级 · 主线人气</span></td><td>机构净卖 8198 万 vs 北向净买 3347 万，分歧极大，换手 29.86% 高位</td></tr>
+      <tr><td><b>金螳螂</b> 002081</td><td>4 连板</td><td>半导体洁净室概念（公司澄清占比极低）</td><td><span class="badge b-green">C 级 · 纯情绪</span></td><td>题材证伪风险，机构净卖 6916 万 vs 北向净买 8218 万，纯情绪博弈</td></tr>
+      <tr><td><b>澳洋健康/天洋新材</b></td><td>4 连板</td><td>"羊"概念玄学炒作</td><td><span class="badge b-green">C 级 · 玄学</span></td><td>无基本面支撑，玄学炒作随时终结</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>高位判断</b>：绝对高位龙头呈现"业绩脱节 + 玄学炒作 + 机构撤离"三重特征（一鸣 PE 262 倍、誉衡机构净卖、金螳螂题材证伪），均属情绪溢价而非产业逻辑——短线博弈这些标的等于在击鼓传花，赢面低。高位的<b>真正核心</b>是产业主线龙头：长鑫科技（+12%、总市值 4.13 万亿）、通富微电（涨停、龙虎榜净买 10.21 亿居首）、太辰光（20cm 涨停、博通概念领涨）——这些是有产业逻辑和资金合力背书的高位，与纯妖股的高位性质完全不同。</div>
+
+  <h2 class="section">四、低位试错 · 绝对低位</h2>
+  <table>
+    <thead><tr><th>方向</th><th>标的</th><th>涨停类型</th><th>试错逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>半导体/存储</td><td>中微半导 +16.81%、普冉股份 +13.38%、国科微 +12.57%、芯朋微等</td><td>首板/大涨</td><td>存储涨价（SK 会长"争夺存储芯片的战争"）+ 中报兑现（中微半导净利 +98%），低位+业绩双加持</td></tr>
+      <tr><td>CPO/光通信</td><td>太辰光 +20%、天准科技 +20%、中瓷电子、沃格光电、仕佳光子 +10%+</td><td>20cm 首板</td><td>英伟达 Spectrum-X CPO 量产直接催化，产业链价值量跃升</td></tr>
+      <tr><td>先进封装</td><td>通富微电涨停、华正新材 2 连板、天通股份、宏昌电子涨停</td><td>首板/晋级</td><td>中芯/长鑫产能扩张传导封测景气，机构+北向合力</td></tr>
+      <tr><td>农业/种业</td><td>金健米业、农发种业、京粮控股涨停</td><td>首板</td><td>摩根大通警告全球粮食危机（厄尔尼诺+霍尔木兹风险），事件驱动补涨</td></tr>
+      <tr><td>散热/液冷</td><td>中石科技 20cm 2 连板、苏州天脉 +20%、冰轮环境涨停</td><td>2 板/首板</td><td>AI 功耗密度提升，散热是算力刚性外溢环节</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>低位判断</b>：今日低位试错的<b>最优方向</b>是"半导体/存储 + CPO/光通信"两条产业主线——它们同时具备"低位（前期调整）+ 产业催化（涨价/量产）+ 业绩兑现（中报）"三重属性，属于有生命力的真主线低位，而非无逻辑补涨。农业/培育钻石为事件驱动，持续性弱于产业主线。低位试错纪律：只做主线低位首板/2 板，回避无产业逻辑的纯补涨板。</div>
+
+  <h2 class="section">五、亏钱效应扫描</h2>
+  <table>
+    <thead><tr><th>维度</th><th>今日表现</th><th>评估</th></tr></thead>
+    <tbody>
+      <tr><td>跌停家数</td><td>1 家（北京文化）</td><td class="up">极低，亏钱效应收敛</td></tr>
+      <tr><td>高位股补跌</td><td>北京文化一字跌停（上周五断板）、儒意电影 -8.34%、爱丽家居停牌核查</td><td style="color:#b45309">局部存在，影视传媒链</td></tr>
+      <tr><td>中位股淘汰</td><td>坤泰股份、华西股份等中位股批量淘汰</td><td style="color:#b45309">三进四/四进五断板风险高</td></tr>
+      <tr><td>昨日涨停今日溢价</td><td>昨日连板指数 +5.68%，蓝盾光电 +15.82%</td><td class="up">溢价良好，接力资金有肉</td></tr>
+      <tr><td>指数与题材背离</td><td>指数大涨 vs 连板高度仅 4 板</td><td style="color:#b45309">短线投机强度落后于指数，需防补涨</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>亏钱效应评估</b>：整体亏钱效应显著收敛（跌停 1 家、昨日涨停溢价良好），但结构性风险集中在<b>影视传媒链</b>（北京文化跌停、儒意电影 -8.34%）与<b>中位股</b>（三进四/四进五断板潮）。教训：高位断板股（上周五断板今日一字跌停）与中位接力股是本轮最大陷阱，短线必须规避——这就是"辨两端"的意义：只做绝对高位龙头或绝对低位首板，过滤中位。</div>
+
+  <h2 class="section">六、板块轮动与题材时机</h2>
+  <div class="note">
+    <b>题材时机判断</b>：今日最强的算力硬件（半导体/CPO/存储/PCB）是<b>有生命力的真题材</b>——它不是市场无标的可炒才走出来的过渡题材，而是具备三重实锤：①产业催化（英伟达 CPO 全面量产、SK 会长存储缺口论、长江存储 NAND 出货全球前三）；②涨价逻辑（覆铜板/铜箔/硅片/电子特气多轮涨价，见热点速览模块 B）；③业绩兑现（中报密集披露，生益科技净利 +130%、中微半导 +98%、复旦微电 +339%）。题材出现的时机（市场刚从 8/13 大跌冰点修复 + 中报窗口）与内容（硬科技产业逻辑）均属上乘，具备延续性。
+    <br><b>次线轮动</b>：农业（粮食危机）→ 事件驱动，看消息面演化；创新药/CRO（药明康德新高）→ 中期趋势修复；培育钻石/贵金属 → 资源类轮动，持续性中等。白酒/影视/游戏是被主线抽血的方向，反弹需等主线退潮。
+  </div>
+
+  <h2 class="section">七、连板梯队</h2>
+  <table>
+    <thead><tr><th>高度</th><th>标的</th><th>方向</th><th>梯队评估</th></tr></thead>
+    <tbody>
+      <tr><td>15 天 10 板</td><td>一鸣食品</td><td>大消费/玄学</td><td>总龙头但业绩脱节，仅观战</td></tr>
+      <tr><td>11 天 7 板</td><td>风范股份</td><td>电网设备</td><td>高标反包，游资接力，高位风险大</td></tr>
+      <tr><td>7 天 5 板</td><td>誉衡药业</td><td>医药</td><td>机构净卖/北向净买分歧，换手 30% 高危</td></tr>
+      <tr><td>4 连板</td><td>金螳螂 / 澳洋健康 / 天洋新材</td><td>洁净室 / 玄学</td><td>题材证伪风险，回避</td></tr>
+      <tr><td>3 连板</td><td>共进股份（算力硬件）/ 神奇制药（医药）</td><td>主线 / 医药</td><td>共进为算力主线晋级，有产业逻辑支撑</td></tr>
+      <tr><td>2 连板</td><td>华正新材 / 中石科技(20cm) / 旭光电子 / 中瓷电子 / 华森制药 / 圣达生物</td><td>PCB / 散热 / CPO / 医药</td><td>PCB/散热/CPO 属主线低位晋级，质量最优</td></tr>
+      <tr><td>20cm 首板</td><td>太辰光 / 天准科技 / 苏州天脉 / 电连技术 / 聚和材料 / 海泰新光</td><td>CPO/先进封装/碳基半导体</td><td>主线低位弹性，明日分歧是试错点</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>梯队结论</b>：连板梯队呈"两头实、中间虚"——最高位（一鸣/风范/誉衡）是纯情绪博弈，中位（4 板区）题材证伪风险高，而 2-3 板与 20cm 首板区集中了产业主线（PCB/散热/CPO/存储），是本轮短线最有"质量"的梯队。操作上，连板博弈只可关注主线低位晋级（共进股份 3 板、华正新材/中瓷电子 2 板），其余高位标的回避。</div>
+
+  <h2 class="section">八、龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>资金类型</th><th>动向</th><th>信号解读</th></tr></thead>
+    <tbody>
+      <tr><td>机构</td><td>净买入前三：兴森科技 +2.61 亿、通富微电 +1.74 亿、苏州天脉 +1.16 亿；净卖出：杰瑞股份 -1.06 亿、海容冷链 -9288 万</td><td>机构加仓方向=先进封装/PCB（兴森/通富/苏州天脉），与产业主线完全一致</td></tr>
+      <tr><td>北向</td><td>27 只合计净买 7.94 亿；通富微电 +5.39 亿居首；净卖莲花控股 -8990 万</td><td>北向与机构共同净买通富微电、武汉天源、兴森科技、金禄电子、太辰光等 7 股=算力硬件共振</td></tr>
+      <tr><td>游资</td><td>国盛宁波桑田路买莲花控股 2.09 亿；国泰海通"集团军"（武汉紫阳东路 1.85 亿、上海长宁 1.31 亿、北京知春路 6643 万）联动</td><td>顶级游资聚焦莲花控股/太辰光/金禄电子等题材弹性标的，国泰海通系席位密集</td></tr>
+      <tr><td>分歧信号</td><td>金螳螂（机构卖 6916 万/北向买 8218 万）、誉衡药业（机构卖 8198 万/北向买 3347 万）</td><td>机构撤、北向接=纯题材股进入分歧博弈，波动放大，回避</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>龙虎榜结论</b>：机构+北向资金今日罕见地在算力硬件上形成合力（通富微电、兴森科技、苏州天脉、太辰光、金禄电子均为共同净买），这是"主线有机构背书"的强信号——与纯游资妖股（一鸣/风范/莲花）形成鲜明对比。短线策略应优先跟随"机构+北向合力"的主线容量标的，而非纯游资博弈的高位妖股。</div>
+
+  <h2 class="section">九、风险评估与仓位纪律</h2>
+  <table>
+    <thead><tr><th>风险项</th><th>级别</th><th>应对</th></tr></thead>
+    <tbody>
+      <tr><td>指数短线超买（上证 KDJ J=94、国证2000 J=98）</td><td><span class="badge b-amber">中高</span></td><td>明日防高开回落，追高需谨慎，回踩 5 日线再参与</td></tr>
+      <tr><td>连板高度仅 4 板、晋级率 26%</td><td><span class="badge b-amber">中</span></td><td>连板博弈胜率低，聚焦主线低位，回避高位板</td></tr>
+      <tr><td>高位妖股业绩脱节（一鸣 PE 262 倍）</td><td><span class="badge b-red">高</span></td><td>监管风险+资金撤退风险，严禁追高</td></tr>
+      <tr><td>白酒/消费资金持续流出</td><td><span class="badge b-amber">中</span></td><td>反弹需等主线退潮，不抄底</td></tr>
+      <tr><td>中报暴雷（蓝盾光电重组中、*ST闻泰转亏）</td><td><span class="badge b-amber">中</span></td><td>回避无业绩支撑的高位题材股</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>仓位纪律</b>：情绪"偏热"但高度未打开，建议仓位 ≤6 成，聚焦"半导体/存储/CPO"主线低位，单票止损 -5% 坚决执行。明日若指数缩量滞涨或主线龙头（长鑫/通富）断板，立即降仓至 3 成以下观望。</div>
+
+  <h2 class="section">十、明日策略</h2>
+  <div class="note">
+    <b>六步空仓检验</b>：假设明日空仓，最舒服的买点是——<b>主线（半导体/存储/CPO）低位标的回踩 5 日线的机会</b>，而不是任何高位连板股。<br>
+    <b>优先级排序</b>：
+    <br>① <b>P0 主线</b>：半导体/存储（长鑫科技链）、CPO/光通信（太辰光/中石科技链）——回踩不破 5 日线可右侧参与；
+    <br>② <b>P1</b>：先进封装/PCB（通富微电/兴森科技/华正新材），机构背书+涨价逻辑；
+    <br>③ <b>P2</b>：创新药/CRO（药明康德）、农业（粮食危机）——观察确认信号；
+    <br>④ <b>P3 回避</b>：高位玄学妖股（一鸣/风范/羊概念）、中位断板股、影视传媒链。
+    <br><b>关键观察</b>：①量能能否维持 2.3 万亿；②主线龙头明日是否续强不炸板；③若指数高开超 0.5% 而量能跟不上，警惕冲高回落——等分歧后再介入，不追高。
+  </div>
+
+  <div class="footer">以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。<br>本报告数据来自结构化行情与公开财经资讯（2026-08-17 收盘时点）。</div>
+</div>
+
+<script>
+const red = '#dc2626', green = '#16a34a';
+function c(v) { return v >= 0 ? red : green; }
+const cycleData = [
+  { name: '涨停家数', value: 110 },
+  { name: '跌停家数', value: 1 },
+  { name: '连板股数', value: 15 },
+  { name: '三连板以上', value: 5 },
+  { name: '最高板数', value: 4 },
+  { name: '炸板数', value: 12 }
+];
+echarts.init(document.getElementById('cycleChart')).setOption({
+  tooltip: { trigger: 'item', formatter: '{b}: {c}' },
+  grid: { left: 30, right: 24, top: 16, bottom: 24 },
+  xAxis: { type: 'category', data: cycleData.map(function (d) { return d.name; }) },
+  yAxis: { type: 'value', minInterval: 1 },
+  series: [{
+    type: 'bar', barWidth: '45%',
+    data: cycleData.map(function (d) {
+      var col = d.name === '跌停家数' ? green : red;
+      return { value: d.value, itemStyle: { color: col } };
+    })
+  }]
+});
+</script>
+</body>
+</html>

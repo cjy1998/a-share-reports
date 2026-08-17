@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-17 三维一体复盘 · 技术面</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f5f7fa; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --red: #dc2626; --green: #16a34a;
+    --header-from: #0f2557; --header-to: #1e3a5f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 26px 28px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: .5px; }
+  .header .meta { opacity: .88; font-size: .85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
+  }
+  .tldr h2 { font-size: .95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.15em; font-size: .9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 700; margin: 30px 0 12px;
+    padding: 8px 12px; border-left: 4px solid var(--accent);
+    background: #eef2ff; border-radius: 4px; color: var(--header-from);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 14px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: .8rem; color: var(--muted); }
+  .card .val { font-size: 1.35rem; font-weight: 700; margin-top: 3px; }
+  .card .sub { font-size: .8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .note { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: .88rem; margin-bottom: 14px; }
+  .note b { color: var(--header-from); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .chart-box .chart { width: 100%; height: 360px; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #eef2ff; color: var(--header-from); font-weight: 600; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+  .b-red { background: #fef2f2; color: #b91c1c; }
+  .b-green { background: #f0fdf4; color: #15803d; }
+  .b-blue { background: #eff6ff; color: #1d4ed8; }
+  .b-amber { background: #fffbeb; color: #b45309; }
+  .footer { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; text-align: center; }
+  .src { font-size: .72rem; color: #94a3b8; margin: 2px 0 10px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>三维一体复盘 · 技术面</h1>
+    <div class="meta">2026-08-17（周一）收盘 · 数据时点：当日收盘行情</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>风险面（上证）：「宜积极，防超买」</b>——放量中阳收复 5/20 日线并逼近 60 日线（3983.65），MACD 红柱放大转强，但 KDJ J 值 94 高位超买、现价贴近布林上轨（3994），短线追高需谨慎。</li>
+      <li><b>进攻面（国证2000）：「可进攻，防过热」</b>——收涨 2.49% 重返 10300 上方，DIF 上穿零轴、MACD 红柱大幅放大，多头动能强；但 J 值 98 极度超买、现价贴近布林上轨（10485），短线过热信号明确。</li>
+      <li><b>情绪面（全A）：「偏热」</b>——涨停 110 家、跌停仅 1 家、4335 家上涨，成交 2.39 万亿放量 2446 亿，赚钱效应显著回暖，但连板高度仅 4 板、晋级率 26%，题材强度与指数强度存在温差。</li>
+      <li><b>条件→操作→止损</b>：指数突破 3994（布林上轨）放量则看 4000+，回踩 3940-3960（5/10 日线）不破可右侧低吸；若量能跌破 2.2 万亿且 KDJ 高位死叉，防技术性回调，减仓等待。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、风险面 · 上证指数（判风险）</h2>
+  <div class="chart-box"><div id="shKline" class="chart"></div></div>
+  <div class="src">数据来源：结构化行情接口日K线（westock kline），2026-08-17 收盘；近 25 个交易日。</div>
+  <div class="grid grid-4">
+    <div class="card"><div class="label">MA5 / MA20 / MA60</div><div class="val">3943.5 / 3879.7 / 3983.6</div><div class="sub">站上 5/20 日线 · 贴近 60 日线</div></div>
+    <div class="card"><div class="label">MACD</div><div class="val up">DIF 38.32 &gt; DEA 1.62</div><div class="sub up">红柱 36.70 放大 · 多头</div></div>
+    <div class="card"><div class="label">KDJ</div><div class="val">K86.98 D83.39 J94.15</div><div class="sub" style="color:#b45309">高位超买区</div></div>
+    <div class="card"><div class="label">布林带</div><div class="val">3994 / 3880 / 3765</div><div class="sub" style="color:#b45309">现价 3982.65 贴近上轨</div></div>
+  </div>
+  <div class="note"><b>风险判断</b>：上证 8/17 放量中阳（+1.41%）突破近一周 3900-3960 震荡平台，一举站上 5 日线（3943.5）与 20 日线（3879.7），MACD 零轴上方红柱放大、DIF 38.32 显著高于 DEA 1.62，中期趋势转强；现价 3982.65 距 60 日线（3983.65）仅一步之遥、逼近布林上轨（3994.34），是中期压力与短线超买的双重考验位。K 线结构看，7/17 单日 -3.05% 急跌后 7 月底在 3800 一线筑底，8 月以来震荡修复，今日放量长阳确认反弹升级——若明日放量突破 3994 则打开 4000 上方空间；若缩量滞涨则维持 3960-3994 强势整理。</div>
+
+  <h2 class="section">二、进攻面 · 国证2000（判进攻）</h2>
+  <div class="grid grid-4">
+    <div class="card"><div class="label">收盘点位</div><div class="val up">10367.56</div><div class="sub up">+2.49% · 成交约 7094 亿</div></div>
+    <div class="card"><div class="label">MA5 / MA20 / MA60</div><div class="val">10133.8 / 9553.5 / 10418.96</div><div class="sub">站上全部短中期均线 · 贴近 60 日线</div></div>
+    <div class="card"><div class="label">MACD</div><div class="val up">DIF 16.39 上穿零轴</div><div class="sub up">红柱 157.03 大幅放大</div></div>
+    <div class="card"><div class="label">KDJ</div><div class="val">K92.85 D90.20 J98.16</div><div class="sub" style="color:#b45309">极度超买 · J 逼近 100</div></div>
+  </div>
+  <div class="note"><b>进攻判断</b>：国证2000 单日大涨 2.49% 重返 10300 上方，DIF 16.39 上穿零轴、MACD 红柱 157.03 大幅放大，多头动能强劲；现价已站上 MA5（10133.8）、MA20（9553.5）并逼近 MA60（10418.96）中期压力位，较上证（+1.41%）明显强势，小盘进攻属性完全释放。但 J 值 98.16 极度超买、现价贴近布林上轨（10485.44），短线过热信号非常明显——进攻方向明确但节奏上需防技术性回踩，回踩 MA5（10133）不破则进攻趋势延续，跌破则先看 10000 整数关支撑。</div>
+
+  <h2 class="section">三、情绪面 · 全 A（判情绪）</h2>
+  <div class="grid grid-4">
+    <div class="card"><div class="label">涨停 / 跌停</div><div class="val" style="color:var(--red)">110 / 1</div><div class="sub">昨涨停 65 家 · 情绪回升</div></div>
+    <div class="card"><div class="label">上涨 / 下跌</div><div class="val">4335 / 1064</div><div class="sub">上涨占比约 78%</div></div>
+    <div class="card"><div class="label">两市成交额</div><div class="val">2.39 万亿</div><div class="sub up">放量 2446 亿 · 连续 16 日破 2 万亿</div></div>
+    <div class="card"><div class="label">连板股 / 晋级率</div><div class="val">15 只 / 26%</div><div class="sub">最高 4 板 · 封板率 90%</div></div>
+  </div>
+  <div class="note"><b>情绪定位</b>：涨停 110 家（较昨日 65 家近翻倍）、跌停仅 1 家、上涨占比 78%、封板率 90%，短线情绪从"一般"跃升至"偏热"；成交 2.39 万亿放量 2446 亿、连续第 16 个交易日站上 2 万亿，参与度显著回升。但连板高度仅 4 板、晋级率约 26%，题材龙头（一鸣食品 15 天 10 板、风范股份 11 天 7 板）多为高位反包而非新周期启动——赚钱效应集中在主线权重与低位补涨，中位股接力意愿偏弱，情绪热而不亢，需防高位股炸板引发快速退潮。</div>
+
+  <h2 class="section">四、主线面 · 板块共振</h2>
+  <div class="note">
+    <b>主线判断</b>：领涨板块呈现"半导体（+5.46%）→ 通信设备/CPO（+4.77%）→ 电子化学品（+5.61%）→ 其他电子（+4.22%）"四连共振，叠加存储（长鑫科技 +12%）、先进封装（通富微电涨停）、PCB（华正新材 2 连板）、散热液冷（中石科技 20cm 2 连板）多点开花，AI 算力硬件产业链构成唯一主线且具备高度延续性（英伟达 CPO 量产 + 存储涨价 + 中报业绩兑现三重催化）。概念端靶材 +6.22%、博通概念 +5.98%、长鑫存储 +5.86%、HBM +5.62% 同步走强，主线辨识度极高。
+    <br><b>轮动补涨</b>：农业（粮食危机催化，金健米业/农发种业涨停）、创新药/CRO（药明康德创历史新高、誉衡药业 7 天 5 板）、培育钻石（黄河旋风涨停）为次线轮动；白酒/影视/游戏杀跌，是主线抽血的直接来源。
+  </div>
+
+  <h2 class="section">五、买点推演 · 三档建仓参考</h2>
+  <table>
+    <thead><tr><th>档位</th><th>类型</th><th>依据（今日盘面）</th><th>止损</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-blue">第 1 档</span></td><td>左侧试探</td><td>上证回踩 3940-3960（5/10 日线）缩量不破 + 底分型，主线核心标的回踩 5 日线缩量</td><td>跌破 3920（20 日线上方）离场</td></tr>
+      <tr><td><span class="badge b-green">第 2 档</span></td><td>趋势跟进</td><td>指数放量突破 3994（布林上轨/60 日线）且量能维持 2.3 万亿以上，MACD 红柱持续放大</td><td>跌破 3960（突破平台）离场</td></tr>
+      <tr><td><span class="badge b-red">第 3 档</span></td><td>突破加仓</td><td>沪指放量站稳 4000 整数关、创业板续创新高，主线龙头（长鑫/通富/太辰光）不炸板延续</td><td>跌破 3980（5 日线）减半仓</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>节奏提示</b>：今日为放量大涨首日，KDJ 全线超买（上证 J=94、国证2000 J=98），明日直接追高性价比低——等回踩确认（第 1/2 档）优于盘中追涨（第 3 档）。当前阶段判断是"趋势转强但短线过热"，宁可等回踩也不做无把握的追高。</div>
+
+  <h2 class="section">六、后续关注（3-6 个观察维度）</h2>
+  <table>
+    <thead><tr><th>维度</th><th>关键信号</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>① 量能持续性</td><td>2.39 万亿能否维持 2.3 万亿以上</td><td>放量普涨→趋势升级；快速缩量→普涨难持续、主线分化</td></tr>
+      <tr><td>② 60 日线争夺</td><td>上证 3983.65 / 国证2000 10418.96</td><td>站稳则中期趋势转多；反复受阻则维持高位震荡</td></tr>
+      <tr><td>③ KDJ 超买修复</td><td>高位死叉 vs 钝化</td><td>放量钝化=强势；缩量死叉=技术回调启动</td></tr>
+      <tr><td>④ 主线龙头承接</td><td>长鑫科技、通富微电、太辰光</td><td>龙头不炸板→主线延续；龙头补跌→情绪退潮第一信号</td></tr>
+      <tr><td>⑤ 高位股炸板率</td><td>连板晋级率（今日 26%）与炸板数</td><td>晋级率回升→投机回暖；低于 20%→题材冰点</td></tr>
+      <tr><td>⑥ 白酒/消费止跌</td><td>贵州茅台能否企稳 1300</td><td>消费止跌→资金切换缓和；续跌→高低切换延续、科技虹吸更烈</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。<br>本报告数据来自结构化行情接口（2026-08-17 收盘时点）。</div>
+</div>
+
+<script>
+const dates = ['0713','0714','0715','0716','0717','0720','0721','0722','0723','0724','0727','0728','0729','0730','0731','0803','0804','0805','0806','0807','0810','0811','0812','0813','0814','0817'];
+const ohlc = [
+  [3966.02, 3913.79, 3900.67, 3983.05],
+  [3909.27, 3967.13, 3869.30, 3967.13],
+  [3963.73, 3955.58, 3943.70, 3981.67],
+  [3912.38, 3882.41, 3867.60, 3940.45],
+  [3865.32, 3764.15, 3745.17, 3869.21],
+  [3791.66, 3796.28, 3741.11, 3831.66],
+  [3812.16, 3864.37, 3743.36, 3864.60],
+  [3839.67, 3867.03, 3839.67, 3884.44],
+  [3868.09, 3876.78, 3851.71, 3878.83],
+  [3853.63, 3814.20, 3808.64, 3861.04],
+  [3808.90, 3858.25, 3793.45, 3858.31],
+  [3823.13, 3813.31, 3797.37, 3844.01],
+  [3823.29, 3828.47, 3782.48, 3845.77],
+  [3812.11, 3804.69, 3767.50, 3839.34],
+  [3833.54, 3832.26, 3822.37, 3847.09],
+  [3812.61, 3809.66, 3797.64, 3827.64],
+  [3816.37, 3822.28, 3799.52, 3831.94],
+  [3815.12, 3878.43, 3815.12, 3884.40],
+  [3864.27, 3900.35, 3864.27, 3902.05],
+  [3896.49, 3940.04, 3885.62, 3940.93],
+  [3943.82, 3966.59, 3938.63, 3967.59],
+  [3950.71, 3934.09, 3930.64, 3966.39],
+  [3933.55, 3946.68, 3927.55, 3950.62],
+  [3957.16, 3926.96, 3924.64, 3968.48],
+  [3930.02, 3927.18, 3903.70, 3932.64],
+  [3930.10, 3982.65, 3924.47, 3983.51]
+];
+const vols = [5909074,5799821,5762095,5352819,6504510,7092341,7350219,6142552,5621226,5082039,5048795,4948291,5712264,5922989,5975294,5245170,5403249,5921551,5885553,5649886,5421181,5294909,5032570,5727937,4995256,4898340];
+echarts.init(document.getElementById('shKline')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['上证指数', '成交量'] },
+  grid: [{ left: 70, right: 20, top: 24, height: '62%' }, { left: 70, right: 20, top: '76%', height: '16%' }],
+  xAxis: [
+    { type: 'category', data: dates, boundaryGap: true },
+    { type: 'category', gridIndex: 1, data: dates, boundaryGap: true }
+  ],
+  yAxis: [
+    { scale: true },
+    { gridIndex: 1, scale: true }
+  ],
+  dataZoom: [{ type: 'inside', xAxisIndex: [0, 1], start: 0, end: 100 }],
+  series: [
+    { name: '上证指数', type: 'candlestick', data: ohlc, itemStyle: { color: '#dc2626', color0: '#16a34a', borderColor: '#dc2626', borderColor0: '#16a34a' } },
+    { name: '成交量', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: vols, itemStyle: { color: '#94a3b8' } }
+  ]
+});
+</script>
+</body>
+</html>
