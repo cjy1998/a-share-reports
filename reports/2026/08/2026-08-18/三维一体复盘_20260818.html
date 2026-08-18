@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-18 技术面三维复盘（风险面/进攻面/情绪面）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --accent2: #1e40af;
+    --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  .tldr .verdict { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f1f5f9; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .stage { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .stage h3 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 6px; }
+  .stage p, .stage li { font-size: 0.88rem; }
+  .stage ul { padding-left: 1.2em; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股技术面三维复盘</h1>
+    <div class="meta">2026-08-18（周二）· 风险面 / 进攻面 / 情绪面 · 三档建仓参考</div>
+  </div>
+
+  <div class="tldr">
+    <h2>结论卡（先行）</h2>
+    <div class="verdict">整体定位：「可积极但需等回踩」——指数层面偏多，短线情绪已超买。</div>
+    <ul>
+      <li><b>风险面（上证）</b>：3990.30 点 +0.19%，站稳 60 日线（3983）与年线（3974），MACD 红柱放大、DIF 上穿零轴；但 KDJ 高位超买（K 87 / J 94），4000 点整数关口 + 上方缺口 3994-3995 尚未突破 → 定性「可积极」。</li>
+      <li><b>进攻面（国证2000）</b>：10333.53 点 -0.33%，反弹力度大于上证（20日 +11%）但 KDJ 极端超买（K 100 / J 98）、60 日线（10419）压制 → 短线收缩，等回踩 5 日线（10134）确认。</li>
+      <li><b>情绪面（全A）</b>：上涨 2121 / 下跌 3292，涨停 81 / 跌停 6，成交 2.40 万亿 → 温度中性偏冷，指数与个股背离，赚钱效应集中在农业单线。</li>
+      <li><b>操作框架</b>：第 1 档左侧试探（回踩 3960 不破）→ 第 2 档趋势跟进（放量破 4000）→ 第 3 档突破加仓（站稳 4003 看 4027）。高位科技谨慎，低位农业/油气接纳资金。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、风险面：上证指数判风险</h2>
+  <div class="stage">
+    <h3>一句话定性：可积极（指数层面），但短线超买卖点已偏贵</h3>
+    <ul>
+      <li><b>K 线结构</b>：低开探底 3955.6 后午后拉升翻红，收带长下影小阳线（下影约 24 点），收 3990.30、+0.19%；全天最高 3994.18，距 4000 关口仅 6 点，逼近 3994-3995 向下跳空缺口。</li>
+      <li><b>均线站位</b>：5/10/20/30 日均线多头排列（MA5 3943.5 / MA10 3922.5 / MA20 3879.7），现价站上 60 日线（3983.6）与 250 日年线（3974.5）；90/120 日线（约 4023/4024）仍是上方中期压力。</li>
+      <li><b>MACD</b>：金叉后红柱放大，DIF +1.62 上穿零轴转正 → 中期多头信号明确。</li>
+      <li><b>KDJ</b>：K 86.98 / D 83.39 / J 94.16，高位超买 → 技术上存在震荡整固需求。</li>
+      <li><b>布林带</b>：运行于中轨 3879.8 与上轨 4004.5 之间，逼近上轨，通道向上开口。</li>
+    </ul>
+  </div>
+  <div class="chart-box"><div id="klineChart" class="chart"></div></div>
+  <div class="note">上证指数日K（8/3–8/18，15个交易日）：8月初 3800 附近筑底 → 8月中旬放量上攻，8/17 大阳（+1.41%）→ 8/18 探底回升，正处 4000 点攻坚战。数据：westock-data kline（2026-08-18 收盘）。</div>
+  <div class="card" style="margin-bottom:16px;">
+    <b>关键点位</b><br>
+    上方压力：4000 整数关口 → 3994-3995（缺口上沿，今日未补）→ 4003 → 4027（突破后看高目标）；<br>
+    下方支撑：3984（今日多空争夺点，已由压力转支撑）→ 3960（今日盘中有效承接）→ 5 日线 3943-3954（跌破则短线一浪结束）→ 60 日线 3983。
+  </div>
+
+  <h2 class="section">二、进攻面：国证2000 判进攻</h2>
+  <div class="stage">
+    <h3>方向判断：短线收缩防守，中线趋势未坏</h3>
+    <ul>
+      <li><b>当日表现</b>：收 10333.53、-0.33%，最高 10396.35、最低 10202.29，带下影小阴线，量能 718 亿。</li>
+      <li><b>相对强弱</b>：近 20 日累计约 +11%，反弹力度显著强于上证（+3.26%），但今日上证抗跌、小盘走弱 → 权重与小盘强弱切换，进攻属性降温。</li>
+      <li><b>均线</b>：站上 MA5（10133.8）/ MA10（9962），但 60 日线（10419）、90 日线（10653）、120 日线（10628）在上方构成强压力带。</li>
+      <li><b>MACD / KDJ</b>：MACD 红柱 314、动能仍足（比上证更强），但 KDJ 极端超买（K 100.43 / D 92.85 / J 98.16）→ 短线回调压力明显大于上证。</li>
+    </ul>
+  </div>
+  <div class="chart-box"><div id="gzChart" class="chart"></div></div>
+  <div class="note">国证2000 日K（8/3–8/18）：反弹斜率陡峭，8/18 在 10400 附近遇阻回落。关键支撑 5 日线 10134 / 10200 整数关；压力 10396–10419–10540。数据：westock-data kline（2026-08-18 收盘）。</div>
+
+  <h2 class="section">三、情绪面：全 A 数据判情绪</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">涨跌家数 → 温度</div>
+      <div class="val down">2121 / 3292</div>
+      <div class="sub">上涨占比 38%，中性偏冷</div>
+    </div>
+    <div class="card">
+      <div class="label">涨跌停 → 极端情绪</div>
+      <div class="val up">81 / 6</div>
+      <div class="sub">涨停集中农业，跌停多为高位科技</div>
+    </div>
+    <div class="card">
+      <div class="label">成交额 → 参与度</div>
+      <div class="val">2.40万亿</div>
+      <div class="sub">较前日放量约133亿 · 连续多日2万亿+</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>情绪定位：分歧降温期。</b> 指数靠权重翻红但 3200+ 家下跌，涨停家数回落至 81 家、连板晋级率仅 33.3%，昨日高位 4 连板全部晋级失败（金螳螂炸板、澳洋健康跌停、天洋新材天地板）——亏钱效应正在扩散。资金流向低位防御性农业/油气，属于风险偏好边际下降的信号。情绪温度计：约 45/100（温热边缘），未到冰点也未到高潮。</p>
+
+  <h2 class="section">四、主线面：领涨板块是否共振、能否延续</h2>
+  <div class="card" style="margin-bottom:16px;">
+    <p style="font-size:0.88rem;">
+      <b>农业（种植业+9.54% / 农产品加工+4.29% / 渔业+3.26%）</b>：摩根大通粮食危机预期催化，板块形成「涨停潮+梯队（金健米业/农发种业2连板）+20cm弹性（神农种业、天山生物）」的完整结构，主线成立且短期延续性较强；<br>
+      <b>油气/油服（+3.05%）</b>：「十五五」规划+美伊断航，与农业同属「地缘+供给安全」叙事，为次主线；<br>
+      <b>机器人</b>：宇树科技 8/19 上市 + 世界机器人大会 8/19-23，题材温热但高位分歧；<br>
+      <b>算力硬件（CPO/PCB/存储）</b>：主力单日净流出超百亿，进入退潮期。<br><br>
+      <b>共振判断</b>：新主线（农业+油气）与旧主线（算力）呈鲜明高低切换，市场短期无单一主线能承接全部资金，板块轮动过快 → 操作上以新主线龙头为核心，回避旧主线反抽。
+    </p>
+  </div>
+
+  <h2 class="section">五、买点推演（三档建仓参考）</h2>
+  <table>
+    <thead><tr><th>档位</th><th>类型</th><th>依据</th><th>当前适用</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>第 1 档</td>
+        <td>左侧试探</td>
+        <td>支撑位 + 底分型 + 缩量止跌</td>
+        <td>上证回踩 3960-3984 不破、缩量企稳时，可对农业/油气主线龙头做轻仓试探；高位科技不适用</td>
+      </tr>
+      <tr>
+        <td>第 2 档</td>
+        <td>趋势跟进</td>
+        <td>均线收复 + MACD 拐头</td>
+        <td>上证放量站稳 4000 / 国证2000 收复 10419 时，确认后加码主线方向</td>
+      </tr>
+      <tr>
+        <td>第 3 档</td>
+        <td>突破加仓</td>
+        <td>前高突破 + 放量确认</td>
+        <td>上证站稳 4003 缺口回补、放量上攻 4027 时，趋势加速段再考虑</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:0.88rem;margin-bottom:16px;">
+    <b>当前阶段判断：</b>处于「大阳线后的震荡整固 + 高低切换」阶段。等信号确认而非提前押注——4000 点未破前不加满，KDJ 未修复前不追高，宁可错过机会也不做无把握的决策。若上证有效跌破 5 日线 3943，则短期一浪结束，回踩 3884（5分钟中枢）是下一观察点。
+  </div>
+
+  <h2 class="section">六、后续关注（3-6 个关键观察维度）</h2>
+  <div class="card">
+    <ul style="font-size:0.88rem;padding-left:1.2em;">
+      <li><b>量能信号</b>：两市成交能否守住 2.3-2.4 万亿？缩量至 2.2 万亿以下则上攻乏力；放量破 4000 则打开空间。</li>
+      <li><b>上证 5 日线（明约 3954）</b>：有效跌破 = 短线转弱信号；守住并放量补缺口（3995）= 强势延续。</li>
+      <li><b>国证2000 5 日线（10134）</b>：小盘进攻属性是否维持；跌破则高低切换以小票补跌告终。</li>
+      <li><b>农业主线延续性</b>：2 连板股（金健米业/农发种业/罗牛山）晋级率 + 神农种业等20cm反馈，决定题材温度。</li>
+      <li><b>科技止跌信号</b>：CPO（中际旭创/新易盛）与 PCB（生益科技）主力流出是否收敛，止跌则高低切换结束。</li>
+      <li><b>宏观扰动</b>：美债 30 年期收益率 5.31% 创新高 + 宇树上市定价，对成长板块估值与机器人情绪的影响。</li>
+    </ul>
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock-data / neodata（2026-08-18 收盘口径）。
+</div>
+</div>
+
+<script>
+var dates = ['08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12','08-13','08-14','08-17','08-18'];
+var shClose = [3809.66, 3822.28, 3878.43, 3900.35, 3940.04, 3966.59, 3934.09, 3946.68, 3926.96, 3927.18, 3982.65, 3990.30];
+var gzClose = [9163.45, 9430.38, 9707.01, 9784.07, 9971.30, 10058.63, 10004.48, 10145.08, 10036.35, 10115.47, 10367.56, 10333.53];
+
+echarts.init(document.getElementById('klineChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['上证指数'] },
+  grid: { left: 60, right: 40, top: 30, bottom: 30 },
+  xAxis: { type: 'category', data: dates },
+  yAxis: { type: 'value', scale: true },
+  series: [{
+    name: '上证指数', type: 'line', data: shClose,
+    itemStyle: { color: '#1e40af' },
+    lineStyle: { color: '#1e40af', width: 2 },
+    markLine: {
+      data: [
+        { yAxis: 4000, name: '4000关口', lineStyle: { color: '#dc2626', type: 'dashed' } },
+        { yAxis: 3943, name: 'MA5', lineStyle: { color: '#f59e0b', type: 'dashed' } }
+      ]
+    }
+  }]
+});
+
+echarts.init(document.getElementById('gzChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['国证2000'] },
+  grid: { left: 70, right: 40, top: 30, bottom: 30 },
+  xAxis: { type: 'category', data: dates },
+  yAxis: { type: 'value', scale: true },
+  series: [{
+    name: '国证2000', type: 'line', data: gzClose,
+    itemStyle: { color: '#0891b2' },
+    lineStyle: { color: '#0891b2', width: 2 },
+    markLine: {
+      data: [
+        { yAxis: 10419, name: '60日线', lineStyle: { color: '#dc2626', type: 'dashed' } },
+        { yAxis: 10134, name: 'MA5', lineStyle: { color: '#f59e0b', type: 'dashed' } }
+      ]
+    }
+  }]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-18 短线博弈复盘</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --accent2: #1e40af;
+    --red: #dc2626; --green: #16a34a; --warn: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f1f5f9; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .risk { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; margin-bottom: 12px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股短线博弈复盘</h1>
+    <div class="meta">2026-08-18（周二）· 周期定位 · 龙头梯队 · 六步博弈</div>
+  </div>
+
+  <div class="tldr">
+    <h2>框架先行（断言）</h2>
+    <ul>
+      <li><b>情绪周期</b>：高位震荡（分歧降温期）——指数未破位但亏钱效应扩散，昨日 4 只 4 连板高标全部晋级失败（金螳螂炸板、澳洋健康跌停、天洋新材天地板），短线高度被压制在 4 板。</li>
+      <li><b>辨识两端</b>：绝对高位 = 农业主线龙头（金健米业/农发种业 2 连板）+ 二波人气股（爱丽家居 13天12板、一鸣食品 16天11板）；绝对低位 = 首板/一进二的油气、化肥、机器人低位票。中位股一律视为高风险区。</li>
+      <li><b>断时机</b>：农业不是“无标的可炒”的被迫选择，而是有强消息催化（粮食危机预期）的新题材，时机成立；但题材多为业绩弱的小票，需注意高潮后的分歧。</li>
+      <li><b>验人气/空仓检验</b>：今日最有人气的标的是农业 2 连板与爱丽家居，但均处于高位二次分歧点——假设空仓，今天最舒服的买点并不多，宁可等明天竞价确认，不勉强上车。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、大盘概览</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val up">3990.30</div>
+      <div class="sub up">+0.19% · 探底回升</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val down">3705.56</div>
+      <div class="sub down">-0.93% · 科技回落</div>
+    </div>
+    <div class="card">
+      <div class="label">成交额</div>
+      <div class="val">2.40万亿</div>
+      <div class="sub">较前日放量约133亿</div>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">涨停 / 跌停</div>
+      <div class="val up">81 / 6</div>
+      <div class="sub">连板18只 · 晋级率33.3%</div>
+    </div>
+    <div class="card">
+      <div class="label">涨跌家数</div>
+      <div class="val down">2121 / 3292</div>
+      <div class="sub">普跌，赚钱效应集中在单线</div>
+    </div>
+    <div class="card">
+      <div class="label">炸板</div>
+      <div class="val">23只 · 封板率77%</div>
+      <div class="sub">封板率尚可，但高位炸板多</div>
+    </div>
+  </div>
+
+  <h2 class="section">二、周期定位（核心板块）</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>定位：高位震荡期（分歧加剧）。</b> 依据：① 涨停家数从昨日约 110 家回落至 81 家，未创新高；② 连板高度维持 4 板但昨日 4 连板高标全部晋级失败（4 进 5 三只：金螳螂炸板、澳洋健康跌停、天洋新材天地板），梯队断层信号出现；③ 炸板率上升、20cm 方向（义翘神州-13.03%、万邦医药-13.17%）深幅回调，亏钱效应扩散。<br><br>
+      <b>但</b>：指数层面 8/17 刚出大阳线、量能 2.4 万亿未萎缩，且出现强劲的新题材（农业），所以不是退潮期而是「旧主线退潮、新主线启动」的高低切换窗口。这种窗口的特征是——做对方向（农业）赚钱效应极强，做错方向（算力/高位医药）同日亏 20cm。
+    </p>
+  </div>
+
+  <h2 class="section">三、龙头梯队：绝对高位</h2>
+  <table>
+    <thead><tr><th>梯队</th><th>标的</th><th>高度</th><th>性质</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>空间板</td>
+        <td>爱丽家居(603221)</td>
+        <td class="up">13天12板</td>
+        <td>并购重组二波，复牌首日再度涨停</td>
+        <td>分歧后转一致的二波核心，带动二波人气股（一鸣食品/百合花/开开实业）加速</td>
+      </tr>
+      <tr>
+        <td>二波加速</td>
+        <td>一鸣食品(605179)</td>
+        <td class="up">16天11板</td>
+        <td>大消费妖股，多次风险提示仍连板</td>
+        <td>无惧严重异动，尾盘拉板；高位纯情绪，接力赔率差</td>
+      </tr>
+      <tr>
+        <td>二波加速</td>
+        <td>开开实业(600272) / 百合花(603823)</td>
+        <td class="up">9天6板 / 12天6板</td>
+        <td>医药 / 机器人属性二波</td>
+        <td>跟风加速，需盯爱丽家居脸色</td>
+      </tr>
+      <tr>
+        <td>四板</td>
+        <td>神奇制药(600613)</td>
+        <td class="up">4连板</td>
+        <td>医药独苗</td>
+        <td>晋级成功但无板块共振，孤军</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="risk">⚠️ 绝对高位风险提示：高度板全靠情绪支撑，一鸣食品/爱丽家居已多次风险警示，一旦分歧兑现往往连续跌停（参考天洋新材今日天地板）。高位追涨赔率最差，只作为情绪温度计观察。</div>
+
+  <h2 class="section">四、低位试错：绝对低位</h2>
+  <table>
+    <thead><tr><th>方向</th><th>标的</th><th>状态</th><th>逻辑</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>农业/种业</td>
+        <td>神农种业(300189)、天山生物(300313)</td>
+        <td class="up">20cm涨停</td>
+        <td>粮食危机主题弹性担当，首板/低位启动</td>
+      </tr>
+      <tr>
+        <td>农业/种植</td>
+        <td>金健米业(600127)、农发种业、京粮控股、万向德农、登海种业</td>
+        <td class="up">2连板/首板</td>
+        <td>农业主线核心梯队，低位方向中辨识度最高</td>
+      </tr>
+      <tr>
+        <td>油气/油服</td>
+        <td>海油工程、石化油服、石化机械(涨停)</td>
+        <td class="up">跟涨</td>
+        <td>“十五五”规划+地缘，低位政策方向</td>
+      </tr>
+      <tr>
+        <td>机器人</td>
+        <td>正裕工业(3连板)、哈森股份(2连板)、南方精工</td>
+        <td class="up">晋级中</td>
+        <td>宇树 8/19 上市+机器人大会，题材具备事件窗口</td>
+      </tr>
+      <tr>
+        <td>化肥/农化</td>
+        <td>红四方(2连板)、红星发展(涨停)</td>
+        <td class="up">晋级中</td>
+        <td>粮食危机受益扩散分支</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">低位试错优选逻辑：农业=有催化+有梯队+有20cm弹性，为当前最优低位方向；油气=政策确定但弹性一般；机器人=事件窗口临近，注意“公布后兑现”。</div>
+
+  <h2 class="section">五、亏钱效应扫描</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>昨日追高者今日盈亏：</b> 极差——昨日 4 只 4 连板高标，今日金螳螂午后炸板、澳洋健康跌停、天洋新材盘中“天地板”（-10%+），追高者单日亏损 10-20%；20cm 方向义翘神州（-13.03%）、万邦医药（-13.17%）深幅回调，半导体设备龙头中船特气 -6.39%（年内涨幅超600%的高位股）筹码松动。<br><br>
+      <b>高位股补跌范围：</b> 算力租赁（鸿博-9%、行云-7%+）、CPO（新易盛-3.1%）、PCB（生益-3.52%）、创新药（贝达-20%跌停）、影视（北京文化跌停）——前期热点全线补跌。<br><br>
+      <b>判断：</b> 亏钱效应主要停留在“旧主线高位”与“无逻辑高位”，未向低位新题材蔓延——这是切换期而非系统性退潮的典型特征；但若明日农业 2 连板也集体断板、出现天地板，则亏钱效应扩散至新主线，短线应无条件防守。
+    </p>
+  </div>
+
+  <h2 class="section">六、板块轮动与题材时机</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>农业（题材时机：启动-发酵期，有效）</b>：催化=摩根大通粮食危机报告（超强厄尔尼诺+霍尔木兹断航→2027上半年食品通胀翻倍预期），NOAA 预测 2026 年 10-12 月强厄尔尼诺概率 99%。这是“市场无标的可炒时硬造”吗？不——它有真实的海外事件驱动+全球交易盘共振（美盘农业股同步走强），属于有生命力的新题材，时机成立。<br><br>
+      <b>油气（启动期）</b>：“十五五”规划落地+地缘升级，政策面确定，题材强度中等。<br><br>
+      <b>机器人（发酵期，事件临近）</b>：宇树 8/19 上市+世界机器人大会 8/19-23，题材有事件窗口但“利好兑现”风险高——8/18 高标已现分歧，谨慎对待。<br><br>
+      <b>算力硬件（退潮期）</b>：主力净流出百亿级，反弹即是减仓，回避。
+    </p>
+  </div>
+
+  <h2 class="section">七、连板梯队（完整度与质量）</h2>
+  <div class="chart-box"><div id="ladderChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>高度</th><th>个股</th><th>题材</th><th>质量评级</th></tr></thead>
+    <tbody>
+      <tr><td>13天12板</td><td class="up">爱丽家居(603221)</td><td>并购重组二波</td><td>S（空间板，情绪锚）</td></tr>
+      <tr><td>16天11板</td><td class="up">一鸣食品(605179)</td><td>大消费</td><td>A（纯情绪，无基本面）</td></tr>
+      <tr><td>9天6板</td><td class="up">开开实业(600272)</td><td>医药</td><td>B（跟随加速）</td></tr>
+      <tr><td>12天6板</td><td class="up">百合花(603823)</td><td>机器人</td><td>B（跟随加速）</td></tr>
+      <tr><td>4连板</td><td class="up">神奇制药(600613)</td><td>医药</td><td>B（孤军）</td></tr>
+      <tr><td>3连板</td><td class="up">中石科技(300684,20cm)、桂发祥、旭光电子、正裕工业</td><td>散热/消费/机器人</td><td>B+/A-（中石科技有龙头相但有机构出货）</td></tr>
+      <tr><td>2连板</td><td class="up">农发种业、金健米业、京粮控股、红四方、罗牛山、哈森股份、艾艾精工</td><td>农业/化肥/机器人</td><td>A-（农业梯队完整，明日晋级关键）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">梯队评价：完整度中等——高标断层明显（4板→3板仅4只），但低位农业梯队厚实（7只2连板+20cm首板），切换期“弃高就低”结构成立。中位股（3-4板）一律标注高风险区：神奇制药孤军4板、中石科技机构净卖2.06亿，均不接。</div>
+
+  <h2 class="section">八、龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>焦点</th><th>买方</th><th>卖方</th><th>博弈解读</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>中石科技(300684)</td>
+        <td class="up">游资（国泰海通系多席位）+ 北向（+2.78亿）</td>
+        <td class="down">机构净卖出 2.06亿</td>
+        <td>游资与北向抢筹、机构出逃——题材性分歧剧烈，3连板后筹码不稳，明日看承接</td>
+      </tr>
+      <tr>
+        <td>神农种业(300189)</td>
+        <td class="up">开源西安太华路 + 国泰海通武汉紫阳东路 + 机构</td>
+        <td>机构部分净卖</td>
+        <td>游资主力+机构混战 20cm，农业龙头席位博弈，关注竞价</td>
+      </tr>
+      <tr>
+        <td>贝达药业(300558)</td>
+        <td>—</td>
+        <td class="down">机构净卖 2.85亿（广发郑州农业路卖出）</td>
+        <td>机构重手出逃引发 20cm 跌停，创新药高位股资金坚决离场</td>
+      </tr>
+      <tr>
+        <td>航天电器 / 诚迈科技</td>
+        <td class="up">游资（开源西安太华路等）</td>
+        <td>机构分歧</td>
+        <td>铜连接（航天电器+10.01%）与信创（诚迈科技20cm涨停）获游资接力</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">席位属性提示：国泰海通系营业部当日合计买入超10亿，为最活跃游资集团；机构整体净卖出8.86亿（净买入12股/净卖出25股），机构在高位题材中整体撤退。北向当日龙虎榜净买入约9862万（深股通主导）。</div>
+
+  <h2 class="section">九、风险评估与仓位纪律</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>风险清单：</b><br>
+      ① <b>高度板瓦解风险</b>：爱丽家居/一鸣食品纯情绪二波，若明日竞价不及预期，二波梯队（开开实业/百合花/神奇制药）集体断板，短线情绪将二次降温；<br>
+      ② <b>新主线高位化</b>：农业今日全面高潮（板块+9.54%），明日若高开低走，题材一日游风险增大——高潮次日最忌追高；<br>
+      ③ <b>20cm 亏钱效应</b>：义翘神州/万邦医药单日-13%，20cm 方向由盛转衰，弹性反噬；<br>
+      ④ <b>指数-情绪背离</b>：上证靠权重护盘微涨但超3200家下跌，若权重熄火则指数快速补跌。<br><br>
+      <b>仓位纪律：</b>高位分歧期总仓位控制在 4-6 成；只做「低位新题材（农业/油气）龙头低吸」与「超跌首板试错」，不做高位接力、不做中位补涨、不做反包预判。每笔止损 5-8%，亏钱效应二次扩散（农业断板+高度股跌停）则直接降至 3 成以下。
+    </p>
+  </div>
+
+  <h2 class="section">十、明日策略</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>核心观察：</b>① 农业 2 连板竞价溢价——金健米业/农发种业/京粮控股若竞价继续一字或高开 5%+，题材延续；若平开低走，主线进入分歧；② 爱丽家居与一鸣食品开盘——高度板情绪锚；③ 宇树科技上市首日（发行价150.8元、市值约610亿）——机器人板块是扩散还是兑现；④ 上证 3984/3960 支撑与 4000 压力。<br><br>
+      <b>条件→操作→止损：</b><br>
+      · 若农业龙头竞价强势（高开5%+且封单稳）：轻仓参与低位首板补涨与龙头分歧低吸，止损 -6%；<br>
+      · 若高度板集体断板 + 农业高开低走：空仓或只留 1-2 成防御仓，等亏钱效应收敛；<br>
+      · 若指数放量站上 4003：顺势做多低位政策方向（油气/顺周期），止损 5 日线 3954。<br><br>
+      <b>空仓检验：</b>假设今日空仓，明日农业 2 板是唯一相对舒服的试错点，其余（高位情绪票、20cm、中位股）均无把握——赢面不足则维持轻仓，机会宁可等龙头二次分歧转一致再上。
+    </p>
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock-data / westock-tool / neodata（2026-08-18 收盘口径）。短线博弈风险极高，参与须严格纪律。</div>
+</div>
+
+<script>
+var ladder = [
+  { name: '首板', count: 63 },
+  { name: '2板', count: 7 },
+  { name: '3板', count: 4 },
+  { name: '4板', count: 1 },
+  { name: '6板', count: 2 },
+  { name: '11板', count: 1 },
+  { name: '12板', count: 1 }
+];
+echarts.init(document.getElementById('ladderChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 60, right: 30, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: ladder.map(function(e) { return e.name; }) },
+  yAxis: { type: 'value' },
+  series: [{
+    type: 'bar',
+    data: ladder.map(function(e) { return e.count; }),
+    itemStyle: { color: '#1e40af' },
+    label: { show: true, position: 'top' }
+  }]
+});
+</script>
+</body>
+</html>
