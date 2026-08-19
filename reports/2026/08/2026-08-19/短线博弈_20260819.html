@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-19 短线博弈复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #7c3aed; --accent2: #6d28d9;
+    --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f5f3ff; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .risk-high { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; }
+  .risk-mid { background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; }
+  .risk-low { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; }
+  .step-title { font-weight: 700; color: var(--accent2); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>短线博弈复盘报告</h1>
+    <div class="meta">2026-08-19（周三）· 六步博弈 · 极端退潮日</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日定性</h2>
+    <ul>
+      <li><b>极端情绪退潮 + 高低切换：</b> 沪指 -2.40% 放量长阴，涨停 38 vs 跌停 130，前高标（爱丽家居、一鸣食品）集体一字跌停；全市场仅 449 家上涨，赚钱效应冰点。</li>
+      <li><b>连板高度压缩至 3 板：</b> 农业（京粮控股/金健米业/农发种业）+ 化工（红四方）3 连板为最高标，高位接力的 5 板以上标的全灭。</li>
+      <li><b>资金避险：</b> 煤炭（焦炭提涨+供给收缩）、银行（高股息）、油气（油价91美元+“十五五”规划）、地产服务（公积金新政）、厨卫（亿田智能 20cm）轮动。</li>
+      <li><b>短线核心结论：空仓或极轻仓。</b> 赢面不足 60% 不操作——今日没有无风险的顺手买点，等跌停家数收敛至 30 家内再谈接力。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">① 定周期：情绪周期定位 — 主跌/冰点期</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">涨停 / 跌停</div>
+      <div class="val down">38 / 130</div>
+      <div class="sub">跌停家数创近期峰值，亏钱效应集中爆发</div>
+    </div>
+    <div class="card">
+      <div class="label">连板高度</div>
+      <div class="val down">3 板（压缩）</div>
+      <div class="sub">5 板以上全灭，高度急速回落</div>
+    </div>
+    <div class="card">
+      <div class="label">昨日涨停今表现</div>
+      <div class="val down">28.4% 延续上涨</div>
+      <div class="sub">接力资金几乎全部被埋，温度极低</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>定性</b>：情绪周期处于「主跌/退潮末段的冰点区」。特征完全吻合：高位股雄风不再（爱丽 13 天 12 板、一鸣 16 天 11 板全部跌停）、炸板潮、跌停家数暴增、昨日涨停今收益为负、连板高度腰斩。按 wb-finance 的 market-state 框架，冰点区之后大概率有反抽修复，但「冰点 → 修复」的拐点需要跌停家数显著收敛 + 昨日涨停今日溢价转正来确认，<b>当前两个条件均未满足。</b></p>
+
+  <h2 class="section">② 辨两端：绝对高位 vs 绝对低位</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <b>绝对高位（风险区）</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>标的</th><th>表现</th><th>风险</th></tr></thead>
+        <tbody>
+          <tr><td>爱丽家居(603221)</td><td class="down">13天12板 → 一字跌停</td><td><span class="risk-high">极高：被上交所自律监管，资金出逃</span></td></tr>
+          <tr><td>一鸣食品(605179)</td><td class="down">16天11板 → 一字跌停</td><td><span class="risk-high">市盈率288倍严重偏离，退潮首杀</span></td></tr>
+          <tr><td>中石科技(300684)</td><td class="down">-10.73%</td><td><span class="risk-high">前20cm高标，高位分歧崩塌</span></td></tr>
+          <tr><td>绿的新谐波(688017)</td><td class="down">-17.67%</td><td><span class="risk-high">机器人高标，机构净卖出</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <b>绝对低位（关注区）</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>方向</th><th>代表标的</th><th>逻辑</th></tr></thead>
+        <tbody>
+          <tr><td>煤炭</td><td class="up">宝泰隆/陕西黑猫/大有能源/美锦能源 涨停</td><td>焦炭提涨+原煤产量 -10.1%，低位+涨价</td></tr>
+          <tr><td>地产服务</td><td class="up">我爱我家/南都物业 涨停</td><td>公积金新政 9/20 施行（装修/物业费提取）</td></tr>
+          <tr><td>农业</td><td class="up">京粮控股/金健米业/农发种业 3板</td><td>粮食危机预期，全场唯一3连板方向</td></tr>
+          <tr><td>港口/油气</td><td class="up">南京港/华锦股份 涨停</td><td>油价91美元+BDI+“十五五”规划</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note">中位股（3 进 4、4 进 5）今日为高风险区：昨日 6 连板大元泵业、4 连板爱丽家居双双断板跌停，中位接力资金是最大受害者。在退潮期，<b>中位股一律不碰</b>，只有“绝对低位（首板/一进二）”与“极端人气（辨识度最高）“两个极端的博弈才值得观察。</div>
+
+  <h2 class="section">③ 断时机：新题材是“被迫走出”还是“有生命力”？</h2>
+  <div class="card" style="margin-bottom:12px;">
+    <p style="font-size:0.88rem;">
+      <b>结论：今日领涨题材（煤炭/农业/地产服务/油气）是「外部事件驱动的避险轮动」，不是“市场无标的可炒才走出来的纯情绪题材”。</b><br><br>
+      <b>判断依据：</b><br>
+      ① <b>煤炭</b>——8/18 河北山西主流焦企发函提涨 50-55 元/吨（8/20 执行）+ 7 月规上原煤产量 3.43 亿吨创 2021 年 10 月来新低（同比 -10.1%）。这是“涨价 + 供给收缩”的真实产业逻辑，但本质上属防御资金抱团，弹性天然不足，适合稳健资金而非短线接力。<br>
+      ② <b>农业</b>——摩根大通预警全球食品通胀从 2.8% 升至 5% + 超强厄尔尼诺 + 黑海粮船遇袭。情绪+避险双属性，是全市场目前唯一的高度方向（农业种植板块收盘 -2.88% 冲高回落，题材整体走弱），3 连板（京粮控股/金健米业/农发种业）是当日短线唯一“有点生命力”的方向，但已到 3 板压力位。<br>
+      ③ <b>地产服务/厨卫</b>——公积金新政 9/20 施行，政策窗口刚打开即遇大盘暴跌，我爱我家/南都物业/亿田智能逆势涨停，属“事件驱动的新生题材”，次日看溢价，若竞价高开且大盘企稳则有跨日机会。<br><br>
+      <b>时机判断</b>：冰点日诞生的题材通常“生不逢时”（大盘拖累），真正有生命力的主线要等大盘企稳后由资金重新投票。当前只做观察，不做重仓押注。
+    </p>
+  </div>
+
+  <h2 class="section">④ 看换手：换手上来的 vs 缩量一字</h2>
+  <table>
+    <thead><tr><th>标的</th><th>今日表现</th><th>换手特征</th><th>质量评估</th></tr></thead>
+    <tbody>
+      <tr><td>京粮控股(000505)</td><td class="up">3连板 +10.01%</td><td>换手 10.74%，分歧转一致</td><td><span class="risk-mid">换手充足、梯队健康，但3板后分歧加大</span></td></tr>
+      <tr><td>金健米业(600127)</td><td class="up">3连板 +9.99%</td><td>换手 4.56%（今日放量）</td><td><span class="risk-mid">量能跟上，农业分支龙头之一</span></td></tr>
+      <tr><td>农发种业</td><td class="up">3连板 涨停</td><td>换手充分</td><td><span class="risk-mid">与京粮并列，农业三兄弟</span></td></tr>
+      <tr><td>红四方(603395)</td><td class="up">3连板 +10.02%</td><td>换手放大（次新属性）</td><td><span class="risk-mid">化工次新，注意投机资金主导</span></td></tr>
+      <tr><td>爱丽家居(603221)</td><td class="down">一字跌停</td><td>几乎无换手（一字）</td><td><span class="risk-high">缩量一字板接盘是定时炸弹，已炸</span></td></tr>
+      <tr><td>中石科技(300684)</td><td class="down">-10.73%</td><td>高位放量出货</td><td><span class="risk-high">前20cm人气，出货形态</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">退潮期最危险的形态就是「缩量一字高位板」——买不进、卖不出，一旦开板就是连续跌停。今日爱丽家居、一鸣食品即典型。相比之下，农业三兄弟为换手板、量价健康，是当日相对质量最高的接力方向，但仍受大盘情绪压制。</div>
+
+  <h2 class="section">⑤ 验人气：人气在哪里，流动性溢价就在哪里</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">人气榜第一</div>
+      <div class="val up">宇树科技(688836)</div>
+      <div class="sub">上市首日 +460% · 主力净流入 22.15 亿 · 成交额居前</div>
+    </div>
+    <div class="card">
+      <div class="label">连板人气</div>
+      <div class="val up">农业三兄弟</div>
+      <div class="sub">京粮控股/金健米业/农发种业 3 连板，避险+粮食双逻辑</div>
+    </div>
+    <div class="card">
+      <div class="label">龙虎榜人气</div>
+      <div class="val">鲁信创投净买 1.41 亿</div>
+      <div class="sub">当日龙虎榜净买榜首，+10.03% 涨停</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>解读</b>：今日人气两极分化——一边是次新股宇树科技（上市首日 +460%，A（股“人形机器人第一股”登场，资金 22 亿抢筹）的极致投机人气，另一边是避险防御（煤炭/银行/农业）的价值人气。但宇树科技是次新（无涨跌幅限制、非连板生态内），对短线接力体系参考意义有限；真正指引明日接力方向的是农业三兄弟的竞价与溢价。</p>
+
+  <h2 class="section">⑥ 空仓检验：今天哪只票是舒服的买点？</h2>
+  <div class="card" style="background:#fef2f2;border-color:#fecaca;margin-bottom:16px;">
+    <p style="font-size:0.88rem;">
+      <b>结论：没有。空仓。</b><br><br>
+      按“空仓检验”标准逐一排查：<br>
+      · 追农业 3 连板 → 已到 3 板，明日晋级 4 板的胜率不足 40%，赔率不占优；<br>
+      · 低吸煤炭/银行 → 它们是防御配置逻辑，不是短线博弈标的，买入即站岗且弹性低；<br>
+      · 抄底中石科技/兆易创新 → 高位退潮中接飞刀，下跌趋势未止，胜率极低；<br>
+      · 打首板（宝泰隆等煤炭涨停）→ 大盘暴跌日打板容错率极低，封不住第二天就是大面。<br><br>
+      <b>赢面不足 60% 的操作不做。</b> 当前唯一合理的做法是：空仓或保留防御底仓（银行/煤炭/油气）等待，等两个信号——① 跌停家数从 130 收敛至 30 家内；② 昨日涨停今日溢价转正（>2%）。两者出现后，优先审视农业/地产服务/煤炭方向的 1 进 2 或首板机会。
+    </p>
+  </div>
+
+  <h2 class="section">板块轮动与题材时机</h2>
+  <div class="chart-box"><div id="sectorChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>方向</th><th>级别</th><th>题材时机</th><th>操作建议</th></tr></thead>
+    <tbody>
+      <tr><td>煤炭（焦炭/动力煤）</td><td><span class="risk-low">P1</span></td><td>涨价 8/20 执行+供给收缩，产业逻辑最硬</td><td>回踩低吸，防御底仓</td></tr>
+      <tr><td>银行/高股息</td><td><span class="risk-low">P1</span></td><td>避险+政策护盘，江苏银行创历史新高</td><td>跟随红利风格，不追高</td></tr>
+      <tr><td>农业/粮食/种业</td><td><span class="risk-mid">P2</span></td><td>唯一3连板方向的延续性待验证</td><td>只看龙头竞价，不做后排补涨</td></tr>
+      <tr><td>地产服务/厨卫</td><td><span class="risk-mid">P2</span></td><td>公积金新政 9/20 窗口期，事件驱动</td><td>关注亿田智能/我爱我家次日溢价</td></tr>
+      <tr><td>油气/炼化/港口</td><td><span class="risk-mid">P2</span></td><td>油价91美元+“十五五”规划</td><td>跟油价波动，南京港/华锦股份观察</td></tr>
+      <tr><td>机器人/科技成长</td><td><span class="risk-high">P3</span></td><td>宇树上市利好兑现+高位杀跌</td><td>回避，等止跌企稳</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">连板梯队（8/19 收盘）</h2>
+  <div class="chart-box"><div id="lianbanChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>连板高度</th><th>标的</th><th>方向</th><th>封板时间</th><th>质量评级</th></tr></thead>
+    <tbody>
+      <tr><td>3板（最高）</td><td>京粮控股(000505)</td><td>农业/粮食</td><td>尾盘封板</td><td><span class="risk-mid">B：换手健康，但3板分歧</span></td></tr>
+      <tr><td>3板</td><td>金健米业(600127)</td><td>农业/粮食</td><td>尾盘</td><td><span class="risk-mid">B：量能跟上</span></td></tr>
+      <tr><td>3板</td><td>农发种业</td><td>农业/种业</td><td>尾盘</td><td><span class="risk-mid">B：农业三兄弟</span></td></tr>
+      <tr><td>3板</td><td>红四方(603395)</td><td>化工/次新</td><td>尾盘</td><td><span class="risk-mid">B-：次新投机</span></td></tr>
+      <tr><td>2板</td><td>深华发A / 学大教育 / 日丰股份</td><td>教育/机器人</td><td>午盘前</td><td><span class="risk-mid">C+：承接一般</span></td></tr>
+      <tr><td>首板</td><td>宝泰隆/陕西黑猫/大有能源/美锦能源/我爱我家/南都物业/南京港/华锦股份/中毅达等</td><td>煤炭/地产/港口/化工</td><td>分散</td><td><span class="risk-mid">C：大盘暴跌日首板质量打折</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">连板高度急速压缩至 3 板（昨日最高达 6 板：大元泵业/爱丽家居断板跌停）。梯队断层明显，3 板成为“天花板”，说明市场短线情绪已进入冰点区。后续若想修复，需先出现一支 4 板龙头打开空间——在出现之前，连板生态内无博弈价值。</div>
+
+  <h2 class="section">龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>看点</th><th>详情</th><th>信号</th></tr></thead>
+    <tbody>
+      <tr><td>资金净买第一</td><td>鲁信创投(600783) 净买入 1.41 亿，+10.03% 涨停</td><td>创投+参股题材，游资抢筹、占成交 15.7%</td></tr>
+      <tr><td>资金净卖第一</td><td>华正新材(603186) 净卖出 8.43 亿，-4.99%，机构净卖 13.22 亿</td><td>PCB 高位股机构大规模出逃，风险警示</td></tr>
+      <tr><td>机构动向</td><td>机构净买入 14 股（誉衡药业 1.24 亿、绿的谐波 8307 万、昊志机电 4240 万）；净卖出 23 股（华正新材、神剑股份、杰华特）</td><td>机构净卖出 17.2 亿，高位股集体撤离</td></tr>
+      <tr><td>北向动向</td><td>北向参与 28 只，合计净卖出 7.57 亿（买华正新材 1.32 亿、卖绿的谐波 1.87 亿）</td><td>北向与机构在部分标的分歧（华正新材），总体流出</td></tr>
+    </tbody>
+  </table>
+  <div class="note">龙虎榜显露出典型的“退潮后机构+游资集体撤离高位股”特征，仅剩鲁信创投一只逆势获大额抢筹。机构与北向共同净买：盈新发展、亿田智能、金能科技；共同净卖：神农种业、亨迪药业、美锦能源、铖昌科技、杰华特、神剑股份。</div>
+
+  <h2 class="section">风险评估与仓位纪律</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">最大风险</div>
+      <div class="val down">高位股不给反抽</div>
+      <div class="sub">跌停 130 家意味着亏钱效应未出清，抄底=接刀</div>
+    </div>
+    <div class="card">
+      <div class="label">外部风险</div>
+      <div class="val down">美债30Y 5.31%</div>
+      <div class="sub">全球风险偏好收缩，成长股估值承压</div>
+    </div>
+    <div class="card">
+      <div class="label">仓位上限</div>
+      <div class="val down">≤ 2 成</div>
+      <div class="sub">仅限防御底仓（银行/煤炭/油气），短线仓 0</div>
+    </div>
+  </div>
+  <div class="card" style="font-size:0.88rem;">
+    <b>纪律清单：</b><br>
+    ① 跌停家数未收敛至 30 家以内前，不开新短仓；<br>
+    ② 不接力 3 板以上中位股（退潮期 3 进 4 成功率极低）；<br>
+    ③ 不抄底缩量一字断板股（爱丽/一鸣若开板，观望不博反弹）；<br>
+    ④ 防御底仓（煤炭/银行）回撤 3% 即减半，不恋战；<br>
+    ⑤ 若指数反抽但成交缩量（&lt;2 万亿），视为逃命波，逢高减仓而非加仓。
+  </div>
+
+  <h2 class="section">明日策略</h2>
+  <div class="card" style="font-size:0.88rem;">
+    <b>情景推演（8/20 周四）：</b><br>
+    · <b>悲观（概率 35%）</b>：美债收益率续创新高 + 外围续跌 → 沪指低开低走破 3850，防御线也被补跌 → 全面空仓，等待跌停收敛。<br>
+    · <b>中性（概率 45%）</b>：美股企稳、沪指 3850-3960 区间震荡，超跌后小反抽 → 观察农业 3 进 4、地产/煤炭 1 进 2 的竞价强度，只做最强分支龙头，仓位 ≤1 成。<br>
+    · <b>乐观（概率 20%）</b>：外围大幅反弹 + 跌停家数快速收敛 → 报复性反抽，可短线低吸科技超跌核心（CPO/存储龙头），博弈一日反弹，快进快出。<br><br>
+    <b>优先关注清单：</b><br>
+    ① 农业三兄弟（京粮控股/金健米业/农发种业）竞价溢价——定短线温度；<br>
+    ② 煤炭（宝泰隆/大有能源）涨价执行后的溢价；<br>
+    ③ 地产服务（我爱我家/南都物业）+ 厨卫（亿田智能）政策题材次日成色；<br>
+    ④ 中际旭创/兆易创新是否止血——决定科技反弹能否展开。<br><br>
+    <b>风险警示：</b>当前市场属于“指数重挫+个股亏钱效应扩散”双杀格局，短线博弈胜率极低。以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock-data / neodata / 财联社（2026-08-19 收盘口径）。</div>
+</div>
+
+<script>
+var rise = '#dc2626';
+var fall = '#16a34a';
+
+var sectorData = [
+  { name: '焦炭Ⅱ', v: 7.56 },
+  { name: '厨卫电器', v: 4.56 },
+  { name: '炼化贸易', v: 2.08 },
+  { name: '股份制银行', v: 1.91 },
+  { name: '城商行', v: 1.80 },
+  { name: '国有大行', v: 1.70 },
+  { name: '主营聚乙烯', v: 3.21 },
+  { name: 'PTA', v: 1.30 },
+  { name: '港口概念', v: 0.57 },
+  { name: '红利破净', v: 0.21 }
+];
+echarts.init(document.getElementById('sectorChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 90, right: 40, top: 20, bottom: 30 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: sectorData.map(function(e) { return e.name; }) },
+  series: [{
+    type: 'bar',
+    data: sectorData.map(function(e) { return { value: e.v, itemStyle: { color: e.v >= 0 ? rise : fall } }; }),
+    label: { show: true, position: 'right', formatter: function(p) { return p.value + '%'; } }
+  }]
+});
+
+var lbData = [
+  { name: '6板及以上', v: 0 },
+  { name: '5板', v: 0 },
+  { name: '4板', v: 0 },
+  { name: '3板', v: 4 },
+  { name: '2板', v: 3 },
+  { name: '首板', v: 31 }
+];
+echarts.init(document.getElementById('lianbanChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 60, right: 40, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: lbData.map(function(e) { return e.name; }) },
+  yAxis: { type: 'value' },
+  series: [{
+    type: 'bar',
+    data: lbData.map(function(e) { return { value: e.v, itemStyle: { color: e.v === 0 ? '#e2e8f0' : (e.name === '3板' ? '#f59e0b' : '#7c3aed') } }; }),
+    label: { show: true, position: 'top', formatter: function(p) { return p.value + ' 只'; } }
+  }]
+});
+</script>
+</body>
+</html>

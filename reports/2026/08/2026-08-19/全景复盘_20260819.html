@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-19 A股全景复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --accent2: #1e40af;
+    --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-6 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f1f5f9; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.72rem; margin-right: 6px; }
+  .tag-core { background: #fee2e2; color: #b91c1c; }
+  .tag-mid { background: #e0e7ff; color: #3730a3; }
+  .tag-20 { background: #fef3c7; color: #b45309; }
+  .tag-low { background: #dcfce7; color: #166534; }
+  .tag-risk { background: #f3e8ff; color: #6b21a8; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股全景复盘报告</h1>
+    <div class="meta">2026-08-19（周三）· 收盘复盘 · 放量普跌 · 防御逆势</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>极致高低切换 + 放量杀跌</b>：沪指 -2.40%（3894.42）、深成指 -5.01%、创业板 -6.26%、科创50 -6.89%，仅中证红利 +0.33% 飘红；成交 2.51 万亿、放量约 1103 亿。</li>
+      <li><b>情绪冰点</b>：上涨 449 家 vs 下跌 5069 家，涨停 38 家 / 跌停 130 家，上涨占比不足 8%，前一日涨停股今日仅 28.4% 延续上涨，短线资金情绪一般。</li>
+      <li><b>避险主线明确</b>：煤炭（焦炭提涨+原煤产量新低）、银行（高股息）、炼化/油气（油价+“十五五”规划）、地产服务（公积金新政）、厨卫电器逆势走强；航天军工、AI/算力、人形机器人、半导体材料领跌。</li>
+      <li><b>操作框架</b>：外因（费半 -4.98%、30Y 美债收益率 5.31% 创新高、日韩股指暴跌）触发成长股估值杀，内部资金转向低位防御与事件驱动方向 → 明日以防守为主，等企稳信号再谈进攻。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、六大指数收盘</h2>
+  <div class="grid grid-6">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val down">3894.42</div>
+      <div class="sub down">-2.40% · 成交12181亿</div>
+      <div class="sub">滚动PE 18.0</div>
+    </div>
+    <div class="card">
+      <div class="label">中证500</div>
+      <div class="val down">7783.46</div>
+      <div class="sub down">-4.81% · 成交4783亿</div>
+    </div>
+    <div class="card">
+      <div class="label">科创50</div>
+      <div class="val down">1667.52</div>
+      <div class="sub down">-6.89% · 成交1325亿</div>
+      <div class="sub">滚动PE 177.0</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val down">3473.49</div>
+      <div class="sub down">-6.26% · 成交6336亿</div>
+      <div class="sub">滚动PE 58.8</div>
+    </div>
+    <div class="card">
+      <div class="label">中证红利</div>
+      <div class="val up">5553.33</div>
+      <div class="sub up">+0.33% · 成交730亿</div>
+      <div class="sub">防御风格全市场唯一飘红</div>
+    </div>
+    <div class="card">
+      <div class="label">中证1000</div>
+      <div class="val down">7517.77</div>
+      <div class="sub down">-5.39% · 成交5348亿</div>
+    </div>
+  </div>
+  <div class="chart-box"><div id="idxChart" class="chart"></div></div>
+  <div class="note">数据来源：westock-data 指数行情（2026-08-19 收盘）。六大指数 0 涨 6 跌（中证红利实为上证50之外全市场唯一收涨指数），价值/红利明显占优，成长风格重挫，属于典型的外部流动性冲击下的“杀高估值”行情。</div>
+
+  <h2 class="section">二、市场特征</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">量能</div>
+      <div class="val">2.51万亿</div>
+      <div class="sub">放量约1103亿 · 恐慌抛售/获利兑现并存</div>
+    </div>
+    <div class="card">
+      <div class="label">风格</div>
+      <div class="val">价值 ＞＞ 成长</div>
+      <div class="sub">红利/银行/煤炭逆势 · 科技成长崩跌</div>
+    </div>
+    <div class="card">
+      <div class="label">赚钱效应</div>
+      <div class="val down">极差</div>
+      <div class="sub">上涨449家 / 下跌5069家 · 占比8%</div>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">涨停</div>
+      <div class="val down">38家</div>
+      <div class="sub">主流复盘口径29-38家 · 高标集体退潮</div>
+    </div>
+    <div class="card">
+      <div class="label">跌停</div>
+      <div class="val down">130家</div>
+      <div class="sub">全市场逾百股跌停 · 亏钱效应扩散</div>
+    </div>
+    <div class="card">
+      <div class="label">结构判断</div>
+      <div class="val">防御避险</div>
+      <div class="sub">资金弃高估值科技、守低位高股息</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>解读</b>：这是一次“外部冲击 + 内部高低切换”共振的深调。隔夜美股科技股大跌（费半 -4.98%、纳指 -1.33%），30 年期美债收益率升至 5.31% 创 2007 年以来新高，日经 -3.16%、韩国 KOSPI -5.80%（盘中熔断），全球风险偏好收缩直接压制 A 股高估值成长。资金并未离场（成交放大至 2.51 万亿），而是剧烈调仓：从电子/通信/军工/机器人撤出，转向银行、煤炭、石油石化、地产服务等低估值防御方向。放量下跌通常是情绪宣泄而非趋势破坏，但跌停 130 家说明短期亏钱效应极强，明日以防守为先。</p>
+
+  <h2 class="section">三、标的动态</h2>
+  <table>
+    <thead><tr><th>层级</th><th>标的</th><th>当日表现</th><th>逻辑 / 走势分析</th><th>短期预判</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-core">核心龙头</span></td>
+        <td>宇树科技（N宇树-W, 688836）</td>
+        <td class="up">上市首日 +460.34%（收845元）</td>
+        <td>“人形机器人第一股”登陆科创板，发行价150.80元、发行市值约610亿，盘中一度涨超600%，主力净流入22.15亿居全市场之首</td>
+        <td>次新无涨跌幅限制，波动极大；对机器人板块是事件催化，但当日板块整体冲高回落（中大力德等跌停），注意“利好兑现”</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-core">核心龙头</span></td>
+        <td>京粮控股 / 金健米业 / 农发种业</td>
+        <td class="up">3连板（+10.01% / +9.99% / 涨停）</td>
+        <td>粮食危机预期（摩根大通预警食品通胀2.8%→5%、厄尔尼诺、黑海粮船遇袭）下农业仍是场内最强连板方向，全市场最高连板（3板）</td>
+        <td>农业是抵抗下跌的避险+主题，但板块收盘转跌（农业种植 -2.88%），三连板晋级难度加大，盯竞价溢价与板块扩散</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">容量中军</span></td>
+        <td>农业银行(601288) / 中国石油(601857)</td>
+        <td class="up">+2.58% / +1%+ · 主力净流入3.12亿 / 2.43亿</td>
+        <td>高股息防御 + 国家队权重，四大行逆势走强，江苏银行创历史新高；中国石油受油价91美元+“十五五”规划支撑</td>
+        <td>防御型资金主战场，跟随红利风格，回踩即被低吸资金承接，适合作为防守底仓</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">容量中军</span></td>
+        <td>中际旭创(300308) / 兆易创新(603986)</td>
+        <td class="down">-9.36% / -7.56% · 成交328.8亿/269.2亿居前二</td>
+        <td>CPO与存储两大前期主线龙头领跌，成交额居全市场前二，主力大幅流出，高位资金出逃加速</td>
+        <td>高位趋势股进入兑现期，反抽是减仓窗口而非买点；等待放量止跌信号</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-20">20cm弹性</span></td>
+        <td>亿田智能(300911)</td>
+        <td class="up">+19.98%（20cm涨停）</td>
+        <td>厨卫电器 +4.56% 领涨行业的旗帜，公积金新政（装修/物业费可提取）预期直接受益，逆势 20cm 封板</td>
+        <td>政策驱动弹性标的，游资主导；题材新、位置低，明日看溢价与板块合力</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-20">20cm弹性</span></td>
+        <td>麒麟信安(688152) / 诚迈科技</td>
+        <td class="up">盘中 +8%~20cm涨停，收盘回落</td>
+        <td>信创午后异动（上海“十五五”软件规划 2030 年 4 万亿 + 国产OS传闻），但板块收盘信创 -5.27%，冲高回落明显</td>
+        <td>事件驱动的一日游概率大，不追高；若明日放量反包再看延续性</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-low">低位补涨</span></td>
+        <td>宝泰隆 / 陕西黑猫 / 大有能源 / 美锦能源</td>
+        <td class="up">集体涨停</td>
+        <td>焦炭提涨50-55元/吨（8/20执行）+ 7月原煤产量3.43亿吨创2021年10月来新低（同比-10.1%）+ 迎峰度夏，煤炭逆势涨停潮</td>
+        <td>供给收缩+涨价逻辑确定性强，焦炭Ⅱ +7.56% 领涨行业，关注低位煤炭的持续性</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-risk">风险回避</span></td>
+        <td>爱丽家居(603221) / 一鸣食品(605179) / 金螳螂 / 桂发祥</td>
+        <td class="down">集体跌停 / 高位退潮</td>
+        <td>前任高标（爱丽 13 天 12 板、一鸣 16 天 11 板）遭“一字/放量跌停”，上交所已对爱丽异常交易采取自律监管；人形机器人中大力德、巨轮智能、五洲新春、晋拓股份跌停</td>
+        <td>高位股集体退潮、亏钱效应爆棚，此类标的坚决回避，不抄底、不反抽博弈</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">标的按层级划分：核心龙头（主线辨识度最高）→ 容量中军（大资金主战场）→ 20cm 弹性（创业板/科创板高弹性）→ 低位补涨 → 风险回避（高位分歧/退潮）。</div>
+
+  <h2 class="section">四、核心驱动</h2>
+  <div class="card" style="margin-bottom:12px;">
+    <b>驱动一：外部流动性冲击（下跌主因）—— 美债收益率创新高 + 费半暴跌</b>
+    <p style="font-size:0.88rem;margin-top:6px;">
+      事实：隔夜美股连续第三日下跌，纳指 -1.33%、费城半导体指数 -4.98%，SK海力士/闪迪跌超 9%；30 年期美债收益率升至 5.31% 创 2007 年以来新高；日经 -3.16%、韩国 KOSPI -5.80% 盘中触发熔断。<br>
+      解读：全球无风险利率飙升压缩成长股远期现金流贴现价值，即“杀估值”；半导体/存储/AI 硬件作为全球共振度最高的高估值方向首当其冲。<br>
+      映射：A 股科创50 -6.89%、创业板 -6.26%，存储（兆易 -7.56%）、CPO（中际旭创 -9.36%、新易盛 -9%）、MLCC（风华高科 -9.99%）、航天军工（航天系 -6.79%）全线重挫。<br>
+      操作：此类冲击常以“单日急跌+次日低开”完成大部分宣泄，但需美债收益率不再创新高为前提；高位科技股不抢反弹，等止跌信号（龙头放量收回 5 日线）。
+    </p>
+  </div>
+  <div class="card" style="margin-bottom:12px;">
+    <b>驱动二：内部政策+事件避险线（上涨主因）—— 焦炭提涨、公积金新政、油价与粮食</b>
+    <p style="font-size:0.88rem;margin-top:6px;">
+      事实：①焦炭：河北山西主流焦企 8/18 发函提涨 50-55 元/吨（8/20 执行），7 月原煤产量创 2021 年 10 月以来新低、同比 -10.1%（2016 年以来最大降幅）；②地产：国务院 8/18 公布修改《住房公积金管理条例》，装修/物业费纳入提取、取消租房收入门槛，9/20 施行；③油气：美伊僵局（霍尔木兹海峡封锁）、布油约 91 美元；④农业：摩根大通预警全球食品通胀 2027 上半年或升至 5%、最强厄尔尼诺预警、黑海粮船遇袭。<br>
+      解读：外部冲击下资金“避险+政策寻猎”，煤炭（涨价+供给收缩）、银行（高股息）、油气（油价）、地产/家居（公积金新政）、农业（粮食危机）成为逆向避风港。<br>
+      映射：焦炭Ⅱ +7.56%、厨卫电器 +4.56%、炼化及贸易 +2.08%、股份制银行 +1.91%、地产服务我爱我家/南都物业涨停。<br>
+      操作：防御线内部也分“涨价确定性（煤炭/油气）”与“事件脉冲（地产/农业）”，前者可持有，后者只做龙头低吸、忌追高。
+    </p>
+  </div>
+
+  <h2 class="section">五、领涨 / 领跌</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <b>领涨 TOP10 行业/概念</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>板块</th><th>涨跌幅</th><th>领涨股</th></tr></thead>
+        <tbody>
+          <tr><td>焦炭Ⅱ（行业）</td><td class="up">+7.56%</td><td>宝泰隆 +10.14%</td></tr>
+          <tr><td>厨卫电器（行业）</td><td class="up">+4.56%</td><td>亿田智能 +19.98%</td></tr>
+          <tr><td>炼化及贸易（行业）</td><td class="up">+2.08%</td><td>华锦股份 +9.98%</td></tr>
+          <tr><td>股份制银行（行业）</td><td class="up">+1.91%</td><td>中信银行 +4.48%</td></tr>
+          <tr><td>城商行 / 国有大行</td><td class="up">+1.80% / +1.70%</td><td>南京银行 / 农业银行 +2.58%</td></tr>
+          <tr><td>主营聚乙烯（概念）</td><td class="up">+3.21%</td><td>华锦股份 +9.98%</td></tr>
+          <tr><td>银行概念 / PTA / 港口</td><td class="up">+1.46% / +1.30% / +0.57%</td><td>— / 恒逸石化 +9.22% / 南京港 +9.95%</td></tr>
+          <tr><td>红利破净 / BDI</td><td class="up">+0.21% / +0.40%</td><td>— / 招商轮船 +3.45%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <b>领跌板块</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>方向</th><th>代表标的 / 表现</th></tr></thead>
+        <tbody>
+          <tr><td>太空算力（概念）</td><td class="down">-7.60% · 天银机电 -11.49%</td></tr>
+          <tr><td>航天系 / 航天装备</td><td class="down">-6.79% / -5.83% · 理工导航 -12.68%</td></tr>
+          <tr><td>AI 营销 / AI 智能体</td><td class="down">-4.99% / -4.61% · 利欧股份 -8.50%</td></tr>
+          <tr><td>存储 / MLCC / CPO</td><td class="down">兆易创新 -7.56%、风华高科 -9.99%、中际旭创 -9.36%</td></tr>
+          <tr><td>人形机器人</td><td class="down">中大力德、巨轮智能、五洲新春、晋拓股份跌停</td></tr>
+          <tr><td>信创 / 农业种植</td><td class="down">-5.27% / -2.88%（午后异动后回落）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section">六、偏差复核（上一日推演 vs 今日实际）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>上一日推演（8/18 报告口径）</th><th>8/19 实际</th><th>偏差评估</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>上证指数</td>
+        <td>震荡偏多，区间 3960-4027；企稳 60 日线+年线，关注宇树上市带动与权重续攻</td>
+        <td class="down">-2.40% 收 3894.42，失守 3900 与 60 日线/年线</td>
+        <td>方向严重偏差：外部美股/美债冲击（费半 -4.98%、30Y 美债 5.31%）使推演完全失效，系统性风险覆盖了个股逻辑；区间下限 3960 亦被击穿 66 点</td>
+      </tr>
+      <tr>
+        <td>深证成指 / 创业板</td>
+        <td>震荡/偏弱，关注 5 日线支撑，等科技企稳信号</td>
+        <td class="down">-5.01% / -6.26%，跌破全部短期支撑</td>
+        <td>方向命中（偏弱）但幅度严重低估：预判“偏弱震荡”，实际演变为恐慌杀跌，科技高位股承接完全失效</td>
+      </tr>
+      <tr>
+        <td>成交额</td>
+        <td>预计维持 2.3-2.4 万亿量级</td>
+        <td>2.51 万亿、放量约 1103 亿</td>
+        <td>量级略偏高命中（放量），但放量方向相反——此前预期放量上攻，实际放量下杀，为负面信号</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">偏差主因：①外部变量（美债收益率创新高、费半 -4.98%、日韩熔断）为 8/18 报告未能充分定价的“黑天鹅”级别冲击；②高位科技股拥挤度极高，一旦估值杀启动，抛压呈踩踏式释放（跌停 130 家）；③防御板块（煤炭/银行/油气）承接住了调仓资金，市场未失控为全面崩盘，结构韧性尚在。此案例证明：外部流动性冲击下，“个股逻辑”让位于“系统风险定价”，推演模型需将海外利率与外围股指波动纳入前置输入。</div>
+
+  <h2 class="section">七、下一日推演（8/20 周四）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>方向</th><th>预计区间</th><th>推演逻辑</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>上证指数</td>
+        <td>弱势反抽 / 震荡</td>
+        <td>3850 – 3960</td>
+        <td>急跌后技术性反抽概率大，但 60 日线（~3976）与年线（~3977）已成压力；若美债收益率继续上行则再探 3850 一线；量能维持 2.3 万亿以上则反抽可期</td>
+      </tr>
+      <tr>
+        <td>深证成指</td>
+        <td>超跌反抽</td>
+        <td>13700 – 14250</td>
+        <td>创业板/成长单日 -6%+ 后存在技术修复，但需 CPO/存储龙头止跌确认；恐慌低开高走概率大于继续暴跌</td>
+      </tr>
+      <tr>
+        <td>创业板指</td>
+        <td>超跌反抽</td>
+        <td>3400 – 3550</td>
+        <td>前低 3455 附近有支撑（8/19 低点），若外围企稳则反抽 3530-3550；跌破 3400 则中期趋势转弱，仓位再降</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:0.88rem;">
+    <b>关键事件考量：</b>① 美股 8/19 夜盘是否止跌 + 30Y 美债收益率是否回落（决定反抽成色）；② 焦炭涨价 8/20 零点执行，煤炭是否延续；③ 公积金新政 9/20 施行前地产/家居链的政策发酵期；④ 宇树科技次日定价（次新无涨跌幅，波动风险极大）；⑤ 8/20 世界机器人大会进行中，机器人能否止跌；⑥ 中报披露高峰（存储/PCB/有色业绩超预期标的或有独立行情）。
+  </div>
+
+  <h2 class="section">八、宏观快照</h2>
+  <table>
+    <thead><tr><th>指标</th><th>数值（2026-08-19）</th><th>对 A 股传导</th></tr></thead>
+    <tbody>
+      <tr><td>人民币中间价 / 离岸</td><td>中间价 7.1697（调升36点）；离岸 6.7468（-36bp）</td><td class="down">人民币整体偏强支撑外资，但当日北向龙虎榜口径净卖出7.57亿，避险主导</td></tr>
+      <tr><td>10年期国债收益率</td><td>国内活跃券约 1.67% 低位（相对美债利差走阔）</td><td class="up">国内无风险利率低位对权益估值是支撑，但当日被外部美债飙升压制</td></tr>
+      <tr><td>美债 30Y</td><td>5.31%（+，创 2007 年以来新高）</td><td class="down">全球风险资产估值压制的核心变量，短期盯其是否见顶回落</td></tr>
+      <tr><td>Shibor</td><td>隔夜 1.36% / 7天 1.38%；央行 7 天逆回购零操作、隔夜 3274 亿、单日净回笼 1423 亿</td><td>国内流动性中性偏紧，未现恐慌；杠杆资金融资余额仍 2.66 万亿高位</td></tr>
+      <tr><td>WTI / 布伦特</td><td>84.42 / 91.33 美元/桶（+0.81% / +0.51%）</td><td class="up">美伊僵局+霍尔木兹封锁，油价高位支撑油气/煤炭/(粮食)/航运链</td></tr>
+      <tr><td>COMEX 黄金</td><td>4389.5 美元/盎司（-1.88%）</td><td>美债收益率飙升压制金价，避险资金暂偏美元资产；黄金股分化</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">次日关注 / 风险提示</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>盘中要点：</b><br>
+      ① 美股夜盘与 30Y 美债收益率走势——决定反抽成色与仓位；<br>
+      ② CPO/存储龙头（中际旭创、兆易创新）止跌与否——成长股情绪风向标；<br>
+      ③ 煤炭（焦炭 8/20 涨价执行）与银行（高股息）防御线延续性；<br>
+      ④ 农业三连板（京粮控股、金健米业、农发种业）竞价溢价——避险主题温度；<br>
+      ⑤ 两市成交额能否守住 2.2 万亿——缩量则反抽乏力，放量止跌则看修复。<br><br>
+      <b>风险提示：</b>放量普跌后市场短期进入防守模式，跌停家数处于高位时追涨胜率极低；高位科技/题材股反抽即减仓窗口，不抄底；外部流动性（美债收益率）未缓解前控制总仓位。以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。
+    </p>
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock-data / neodata（2026-08-19 收盘口径）。</div>
+</div>
+
+<script>
+var riseColor = '#dc2626';
+var fallColor = '#16a34a';
+function pickColor(v) { return v >= 0 ? riseColor : fallColor; }
+
+var idxData = [
+  { name: '中证红利', v: 0.33 },
+  { name: '上证50', v: -1.53 },
+  { name: '上证指数', v: -2.40 },
+  { name: '沪深300', v: -2.90 },
+  { name: '中证500', v: -4.81 },
+  { name: '北证50', v: -4.90 },
+  { name: '深证成指', v: -5.01 },
+  { name: '中证1000', v: -5.39 },
+  { name: '创业板指', v: -6.26 },
+  { name: '科创50', v: -6.89 }
+];
+echarts.init(document.getElementById('idxChart')).setOption({
+  tooltip: { trigger: 'axis', formatter: function(params) {
+    var s = params[0].name + '<br/>';
+    for (var i = 0; i < params.length; i++) {
+      var p = params[i];
+      s += p.marker + p.seriesName + ': ' + p.value + '%';
+    }
+    return s;
+  } },
+  grid: { left: 60, right: 60, top: 20, bottom: 40 },
+  xAxis: { type: 'category', data: idxData.map(function(e) { return e.name; }), axisLabel: { rotate: 30 } },
+  yAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  series: [{
+    name: '涨跌幅',
+    type: 'bar',
+    data: idxData.map(function(e) { return { value: e.v, itemStyle: { color: pickColor(e.v) } }; }),
+    label: { show: true, position: 'top', formatter: function(p) { return p.value + '%'; } }
+  }]
+});
+</script>
+</body>
+</html>
