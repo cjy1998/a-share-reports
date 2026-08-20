@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-20 A股全景复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --accent2: #1e40af;
+    --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-6 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f1f5f9; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 0.72rem; margin-right: 6px; }
+  .tag-core { background: #fee2e2; color: #b91c1c; }
+  .tag-mid { background: #e0e7ff; color: #3730a3; }
+  .tag-20 { background: #fef3c7; color: #b45309; }
+  .tag-low { background: #dcfce7; color: #166534; }
+  .tag-risk { background: #f3e8ff; color: #6b21a8; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股全景复盘报告</h1>
+    <div class="meta">2026-08-20（周四）· 收盘复盘 · 缩量反弹 · 医药mRNA疫苗主线爆发</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>超跌缩量反弹 + 医药主线爆发</b>：沪指 +0.24%（3903.72）、深成指 +0.59%、创业板 +0.64%、中证1000 +0.96%，中小盘强于大盘；唯科创50 -0.87%、上证50 -0.49% 收跌；成交 2.08 万亿、较前一交易日缩量约 4317 亿。</li>
+      <li><b>赚钱效应明显修复</b>：上涨 4096 家（占比约 73%）、下跌 1347 家；涨停 84 家 / 跌停 13 家；昨日涨停股今日约 45% 延续上涨，但连板高度低（仅金健米业 4 板）、晋级率仅 14%，短线接力情绪一般。</li>
+      <li><b>绝对主线：医药生物</b>——隔夜 Moderna/默沙东个性化 mRNA 癌症疫苗 III 期成功（全球首个），Moderna 暴涨约 177%，引爆 A 股生物制品 +7.85%、生物疫苗 +7.50%、细胞免疫 +7.16%、CRO +5.91%，逾 50 股涨停/涨超 10%、超 20 股 20cm 涨停；贵金属（黄金避险）跟涨。</li>
+      <li><b>资金高低切换显性化</b>：主力净流出算力/半导体硬件（中际旭创 -14.6 亿、海光 -8.8 亿），净流入有色/贵金属（紫金矿业 +21.8 亿）与 CXO/医药（药明康德 +7.4 亿、凯莱英 +7.7 亿）；前期高位题材股（天洋新材、桂发祥）2 连跌停。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、六大指数收盘</h2>
+  <div class="grid grid-6">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val up">3903.72</div>
+      <div class="sub up">+0.24% · 成交10186亿</div>
+      <div class="sub">滚动PE 18.0</div>
+    </div>
+    <div class="card">
+      <div class="label">中证500</div>
+      <div class="val up">7850.40</div>
+      <div class="sub up">+0.86% · 成交3934亿</div>
+    </div>
+    <div class="card">
+      <div class="label">科创50</div>
+      <div class="val down">1652.97</div>
+      <div class="sub down">-0.87% · 成交998亿</div>
+      <div class="sub">滚动PE 168.3</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val up">3495.59</div>
+      <div class="sub up">+0.64% · 成交5227亿</div>
+      <div class="sub">滚动PE 58.5</div>
+    </div>
+    <div class="card">
+      <div class="label">中证红利</div>
+      <div class="val up">5585.10</div>
+      <div class="sub up">+0.57% · 成交580亿</div>
+      <div class="sub">防御风格延续</div>
+    </div>
+    <div class="card">
+      <div class="label">中证1000</div>
+      <div class="val up">7589.78</div>
+      <div class="sub up">+0.96% · 成交4687亿</div>
+    </div>
+  </div>
+  <div class="chart-box"><div id="idxChart" class="chart"></div></div>
+  <div class="note">数据来源：westock-data 指数行情（2026-08-20 收盘）。六大指数 5 涨 1 跌（科创50 收跌），中证1000/中证500 领涨显示反弹由中小盘题材股带动，权重与硬科技相对落后；属于普跌后的技术性修复而非趋势反转。</div>
+
+  <h2 class="section">二、市场特征</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">量能</div>
+      <div class="val">2.08万亿</div>
+      <div class="sub">缩量约4317亿 · 反弹属缩量修复，量价配合一般</div>
+    </div>
+    <div class="card">
+      <div class="label">风格</div>
+      <div class="val">小盘 ＞ 大盘</div>
+      <div class="sub">中证1000 +0.96% &gt; 上证50 -0.49% · 医药题材主导</div>
+    </div>
+    <div class="card">
+      <div class="label">赚钱效应</div>
+      <div class="val up">修复</div>
+      <div class="sub">上涨4096家 / 下跌1347家 · 占比73%</div>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">涨停</div>
+      <div class="val up">84家</div>
+      <div class="sub">主流口径78-84家 · 医药占绝对主力</div>
+    </div>
+    <div class="card">
+      <div class="label">跌停</div>
+      <div class="val">13家</div>
+      <div class="sub">较 8/19 的 130 家大幅收敛，亏钱效应缓解</div>
+    </div>
+    <div class="card">
+      <div class="label">结构判断</div>
+      <div class="val">题材进攻</div>
+      <div class="sub">医药 mRNA 主线 + 黄金避险，资金聚焦明确</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>解读</b>：承接 8/19 放量普跌，今日受隔夜 Moderna/默沙东 mRNA 肿瘤疫苗 III 期成功这一全球事件驱动，A 股生物医药全线爆发，成为带动大盘企稳反弹的绝对主线。但全市场成交缩量约 4317 亿，说明增量资金有限，反弹依赖单一主线的事件催化，广度（普涨 73%）与深度（连板高度仅 4 板）不匹配。昨日涨停/连板板块今日收跌（昨日涨停 -1.57%、昨日连板 -2.26%），高位题材承接仍弱，短线资金在医药与老题材间快速切换。</p>
+
+  <h2 class="section">三、标的动态</h2>
+  <table>
+    <thead><tr><th>层级</th><th>标的</th><th>当日表现</th><th>逻辑 / 走势分析</th><th>短期预判</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-core">核心龙头</span></td>
+        <td>医药 mRNA 平台（沃森生物 300142 / 康希诺 688185 / 智飞生物 300122）</td>
+        <td class="up">20cm 涨停（+20%）</td>
+        <td>Moderna/默沙东个性化 mRNA 癌症疫苗 III 期成功，验证 mRNA 肿瘤治疗成药性，A 股 mRNA 平台公司情绪直接引爆，逾 50 股涨停/涨超 10%</td>
+        <td>事件级别高、为全球首个 III 期成功，短期主线地位确立；但情绪高亢后需防分化，盯龙头换手与承接</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-core">核心龙头</span></td>
+        <td>紫金矿业(601899) / 山东黄金(600547)</td>
+        <td class="up">+4.55% / +8.59% · 主力净流入21.8亿居首</td>
+        <td>贵金属 +5.50% 领涨，地缘风险（中东制裁）推升避险与全球央行购金潮，有色/黄金成为医药之外的次主线</td>
+        <td>黄金/有色资金确定性高，龙头主升通道，回踩可持有；但短期涨幅大需防高位震荡</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">容量中军</span></td>
+        <td>药明康德(603259) / 凯莱英(002821)</td>
+        <td class="up">+2.38% / +20%附近 · 主力净流入7.4亿/7.7亿</td>
+        <td>CRO/CDMO 直接受益 mRNA 肿瘤疫苗放量与出海订单，CXO 中报兑现（药明康德收入利润同步增长）</td>
+        <td>CXO 高景气 + 事件催化共振，容量大、承接强，是医药主线的中军方向</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-mid">容量中军</span></td>
+        <td>中际旭创(300308) / 海光信息(688041) / 恒瑞医药(600276)</td>
+        <td class="down">-0.96% / -5.16% / -6.00% · 主力净流出前列</td>
+        <td>算力/CPO 硬件资金撤离（中际旭创 -14.6亿、海光 -8.8亿 净流出），恒瑞医药遭净流出 7.7 亿（医药内部高低切向小市值弹性）；成交额前列仍以算力半导体为主</td>
+        <td>高位科技硬件进入兑现期，反抽是减仓窗口；资金明显从算力切向医药/有色</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-20">20cm弹性</span></td>
+        <td>华大智造(688114) / 博腾股份(300363) / 石药创新(300765)</td>
+        <td class="up">20cm 涨停</td>
+        <td>医疗器械 +4.27%、医疗服务 +4.24%、CRO +5.91% 共振，华大智造（测序）、博腾股份、石药创新（石药系医药）封 20cm</td>
+        <td>医药细分高弹性标的，游资+机构共振；题材新、跟风强，但波动大，忌追高、看溢价延续</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-low">低位补涨</span></td>
+        <td>金健米业(600127) / 誉衡药业(002437) / 神奇制药(600613)</td>
+        <td class="up">4板 / 10天6板 / 6天5板</td>
+        <td>金健米业为全场最高 4 连板（农业粮食），誉衡药业、神奇制药等医药股走出 N 天 M 板反包行情</td>
+        <td>连板梯队集中在医药+农业，但晋级率仅 14%、高度有限，补涨需盯竞价溢价与板块扩散</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-risk">风险回避</span></td>
+        <td>天洋新材 / 桂发祥 / 传智教育</td>
+        <td class="down">天洋新材、桂发祥 2 连跌停</td>
+        <td>前期高位人气股（天洋新材 13 天 12 板、桂发祥）继续 2 连跌停，高位分歧股退潮，短线亏钱效应仍存</td>
+        <td>高位退潮股坚决回避，不抄底、不反抽博弈</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">标的按层级划分：核心龙头 → 容量中军 → 20cm 弹性 → 低位补涨 → 风险回避。医药为绝对主线。</div>
+
+  <h2 class="section">四、核心驱动</h2>
+  <div class="card" style="margin-bottom:12px;">
+    <b>驱动一：Moderna/默沙东 mRNA 肿瘤疫苗 III 期成功（上涨主线）—— 全球首个个性化 mRNA 癌症疫苗 III 期阳性</b>
+    <p style="font-size:0.88rem;margin-top:6px;">
+      事实：8/19 晚，Moderna 与默沙东宣布联合研发的个性化 mRNA 癌症疫苗 intismeran autogene（联合 K 药）在黑色素瘤 III 期（INTerpath-001）达到无复发生存期与远处转移无进展生存期双重主要终点，为全球首个成功的 mRNA 个性化新抗原癌症疫苗 III 期试验。隔夜 Moderna 暴涨约 177%（市值单日 +440 亿美元），纳斯达克生物科技指数 +6.4% 创六年最大涨幅，默沙东涨约 13%。<br>
+      解读：标志 mRNA 技术从传染病疫苗正式扩展至肿瘤治疗领域，验证个性化新抗原 mRNA 疫苗成药性，产业化大门打开；高盛将 Moderna 12 个月目标价从 67 上调至 120 美元。<br>
+      映射：A 股生物制品 +7.85%、生物疫苗 +7.50%、细胞免疫治疗 +7.16%、基因测序 +6.31%、CRO +5.91%、创新药 +4.52%；mRNA 平台（沃森生物、康希诺、智飞）、测序（华大智造）、CRO/CDMO（药明、凯莱英、博腾）全线爆发，逾 20 股 20cm 涨停。<br>
+      操作：事件级别极高、为全球产业里程碑，医药主线短期地位确立；但情绪高亢后次日必然分化，只做主线龙头低吸，忌追高跟风股；上游 CXO/原料、设备（受益放量）确定性优于纯概念。
+    </p>
+  </div>
+  <div class="card" style="margin-bottom:12px;">
+    <b>驱动二：地缘风险推升黄金避险（次主线）—— 贵金属 +5.50%</b>
+    <p style="font-size:0.88rem;margin-top:6px;">
+      事实：特朗普宣布对伊朗实施“史上最严厉制裁”，中东地缘风险升温叠加全球央行购金潮；贵金属板块 +5.50%，山东黄金 +8.59% 领涨，主力资金显著流入有色/贵金属（紫金矿业 +21.8 亿居全市场之首）。<br>
+      解读：地缘+避险+购金三重逻辑下，黄金定价重估，有色/黄金成为医药之外的确定性次主线。<br>
+      映射：贵金属 +5.50%、工业金属 +1.59%；赤峰黄金、盛达资源、兴业银锡等主力净流入居前。<br>
+      操作：黄金/有色资金确定性高、逻辑清晰，适合作为主线之外的防守配置；但短期涨幅已达高位，注意兑现压力，回踩再看承接。
+    </p>
+  </div>
+
+  <h2 class="section">五、领涨 / 领跌</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <b>领涨 TOP 行业/概念</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>板块</th><th>涨跌幅</th><th>领涨股</th></tr></thead>
+        <tbody>
+          <tr><td>生物制品（行业）</td><td class="up">+7.85%</td><td>优宁维 +20.01%</td></tr>
+          <tr><td>生物疫苗（概念）</td><td class="up">+7.50%</td><td>百克生物 +20.01%</td></tr>
+          <tr><td>细胞免疫治疗</td><td class="up">+7.16%</td><td>优宁维 +20.01%</td></tr>
+          <tr><td>基因测序</td><td class="up">+6.31%</td><td>优宁维 +20.01%</td></tr>
+          <tr><td>CRO（概念）</td><td class="up">+5.91%</td><td>博腾股份 +20.00%</td></tr>
+          <tr><td>贵金属（行业）</td><td class="up">+5.50%</td><td>山东黄金 +8.59%</td></tr>
+          <tr><td>医疗器械 / 医疗服务</td><td class="up">+4.27% / +4.24%</td><td>华大智造 / 博腾股份 +20%</td></tr>
+          <tr><td>创新药 / 精准医疗</td><td class="up">+4.52% / +6.30%</td><td>莱美药业 / 华大智造 +20%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <b>领跌板块</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>方向</th><th>代表标的 / 表现</th></tr></thead>
+        <tbody>
+          <tr><td>航天装备Ⅱ（行业）</td><td class="down">-5.66% · 高位回吐</td></tr>
+          <tr><td>焦炭Ⅱ（行业）</td><td class="down">-4.01% · 前期连板股获利回吐</td></tr>
+          <tr><td>昨日连板（概念）</td><td class="down">-2.26% · 短线接力情绪弱</td></tr>
+          <tr><td>昨日涨停（概念）</td><td class="down">-1.57% · 昨日涨停今日溢价弱</td></tr>
+          <tr><td>小金属 / 半导体 / 电池</td><td class="down">-1.08% / -0.36% / -0.84%</td></tr>
+          <tr><td>白酒Ⅱ</td><td class="down">-0.61% · 资金弃大消费</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section">六、偏差复核（上一日推演 vs 今日实际）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>上一日推演（8/19 报告口径）</th><th>8/20 实际</th><th>偏差评估</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>上证指数</td>
+        <td>弱势反抽/震荡，区间 3850-3960；技术上存在反抽，但需外部企稳与量能配合</td>
+        <td class="up">+0.24% 收 3903.72，区间命中（3850-3960）</td>
+        <td>方向与区间双命中：视为“超跌反抽”，实际温和反弹收于 3903，位于推演区间中下半部，成色受缩量制约</td>
+      </tr>
+      <tr>
+        <td>创业板 / 深证成指</td>
+        <td>超跌反抽，创业板 3400-3550；需 CPO/存储龙头及医药企稳确认</td>
+        <td class="up">创业板 +0.64% 收 3495.59；反弹由医药（而非算力）带动</td>
+        <td>方向命中、幅度偏保守：实际由 mRNA 医药事件大幅走强，反弹力度高于中性预期；但算力硬件（中际旭创等）并未同步止跌，结构分化</td>
+      </tr>
+      <tr>
+        <td>成交额</td>
+        <td>缩量则反弹乏力，需守 2.2 万亿</td>
+        <td>2.08 万亿，缩量约 4317 亿</td>
+        <td>命中“缩量”：跌破 2.2 万亿，印证量价配合不足，反弹期望打折扣——这正是需警惕的隐患</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">偏差复盘：①方向判断正确（超跌反抽兑现，6 大指数 5 涨只能算弱普涨）；②反弹领涨力量超预期来自医药 mRNA 事件（前一日未预判到 Moderna III 期成功这一增量催化，亦无法预判，属事件驱动黑马）；③缩量至 2.08 万亿（低于前日设定的 2.2 万亿门槛）使反弹质量打折，需在明日报告中纳入“缩量反弹持续性”验证。</div>
+
+  <h2 class="section">七、下一日推演（8/21 周五）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>方向</th><th>预计区间</th><th>推演逻辑</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>上证指数</td>
+        <td>震荡 / 题材分歧</td>
+        <td>3870 – 3960</td>
+        <td>缩量反弹后若无法补量（守 2.2 万亿）则上行乏力，3900 一线反复；医药主线次日分化是关键变量，若医药补跌则指数承压回踩 3870-3880（MA20）</td>
+      </tr>
+      <tr>
+        <td>创业板指</td>
+        <td>高开分歧/震荡</td>
+        <td>3450 – 3570</td>
+        <td>医药权重占比高，mRNA 主线次日竞价溢价决定高开幅度；若龙头（沃森/智飞）继续 20cm 则创业板延续偏强，否则回落整理；硬科技（算力）能否止跌决定结构</td>
+      </tr>
+      <tr>
+        <td>中证1000</td>
+        <td>题材为主、震荡上行</td>
+        <td>7520 – 7700</td>
+        <td>医药+小盘题材主导下 1000 相对占优；但连板高度低（4 板）、晋级率 14%，题材轮动过快，需创业板/医药主线维持热度</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:0.88rem;">
+    <b>关键事件考量：</b>① 医药 mRNA 主线次日承接（竞价溢价 + 龙头是否 20cm + 板块是否扩散到 CXO/设备）；② 美股隔夜 Moderna 及生物科技板块走势（北美情绪传导）；③ 黄金/有色地缘避险线延续性（美伊局势）；④ 两市成交能否补量到 2.3 万亿以上（决定反弹能否升级）；⑤ 高位算力硬件（中际旭创）是否止跌；⑥ 中报披露高峰（有色/存储/PCB 业绩超预期标的或有独立行情）。
+  </div>
+
+  <h2 class="section">八、宏观快照</h2>
+  <table>
+    <thead><tr><th>指标</th><th>数值（2026-08-20）</th><th>对 A 股传导</th></tr></thead>
+    <tbody>
+      <tr><td>贵金属 / 黄金</td><td>贵金属板块 +5.50%，山东黄金 +8.59%；地缘避险+央行购金</td><td class="up">黄金避险与地缘风险共振，有色/黄金成主线之外防守方向</td></tr>
+      <tr><td>中美利差 / 美债</td><td>国内 10Y 国债低位约 1.67%；外部美债收益率高位对成长估值仍有压制</td><td class="up">国内无风险利率低位支撑权益，但外部流动性压力未完全解除</td></tr>
+      <tr><td>北向 / 沪深股通</td><td>深股通指数 +1.23%、沪股通指数 +1.17%；主力净流入分别为 -2.09 亿 / -5.80 亿</td><td class="down">外资结构化：深市净买入、沪市净卖出，交投集中于光模块/算力与医药CXO</td></tr>
+      <tr><td>融资余额</td><td>8/19 融资余额 26328.48 亿，较前日 -1.11%</td><td>杠杆资金做多情绪一般，未现恐慌也未显著加杠杆</td></tr>
+      <tr><td>政策</td><td>央行 8/20 在澳门发行 60 亿元国债；央行与澳储行续签并扩容本币互换（2200 亿/460 亿澳元）</td><td>人民币国际化与央行操作中性，对流动性影响有限</td></tr>
+      <tr><td>炼化景气</td><td>民营炼化“四巨头”H1 业绩集体预喜（恒逸 +2326%~2547%、东方盛虹 +987%~1195%、恒力 +136%、荣盛 +730%~764%）</td><td class="up">炼化/化工中报兑现，油价高位支撑，是涨价链方向之一</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">次日关注 / 风险提示</h2>
+  <div class="card">
+    <p style="font-size:0.88rem;">
+      <b>盘中要点：</b><br>
+      ① 医药 mRNA 主线次日竞价溢价与龙头（沃森/智飞/康希诺）承接——主线强弱风向标；<br>
+      ② CXO/设备（药明康德、迈瑞）是否接力扩散——决定主线纵深；<br>
+      ③ 黄金/有色（紫金矿业、山东黄金）避险线延续性；<br>
+      ④ 两市成交能否补量至 2.3 万亿——缩量则反弹乏力；<br>
+      ⑤ 高位算力（中际旭创、海光）是否止跌——成长情绪修复。<br><br>
+      <b>风险提示：</b>缩量反弹（2.08 万亿）下市场依赖单一主线（医药），若主线次日高开低走则指数与情绪双承压；连板高度仅 4 板、晋级率 14%，题材接力情绪仍弱；高位分歧股（天洋新材、桂发祥）退潮中勿抄底。以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。
+    </p>
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock-data / neodata（2026-08-20 收盘口径）。</div>
+</div>
+
+<script>
+var riseColor = '#dc2626';
+var fallColor = '#16a34a';
+function pickColor(v) { return v >= 0 ? riseColor : fallColor; }
+
+var idxData = [
+  { name: '中证1000', v: 0.96 },
+  { name: '中证500', v: 0.86 },
+  { name: '创业板指', v: 0.64 },
+  { name: '深证成指', v: 0.59 },
+  { name: '中证红利', v: 0.57 },
+  { name: '上证指数', v: 0.24 },
+  { name: '沪深300', v: 0.09 },
+  { name: '北证50', v: -0.06 },
+  { name: '上证50', v: -0.49 },
+  { name: '科创50', v: -0.87 }
+];
+echarts.init(document.getElementById('idxChart')).setOption({
+  tooltip: { trigger: 'axis', formatter: function(params) {
+    var s = params[0].name + '<br/>';
+    for (var i = 0; i < params.length; i++) {
+      var p = params[i];
+      s += p.marker + p.seriesName + ': ' + p.value + '%';
+    }
+    return s;
+  } },
+  grid: { left: 60, right: 60, top: 20, bottom: 40 },
+  xAxis: { type: 'category', data: idxData.map(function(e) { return e.name; }), axisLabel: { rotate: 30 } },
+  yAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  series: [{
+    name: '涨跌幅',
+    type: 'bar',
+    data: idxData.map(function(e) { return { value: e.v, itemStyle: { color: pickColor(e.v) } }; }),
+    label: { show: true, position: 'top', formatter: function(p) { return p.value + '%'; } }
+  }]
+});
+</script>
+</body>
+</html>

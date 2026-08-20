@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-20 短线博弈复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #7c3aed; --accent2: #6d28d9;
+    --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f5f3ff; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .risk-high { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; }
+  .risk-mid { background: #fef3c7; color: #b45309; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; }
+  .risk-low { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 8px; font-size: 0.75rem; }
+  .step-title { font-weight: 700; color: var(--accent2); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>短线博弈复盘报告</h1>
+    <div class="meta">2026-08-20（周四）· 六步博弈 · 超跌反弹·医药mRNA主线爆发</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日定性</h2>
+    <ul>
+      <li><b>超跌修复 + 医药单主线爆发：</b> 沪指 +0.24% 收 3903.72，但缩量 4317 亿；上涨 4096 家、涨停 84 vs 跌停 13，赚钱效应较 8/19 冰点大幅修复。</li>
+      <li><b>绝对主线：医药 mRNA（肿瘤疫苗）：</b> Moderna/默沙东 mRNA 癌症疫苗 III 期成功（全球首个），引爆生物制品 +7.85%、CRO +5.91%，逾 50 股涨停/涨超 10%、超 20 股 20cm；贵金属（黄金）为次主线。</li>
+      <li><b>连板高度仍低：</b> 仅金健米业 4 连板（农业），连板 4 只、晋级率 14%，医药以 N 天 M 板反包（誉衡药业 10 天 6 板、神奇制药 6 天 5 板）为主，缺乏持续连板龙头；昨日涨停/连板板块今日收跌。</li>
+      <li><b>短线核心结论：可小仓参与医药主线龙头低吸，但缩量+单主线+连板高度低 ⇒ 谈“反转”为时尚早，反抽博弈需快进快出。</b></li>
+    </ul>
+  </div>
+
+  <h2 class="section">① 定周期：情绪周期定位 — 从冰点修复，处「低位修复期」</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">涨停 / 跌停</div>
+      <div class="val up">84 / 13</div>
+      <div class="sub">涨停大增（医药主导）、跌停骤降至 13 家，较 8/19（38/130）显著收敛，亏钱效应缓解</div>
+    </div>
+    <div class="card">
+      <div class="label">连板高度</div>
+      <div class="val">4 板（金健米业）</div>
+      <div class="sub">连板仅 4 只、晋级率 14%，高度有限，缺乏持续性龙头</div>
+    </div>
+    <div class="card">
+      <div class="label">昨日涨停今表现</div>
+      <div class="val warn">45% 延续上涨</div>
+      <div class="sub">昨日涨停板块 -1.57%、昨日连板 -2.26%，接力资金情绪一般</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>定性</b>：情绪周期由 8/19 的「冰点/主跌」向「低位修复」过渡。修复信号已现（涨停增、跌停减、上涨占比 73%），但并未确认反转——连板高度仅 4 板、晋级率 14%、成交缩量 4317 亿，说明资金集中押注医药单主线、缺乏全局接力。按 market-state 框架，当前是「冰点后的反抽修复初期」，拐点确认需「连板高度再上台阶 + 昨日涨停溢价转正 + 成交补量」，三者当前均不充分。</p>
+
+  <h2 class="section">② 辨两端：绝对高位 vs 绝对低位</h2>
+  <div class="grid grid-2">
+    <div class="card">
+      <b>绝对高位（风险区）</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>标的</th><th>表现</th><th>风险</th></tr></thead>
+        <tbody>
+          <tr><td>天洋新材</td><td class="down">2 连跌停</td><td><span class="risk-high">前高标（13天12板），退潮首杀，勿抄底</span></td></tr>
+          <tr><td>桂发祥</td><td class="down">2 连跌停</td><td><span class="risk-high">消费高位股补跌，亏钱效应仍存</span></td></tr>
+          <tr><td>中际旭创(300308)</td><td class="down">-0.96% · 主力净流出14.6亿</td><td><span class="risk-high">算力高位硬件资金撤离，高位兑现未完</span></td></tr>
+          <tr><td>恒瑞医药(600276)</td><td class="down">-6.00% · 净流出7.7亿</td><td><span class="risk-high">医药内部高低切向小市值弹性，龙头分歧</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <b>绝对低位（关注区）</b>
+      <table style="margin-top:8px;margin-bottom:0;">
+        <thead><tr><th>方向</th><th>代表标的</th><th>逻辑</th></tr></thead>
+        <tbody>
+          <tr><td>医药 mRNA 平台</td><td class="up">沃森生物/康希诺/智飞生物/百克 20cm</td><td>mRNA 肿瘤疫苗 III 期成功，低位+产业催化</td></tr>
+          <tr><td>CXO / CRO</td><td class="up">药明康德/凯莱英/博腾/石药创新</td><td>中报兑现+事件催化，容量中军主力净流入</td></tr>
+          <tr><td>贵金属</td><td class="up">山东黄金/紫金矿业/赤峰黄金</td><td>地缘避险+央行购金，主力净流入居前</td></tr>
+          <tr><td>农业</td><td class="up">金健米业 4 板</td><td>全场最高板，避险主题延续</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note">中位股（3 进 4、4 进 5）仍为高风险区：昨日涨停/连板板块今日收跌（-1.57%/-2.26%），接力资金在医药之外普遍受损。医药内部则以“N 天 M 板反包”规避中位接力风险（誉衡 10 天 6 板、神奇 6 天 5 板）。绝对低位（医药首板/20cm）+ 绝对人气（mRNA 龙头）是当日唯二值得博弈的位置，中位股一律不碰。</div>
+
+  <h2 class="section">③ 断时机：新题材是“被迫走出”还是“有生命力”？</h2>
+  <div class="card" style="margin-bottom:12px;">
+    <p style="font-size:0.88rem;">
+      <b>结论：医药 mRNA 是「全球产业级催化」驱动，生命力与级别都极高（本年度最强题材之一）；黄金为「地缘避险+央行购金」的确定性防守主线。</b><br><br>
+      <b>判断依据：</b><br>
+      ① <b>医药 mRNA</b>——8/19 晚 Moderna 与默沙东宣布个性化 mRNA 癌症疫苗 intismeran autogene 联合 K 药在黑色素瘤 III 期（INTerpath-001）达到双重主要终点，为全球首个成功的个性化新抗原 mRNA 癌症疫苗 III 期试验；隔夜 Moderna 暴涨约 177%、纳斯达克生物科技 +6.4% 创六年最大涨幅。这是“从 0 到 1 + 全球共振 + 中报业绩验证（创新药/CXO）”三合一的高级别真实题材，非纯情绪炒作。<br>
+      ② <b>贵金属/黄金</b>——地缘风险（美对伊“史上最严厉制裁”）+ 全球央行购金潮，贵金属 +5.50%、山东黄金 +8.59%，主力净流入居前，资源避险逻辑扎实。<br><br>
+      <b>时序判断</b>：医药主线诞生的时机极佳（承接 8/19 冰点后的市场真空、全球事件催化、CXO 中报兑现共振），短线情绪唯一聚焦点。但单日情绪高亢（逾 20 股 20cm）后次日必然分化，需甄别“真龙头（有产业逻辑+资金承接）”与“跟风补涨”，只做龙头低吸。
+    </p>
+  </div>
+
+  <h2 class="section">④ 看换手：换手上来的 vs 缩量一字</h2>
+  <table>
+    <thead><tr><th>标的</th><th>今日表现</th><th>换手特征</th><th>质量评估</th></tr></thead>
+    <tbody>
+      <tr><td>金健米业(600127)</td><td class="up">4 连板 +9.97%</td><td>量能配合，晋级高度板</td><td><span class="risk-mid">全场最高板，农业主线，分歧加大后看承接</span></td></tr>
+      <tr><td>誉衡药业(002437)</td><td class="up">10天6板 +10.00%</td><td>反包形态，换手滚动</td><td><span class="risk-mid">医药反包高标，N 天 M 板规避中位风险</span></td></tr>
+      <tr><td>神奇制药(600613)</td><td class="up">6天5板 +10.03%</td><td>反包，游资主导</td><td><span class="risk-mid">医药反包，注意玄学成分</span></td></tr>
+      <tr><td>沃森生物(300142)</td><td class="up">20cm +20.00%</td><td>放量 20cm，mRNA 平台龙头</td><td><span class="risk-low">有产业逻辑的绝对低位龙头，跟随度高</span></td></tr>
+      <tr><td>天洋新材</td><td class="down">2 连跌停</td><td>高位退潮，出货</td><td><span class="risk-high">前高标崩塌，缩量跌停勿碰</span></td></tr>
+      <tr><td>中际旭创(300308)</td><td class="down">净流出14.6亿</td><td>高位放量出货</td><td><span class="risk-high">算力高位股资金撤离，反抽即减仓窗口</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">医药主线以“换手 20cm + N 天 M 板反包”为主，换手健康、资金承接积极；风险集中在高位退潮股（天洋新材、桂发祥缩量跌停）与前期获利盘沉重的算力硬件（中际旭创高位放量出货）。追高缩量一字与高位股为短线大忌。</div>
+
+  <h2 class="section">⑤ 验人气：人气在哪里，流动性溢价就在哪里</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">人气第一主线</div>
+      <div class="val up">医药 mRNA</div>
+      <div class="sub">逾 50 股涨停/涨超 10%、超 20 股 20cm，人气与资金高度聚焦</div>
+    </div>
+    <div class="card">
+      <div class="label">主力净流入第一</div>
+      <div class="val up">紫金矿业(601899) +21.8亿</div>
+      <div class="sub">贵金属避险主线，山东黄金 +8.59%</div>
+    </div>
+    <div class="card">
+      <div class="label">龙虎榜人气</div>
+      <div class="val">惠泰医疗机构净买 1.60 亿</div>
+      <div class="sub">医药医疗器械，机构 +16.51%，当日机构买入最多</div>
+    </div>
+  </div>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>解读</b>：当日人气两极——高峰是医药 mRNA（20cm 刷屏、逾 50 股涨停）与黄金（资金净流入居首）；另一端是退潮的高位股（天洋新材、桂发祥 2 连跌停）。流动性与赚钱效应全部流向医药/黄金，这是短线唯二值得参与的“人气+资金”方向。人气最高处即流动性溢价所在，但单一主线过度拥挤，次日分化是必然，需在分化中抓龙头。</p>
+
+  <h2 class="section">⑥ 空仓检验：今天哪只票是舒服的买点？</h2>
+  <div class="card" style="background:#fffbeb;border-color:#fde68a;margin-bottom:16px;">
+    <p style="font-size:0.88rem;">
+      <b>结论：医药主线龙头低吸（小仓）是相对舒服的买点，追高跟风与高位股不碰。</b><br><br>
+      按“空仓检验”标准逐一排查：<br>
+      · 低吸医药 mRNA 龙头（沃森/智飞/CXO 中军）→ 有产业逻辑+资金承接+中报兑现，小仓低吸赢面可过 60%；<br>
+      · 追医药 20cm 跟风股 → 单日 20cm 刷屏后次日分歧，追高跟风胜率低，不追；<br>
+      · 低吸黄金（山东黄金/紫金）→ 避险逻辑确定、资金净流入居前，作为防守对冲，回踩低吸可接受；<br>
+      · 抄底天洋新材/桂发祥 → 高位退潮接飞刀，下跌趋势未止，胜率极低；<br>
+      · 接力农业 4 板金健米业 → 已到 4 板，明日晋级 5 板胜率不足，赔率不占优。<br><br>
+      <b>赢面不足 60% 的操作不做。</b> 当前最优解：小仓参与医药主线龙头低吸（预期差+承接确认），黄金/GXO 作辅助，仓位 ≤3 成；追高、抄底退潮股一律回避。反弹依赖医药主线次日承接，若主线高开低走则立即降仓。
+    </p>
+  </div>
+
+  <h2 class="section">板块轮动与题材时机</h2>
+  <div class="chart-box"><div id="sectorChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>方向</th><th>级别</th><th>题材时机</th><th>操作建议</th></tr></thead>
+    <tbody>
+      <tr><td>医药 mRNA（疫苗/细胞免疫/CRO）</td><td><span class="risk-low">P0</span></td><td>全球产业级催化（Moderna III 期成功）+中报兑现，次日核心主线</td><td>龙头低吸，勿追高跟风，盯分化承接</td></tr>
+      <tr><td>贵金属/黄金</td><td><span class="risk-low">P1</span></td><td>地缘避险+央行购金，资金净流入居前</td><td>回踩低吸，防守对冲</td></tr>
+      <tr><td>CRO / CXO</td><td><span class="risk-mid">P1</span></td><td>医药纵深，中报兑现+放量预期</td><td>容量中军，承接强，可关注</td></tr>
+      <tr><td>农业（粮食）</td><td><span class="risk-mid">P2</span></td><td>唯一 4 板高度，避险主题延续</td><td>只看龙头金健米业竞价，不做后排</td></tr>
+      <tr><td>算力/半导体硬件</td><td><span class="risk-high">P3</span></td><td>资金撤离，高位兑现未完（中际旭创净流出14.6亿）</td><td>回避，反抽即减仓窗口</td></tr>
+      <tr><td>航天装备/焦炭</td><td><span class="risk-high">P3</span></td><td>-5.66%/-4.01%，前期高位板块回吐</td><td>回避，等止跌企稳</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">连板梯队（8/20 收盘）</h2>
+  <div class="chart-box"><div id="lianbanChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>连板高度</th><th>标的</th><th>方向</th><th>质量评级</th></tr></thead>
+    <tbody>
+      <tr><td>4板（最高）</td><td>金健米业(600127)</td><td>农业/粮食</td><td><span class="risk-mid">B：高度板，分歧加大看承接</span></td></tr>
+      <tr><td>10天6板（反包）</td><td>誉衡药业(002437)</td><td>医药</td><td><span class="risk-mid">B：医药反包高标，辨识度高</span></td></tr>
+      <tr><td>6天5板</td><td>神奇制药(600613)</td><td>医药</td><td><span class="risk-mid">B-：医药反包，含玄学成分</span></td></tr>
+      <tr><td>7天5板（反包）</td><td>澳洋健康(002172)</td><td>医药/玄学</td><td><span class="risk-mid">B-：午后回落时反包，玄学炒作</span></td></tr>
+      <tr><td>3天2板</td><td>永安药业(002365)</td><td>医药</td><td><span class="risk-mid">C+：医药低位接力</span></td></tr>
+      <tr><td>2板</td><td>汉森制药(002412)</td><td>医药</td><td><span class="risk-mid">C+：医药，接力一般</span></td></tr>
+      <tr><td>首板/20cm</td><td>沃森/康希诺/智飞/百克/华大智造/博腾/石药创新等</td><td>医药 mRNA</td><td><span class="risk-low">C→B：绝对低位+产业催化，质量较高</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">连板高度由 8/19 的 3 板回升至 4 板（金健米业），但整体仅 4 只连板、晋级率 14%，高度仍低。医药以「N 天 M 板反包」形式规避中位接力风险、以 20cm 首板承接低位资金，缺乏一个“连续换手 4 板以上龙头”来打开空间——在出现之前，连板生态内博弈价值有限，重点关注医药龙头的一进二与反包延续。</div>
+
+  <h2 class="section">龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>看点</th><th>详情</th><th>信号</th></tr></thead>
+    <tbody>
+      <tr><td>资金净买第一</td><td>惠泰医疗(688617) 机构 4 席买入 2.61 亿、净买 1.60 亿，+16.51%</td><td>医疗器械，机构主导，当日机构买入最多</td></tr>
+      <tr><td>净买入居前</td><td>神农种业(300189)、城投控股、安科生物（机构 2 席买入 3572 万、净买 4973 万）</td><td>农业+医药，机构聚焦</td></tr>
+      <tr><td>资金净卖居前</td><td>恒逸石化机构净卖 4.37 亿、石药创新机构净卖 3.54 亿、博济医药净卖 7430 万</td><td>炼化/医药高位股机构撤离，前期强势兑现</td></tr>
+      <tr><td>游资/席位</td><td>开源证券西安西大街买博腾/康泰/石药创新 4.53 亿；深股通专用买石药创新/通鼎互联/博腾 3.57 亿（深市净买入、沪市净卖出）</td><td>资金高度聚焦医药+通信，北向深市净买、沪市净卖</td></tr>
+    </tbody>
+  </table>
+  <div class="note">龙虎榜显示：机构与游资高度聚焦医药方向（惠泰医疗、安科生物、博腾股份、誉衡药业），农业（神农种业）亦获关注；同时机构净卖出恒逸石化、石药创新等部分高位/分歧标的，呈现医药内部结构分化与整体“切医药+黄金”的调仓特征。</div>
+
+  <h2 class="section">风险评估与仓位纪律</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">最大风险</div>
+      <div class="val down">医药单主线过度拥挤</div>
+      <div class="sub">单日逾 20 股 20cm，次日分化若低开将引发医药内部踩踏</div>
+    </div>
+    <div class="card">
+      <div class="label">量能风险</div>
+      <div class="val down">成交缩量4317亿</div>
+      <div class="sub">缩量反弹，无增量资金，反弹持续性存疑</div>
+    </div>
+    <div class="card">
+      <div class="label">仓位上限</div>
+      <div class="val warn">≤ 3 成</div>
+      <div class="sub">医药主线小仓低吸 + 黄金对冲，追高/抄底一律回避</div>
+    </div>
+  </div>
+  <div class="card" style="font-size:0.88rem;">
+    <b>纪律清单：</b><br>
+    ① 医药主线若次日高开低走（龙头 20cm 打开），立即降仓，不恋战；<br>
+    ② 不追高 20cm 跟风股，只低吸有产业逻辑的龙头（平台/设备/CXO 中军）；<br>
+    ③ 不抄底高位退潮股（天洋新材、桂发祥），跌停未完勿接刀；<br>
+    ④ 黄金/有色作防守对冲，回撤 3% 减半；<br>
+    ⑤ 缩量反弹（&lt;2.2 万亿）下重仓即为押注单主线，仓位严守 3 成上限。
+  </div>
+
+  <h2 class="section">明日策略</h2>
+  <div class="card" style="font-size:0.88rem;">
+    <b>情景推演（8/21 周五）：</b><br>
+    · <b>悲观（概率 30%）</b>：医药主线高开低走 + 美股 Moderna 回落 → 沪指低开回踩 3880-3900，反弹夭折 → 立即降仓至 1 成内或空仓，等待二次企稳。<br>
+    · <b>中性（概率 50%）</b>：医药主线分化但龙头承接、黄金延续，沪指 3870-3960 震荡 → 医药龙头低吸 + 黄金对冲，仓位 ≤3 成，盯分化后的最强分支。<br>
+    · <b>乐观（概率 20%）</b>：医药主线扩散到 CXO/设备 + 成交补量 + 算力硬件止跌 → 反弹升级，可加仓主线龙头，博弈趋势行情。<br><br>
+    <b>优先关注清单：</b><br>
+    ① 医药 mRNA 龙头（沃森/智飞/康希诺/CXO）竞价溢价与承接——定反弹成败；<br>
+    ② 黄金/有色（山东黄金/紫金）避险线延续性；<br>
+    ③ 医药是否扩散到 CXO/设备/原料（放量预期方向）；<br>
+    ④ 中际旭创/海光等算力硬件是否止跌——决定科技端情绪。<br><br>
+    <b>风险警示：</b>当前为单主线驱动下的缩量反弹，医药拥挤度极高，若次日主线低开分歧将触发快速回撤。以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock-data / neodata / 财联社（2026-08-20 收盘口径）。</div>
+</div>
+
+<script>
+var rise = '#dc2626';
+var fall = '#16a34a';
+
+var sectorData = [
+  { name: '生物制品', v: 7.85 },
+  { name: '生物疫苗', v: 7.50 },
+  { name: '细胞免疫', v: 7.16 },
+  { name: '基因测序', v: 6.31 },
+  { name: '贵金属', v: 5.50 },
+  { name: 'CRO', v: 5.91 },
+  { name: '创新药', v: 4.52 },
+  { name: '医疗器械', v: 4.27 },
+  { name: '医疗服务', v: 4.24 },
+  { name: '光通信', v: 3.05 }
+];
+echarts.init(document.getElementById('sectorChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 90, right: 40, top: 20, bottom: 30 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: sectorData.map(function(e) { return e.name; }) },
+  series: [{
+    type: 'bar',
+    data: sectorData.map(function(e) { return { value: e.v, itemStyle: { color: e.v >= 0 ? rise : fall } }; }),
+    label: { show: true, position: 'right', formatter: function(p) { return p.value + '%'; } }
+  }]
+});
+
+var lbData = [
+  { name: '5板+', v: 0 },
+  { name: '4板', v: 1 },
+  { name: '3板', v: 0 },
+  { name: '2板', v: 1 },
+  { name: 'N天M板反包', v: 4 },
+  { name: '首板/20cm', v: 78 }
+];
+echarts.init(document.getElementById('lianbanChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 60, right: 40, top: 20, bottom: 30 },
+  xAxis: { type: 'category', data: lbData.map(function(e) { return e.name; }) },
+  yAxis: { type: 'value' },
+  series: [{
+    type: 'bar',
+    data: lbData.map(function(e) { return { value: e.v, itemStyle: { color: e.name === '4板' ? '#f59e0b' : (e.v === 0 ? '#e2e8f0' : '#7c3aed') } }; }),
+    label: { show: true, position: 'top', formatter: function(p) { return p.value + ' 只'; } }
+  }]
+});
+</script>
+</body>
+</html>
