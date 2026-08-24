@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-24 A股短线博弈复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e3a5f; --accent2: #1e40af;
+    --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent2); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .card .label { font-size: 0.78rem; color: var(--muted); }
+  .card .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 340px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f1f5f9; color: var(--muted); font-weight: 500; padding: 9px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .step {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .step h3 { font-size: 0.98rem; color: var(--accent); margin-bottom: 6px; }
+  .step p { font-size: 0.88rem; }
+  .risk-high { background: #fee2e2; border-radius: 6px; padding: 2px 8px; font-size: 0.75rem; color: #b91c1c; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股短线博弈复盘报告</h1>
+    <div class="meta">2026-08-24（周一）· 六步博弈 · 情绪降温 · 煤炭/贵金属接棒、科技退潮</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日博弈结论</h2>
+    <ul>
+      <li><b>周期定位：高位震荡后的降温期。</b>涨停 48 家（连板仅 10 只）、三连板及以上仅 4 只、晋级率 36.4%，炸板率约 26-30%；昨日涨停 61 只今日仅 42.62% 上涨——短线情绪由修复转向降温，赚钱效应差。</li>
+      <li><b>资金主战场切换：</b>从光模块/CPO（“易中天”集体大跌，净卖出中际旭创 33.34 亿居首）切向煤炭/焦炭（价格提涨 + 政策）与贵金属（金价破 4700 美元）、玄学题材（“羊”“牛”概念）。</li>
+      <li><b>空间板：</b>开开实业 13 天 7 板（医药，反包）为最高板；今日自然连板高度为汉森制药 4 连板（医药）。</li>
+      <li><b>空仓检验：</b>今日无“舒服买点”——弱市放量普跌 + 高炸板率 + 昨日涨停溢价差，短线以防守为主；若要参与，只在低位首板/二板（煤炭、种业）与龙头回踩中寻找确定性，高位接力回避。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、大盘概览</h2>
+  <div class="grid grid-4">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val down">3882.01</div>
+      <div class="sub down">-0.59%</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val down">3431.89</div>
+      <div class="sub down">-3.21%</div>
+    </div>
+    <div class="card">
+      <div class="label">两市成交</div>
+      <div class="val">2.01万亿</div>
+      <div class="sub">放量约1282亿</div>
+    </div>
+    <div class="card">
+      <div class="label">涨 / 跌</div>
+      <div class="val">1460 / 3965</div>
+      <div class="sub">上涨占比26%</div>
+    </div>
+  </div>
+
+  <h2 class="section">二、周期定位——高位震荡后的降温期</h2>
+  <div class="step">
+    <h3>情绪周期阶段判断（依据：涨停家数趋势、连板高度、昨日涨停溢价、炸板率）</h3>
+    <p>
+      涨停 48 家（较 8/20 的 84 家、周末前 61 家明显回落），跌停 14 家回升，连板仅 10 只、三连板及以上 4 只，连板晋级率 36.4%；封板率数据宝口径 69.57%（21 股封板未遂）、财联社口径 74%（不含 ST），炸板率约 26-30% 偏高；昨日涨停股今日 42.62% 上涨、溢价兑现差。<br><br>
+      <b>定位：高位震荡后的降温期（退潮初段）。</b>赚钱效应收缩、高度板断层（4 板最高）、炸板率抬升，属于情绪周期中“分歧转弱”的阶段——不是主升也不是冰点，正当中的弱博弈环境。此阶段空间板高度有限、接力风险大，适宜“降低出手频率 + 只做确定性”。
+    </p>
+  </div>
+
+  <h2 class="section">三、龙头梯队——绝对高位</h2>
+  <div class="chart-box"><div id="ladderChart" class="chart"></div></div>
+  <div class="note">连板梯队（westock/neodata 口径，2026-08-24）：空间板开开实业 13 天 7 板（反包），风范股份 16 天 9 板（累计天数最多）；汉森制药 4 连板为今日自然连板最高。</div>
+  <table>
+    <thead><tr><th>高度</th><th>代表标的</th><th>题材 / 属性</th><th>换手 / 结构</th><th>博弈定位</th></tr></thead>
+    <tbody>
+      <tr><td>13天7板</td><td class="up">开开实业(600272)</td><td>医药 · 反包涨停</td><td>断板反包，非连续一字</td><td>全市场最高空间板，情绪标杆；反包形态波动大 <span class="risk-high">高危</span></td></tr>
+      <tr><td>16天9板</td><td class="up">风范股份(601700)</td><td>特高压 / 玄学</td><td>累计天数最多，多波</td><td>高度辨识标的，主力净流入 4.10 亿；趋势票 > 纯接力 <span class="risk-high">高危</span></td></tr>
+      <tr><td>9天6板</td><td class="up">澳洋健康(002172) / 天洋新材(603330)</td><td>“羊”概念 / 玄学</td><td>缩量加速，情绪票</td><td>纯情绪 + 玄学，筹码不稳 <span class="risk-high">高危</span></td></tr>
+      <tr><td>8天6板</td><td class="up">神奇制药(600613)</td><td>医药</td><td>持续换手上行</td><td>医药人气票，跟随开开实业</td></tr>
+      <tr><td>6天5板</td><td class="up">哈森股份(603958)</td><td>消费电子</td><td>换手板</td><td>消费电子仅存高度，板块退潮下独木难支 <span class="risk-high">高危</span></td></tr>
+      <tr><td>4连板</td><td class="up">汉森制药(002412)</td><td>医药 · 今日自然连板最高</td><td>高开秒板、封单力度 4.47%</td><td>今日唯一 4 连板，激活医药题材；加速后防分歧</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:0.88rem;">
+    <b>高位观察：</b>绝对高位整体退潮中（一鸣食品、百合花 2 连跌停；艾艾精工 -9%、传智教育 -7%），高位接力赔率极差。开开实业反包与汉森制药 4 板是医药线的“火种”，但板块大面积回调背景下，高位股只做情绪验证、不宜重仓接力。
+  </div>
+
+  <h2 class="section">四、低位试错——绝对低位</h2>
+  <table>
+    <thead><tr><th>方向</th><th>标的</th><th>涨停结构</th><th>低位逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>煤炭 / 焦炭</td><td class="up">上海能源(600508)、美锦能源(000723)、大有能源(600403)</td><td>上海能源首板（+10.02%）、美锦能源 4天2板、大有能源 4天2板</td><td>焦炭首轮提涨（8/24 零点执行）+ 焦煤期货新高 + 高股息防御——当日最强低位方向</td></tr>
+      <tr><td>贵金属</td><td class="up">白银有色(601212)、湖南白银(002716)</td><td>2 连板（白银有色开盘 65 秒封板后回封）</td><td>金价破 4700 美元创 3 个月新高；深中华A 3 连板为板块龙头</td></tr>
+      <tr><td>种植 / 农业</td><td class="up">登海种业(002041)、天山生物(300313)</td><td>登海种业首板 +10.04%、天山生物 20cm 6天3板</td><td>厄尔尼诺 + 粮食安全 + 种业振兴</td></tr>
+      <tr><td>固态电池</td><td class="up">天力锂能(301152)、上海洗霸(603200)、金龙羽(002882)</td><td>首板 / 20cm</td><td>固态电池 IEC 全球首个国际标准立项 + 碳酸锂期货大涨</td></tr>
+      <tr><td>算电协同</td><td class="up">协鑫能科(002015)</td><td>一字涨停（封单 3.48 亿全市场第一）</td><td>绿色算力大会签约 1361 亿 + 新型电力系统</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:0.88rem;">
+    <b>低位试错逻辑：</b>煤炭/贵金属是有“涨价 + 政策/避险”硬逻辑的低位方向，确定性最高；种业、固态电池、算电协同为事件驱动首板，需看次日竞价一致性与板块扩散。低位试错的核心是“逻辑硬 + 位置低 + 有承接”，三者缺一不追。
+  </div>
+
+  <h2 class="section">五、亏钱效应扫描</h2>
+  <table>
+    <thead><tr><th>类别</th><th>标的 / 表现</th><th>风险提示</th></tr></thead>
+    <tbody>
+      <tr><td>连续跌停</td><td class="down">一鸣食品、百合花 2 连跌停；海阳科技连续跌停</td><td>高位断板后的典型负反馈，勿抄底</td></tr>
+      <tr><td>高位崩跌</td><td class="down">艾艾精工 -9%、传智教育 -7%、宇树科技 -10.31%</td><td>高位人气股退潮，反抽即减仓</td></tr>
+      <tr><td>板块性杀跌</td><td class="down">光模块“易中天”（中际旭创 -7.72%、天孚 -8.63%、新易盛 -6.79%）；CRO（泰格 -9%、凯莱英/康龙 -6%+）；半导体（普冉 -11%、兆易/寒武纪 -6%+）；PCB（沪电 -4.65%、胜宏 -3.44%）</td><td>主线退潮 + 业绩兑现 + 技术路线扰动，板块性出清尚未完成</td></tr>
+      <tr><td>其它</td><td class="down">共进股份跌停、中材科技 -8.31%、*ST 未名等 4 股跌停</td><td>跌停 14 家较前日回升，亏钱效应扩散</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.88rem;margin-bottom:16px;"><b>结论：</b>昨日涨停今日仅 42.62% 上涨、高位断板股批量负反馈、板块性杀跌扩散——当前回避高位接力、回避破位反抽是核心纪律。亏钱效应未收敛前，出手次数与仓位都应下降。</p>
+
+  <h2 class="section">六、板块轮动与题材时机</h2>
+  <div class="step">
+    <h3>新题材时机判断——煤炭/贵金属是“有生命力”还是“无标的可炒”？</h3>
+    <p>
+      <b>煤炭/焦炭：有生命力。</b>驱动是真实的价格信号（焦炭首轮提涨 50-55 元/吨落地、焦煤期货突破 1600 元创近两年新高、7 月原煤 -10.1% 供给收缩）叠加政策（“十五五”规划）与高股息防御属性——这是“产业逻辑 + 资金属性”双支撑的主线，具备延续性，但需注意其为防御型主线，节奏是“回踩做承接”而非“追高打板”。<br><br>
+      <b>贵金属：避险逻辑硬。</b>金价破 4700 美元创 3 个月新高，深中华A 3 连板、白银有色/湖南白银 2 连板；强于纯情绪题材，但龙虎榜显示外资在涨停兑现（沪股通净卖白银有色 5.64 亿），短线注意分歧。<br><br>
+      <b>CPO/光模块：前期主线的退潮。</b>SK海力士押注下一代 CPO + 英伟达 CPO 量产带来技术路线预期扰动，叠加高位拥挤出清——退潮期的题材反弹只是反抽，不构成新一轮主升。<br><br>
+      <b>玄学（“羊”“牛”）题材：无标的可炒的产物。</b>天洋新材、澳洋健康、天山生物等走强，属于主线真空期的情绪出口，持续性弱、纯情绪驱动。
+    </p>
+  </div>
+
+  <h2 class="section">七、龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>维度</th><th>数据（2026-08-24）</th><th>博弈含义</th></tr></thead>
+    <tbody>
+      <tr><td>净买入前三</td><td class="up">智光电气 +6415.87 万（+10.04%）、深纺织A +6037.03 万（-8.03%）、中国动力 +3911 万（+10.02%）</td><td>深纺织A 净买入但收跌，博弈资金在分歧中接筹</td></tr>
+      <tr><td>机构席位</td><td class="down">17 股现机构身影，合计净卖出约 -5.53 亿；净买前三：凤凰传媒 +6311.56 万、圣阳股份 +3894.89 万、深纺织A +2487.67 万；净卖靠前：江淮汽车 -4.21 亿</td><td>机构整体撤退，仅个别题材/个股获机构增持；机构净卖出格局压制反弹强度</td></tr>
+      <tr><td>游资动向</td><td class="up">紫光国微（+10%）：知名游资“作手新一”（国泰君安南京太平南路）买入 9116.70 万，深股通专用买 2.60 亿，营业部合计净买 3.81 亿 + 机构净买 9916.26 万</td><td>游资抱团半导体设备/存储链条，短线有辨识度；但需结合板块情绪验证</td></tr>
+      <tr><td>北向 / 外资</td><td class="down">龙虎榜合计净卖出约 6545.65 万：净卖建发股份 6545.65 万、净买黑牡丹 573.83 万；沪股通净卖白银有色约 5.64 亿</td><td>外资借贵金属/反弹兑现，注意板块高位分歧风险</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">八、风险评估与仓位纪律</h2>
+  <div class="card" style="font-size:0.9rem;">
+    <b>风险评级：较高（情绪降温期）。</b><br>
+    ① 涨停 48 家较前日回落、炸板率 26-30%、昨日涨停溢价弱（42.62% 上涨）——短线环境转差；<br>
+    ② 连板 10 只、高度 4 板、晋级率 36.4%——梯队单薄，接力赔率差；<br>
+    ③ 机构净卖出 5.53 亿、主力净流出电子行业超 352 亿——资金流出未止；<br>
+    ④ 高位断板股（一鸣食品、百合花 2 连跌停）负反馈扩散。<br><br>
+    <b>仓位纪律：</b>总仓位建议控制在 3 成以内（防守优先）；短线参与仅限低位首板/二板与龙头回踩，单票止损 -5% 无条件执行；连续两次止损后当日停手。绝对高位股（开开实业、风范股份、天洋新材等）一律回避接力。
+  </div>
+
+  <h2 class="section">九、明日策略</h2>
+  <div class="card" style="font-size:0.9rem;">
+    <b>核心变量与应对（8/25 周二）：</b><br>
+    ① <b>煤炭/焦炭延续性</b>：上海能源/美锦能源竞价与封板质量 + 焦煤期货走势——若高开承接强则资源主线延续，回踩可低吸；若高开炸板则防御主线降温。<br>
+    ② <b>贵金属分歧</b>：深中华A/白银有色/湖南白银能否晋级 + 外资兑现是否延续——只做龙头分歧转一致，回避杂毛跟风。<br>
+    ③ <b>医药线的“火种”</b>：开开实业（反包）、汉森制药（4 板）竞价——若医药退潮，则高度板将降至 2-3 板，短线冰点临近。<br>
+    ④ <b>光模块“易中天”止跌与否</b>：科技情绪修复的信号，若继续杀跌则创业板压力未消。<br>
+    ⑤ <b>空仓检验</b>：若无确定性低位机会，宁可空仓等待情绪冰点后的修复；弱市里“不做”也是策略。<br><br>
+    <b>风险提示：</b>情绪降温期短线亏钱效应扩大，追高高位板（尤其玄学/反包）风险极大；板块轮动过快（一日游特征明显）下，耐心比进攻更重要。以上分析基于公开数据，不构成投资建议。
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议。数据来源：westock / neodata / 龙虎榜（2026-08-24）。</div>
+</div>
+
+<script>
+// 连板梯队（按高度降序，仅展示个股高度，非连续柱状）
+var ladderData = [
+  { name: '开开实业\n13天7板', v: 7 },
+  { name: '风范股份\n16天9板', v: 9 },
+  { name: '澳洋健康\n9天6板', v: 6 },
+  { name: '天洋新材\n9天6板', v: 6 },
+  { name: '神奇制药\n8天6板', v: 6 },
+  { name: '哈森股份\n6天5板', v: 5 },
+  { name: '汉森制药\n4连板', v: 4 },
+  { name: '深中华A\n3连板', v: 3 },
+  { name: '中关村\n3连板', v: 3 },
+  { name: '白银有色\n2连板', v: 2 },
+  { name: '湖南白银\n2连板', v: 2 }
+];
+echarts.init(document.getElementById('ladderChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 90, right: 24, top: 16, bottom: 24 },
+  xAxis: { type: 'value', name: '板数', max: 10 },
+  yAxis: { type: 'category', data: ladderData.map(function(e) { return e.name; }) },
+  series: [{
+    name: '板数', type: 'bar',
+    data: ladderData.map(function(e) {
+      var c = e.v >= 7 ? '#b91c1c' : (e.v >= 5 ? '#ea580c' : (e.v >= 3 ? '#2563eb' : '#9ca3af'));
+      return { value: e.v, itemStyle: { color: c } };
+    }),
+    label: { show: true, position: 'right' }
+  }]
+});
+</script>
+</body>
+</html>

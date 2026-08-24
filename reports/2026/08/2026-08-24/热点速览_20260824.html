@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-24 A股市场热点复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #fff7ed; --card: #fff; --text: #1c1917; --muted: #9a3412;
+    --border: #fed7aa; --accent: #c2410c; --red: #dc2626; --green: #16a34a;
+    --header-from: #9a3412; --header-to: #ea580c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6; padding: 24px 16px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, var(--header-from) 0%, var(--header-to) 100%);
+    color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.35rem; font-weight: 700; }
+  .header .meta { opacity: 0.88; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 4px 0; }
+  h2.section {
+    font-size: 1.05rem; font-weight: 600; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .card .label { font-size: 0.8rem; color: var(--muted); }
+  .card .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 360px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.875rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f9fafb; color: var(--muted); font-weight: 500; padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: 6px 0 12px; }
+  .sector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .sector-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .sector-card .name { font-weight: 600; margin-bottom: 4px; }
+  .footer {
+    margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.75rem; text-align: center;
+  }
+  .star { color: #f59e0b; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股市场热点复盘报告</h1>
+    <div class="meta">2026-08-24（周一）· 放量普跌 · 资源防御接棒、科技硬件退潮</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日要点</h2>
+    <ul>
+      <li><b>放量普跌 + 高低切换</b>：沪指 -0.59%（3882.01）、深成指 -2.13%、创业板指 -3.21%，成交 2.01 万亿放量约 1282 亿；上涨仅 1460 家（26%）、跌停 14 家，赚钱效应差。</li>
+      <li><b>主线切换</b>：煤炭/焦炭（焦炭首轮提涨 + 焦煤期货新高 +“十五五”规划）与贵金属（金价破 4700 美元）逆势领涨；光模块“易中天”（CPO 技术路线扰动）与 CRO、半导体集体退潮。</li>
+      <li><b>资金方向</b>：主力净流入居前为贵金属/小金属/煤炭（小金属 +16 至 +19 亿、黄金 +12 至 +15 亿）；电子行业全天主力净流出超 352 亿，中际旭创净卖出 33.34 亿居首。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、今日大盘概览</h2>
+  <div class="grid grid-3">
+    <div class="card">
+      <div class="label">上证指数</div>
+      <div class="val down">3882.01</div>
+      <div class="sub down">-0.59% · 成交 9520 亿</div>
+    </div>
+    <div class="card">
+      <div class="label">深证成指</div>
+      <div class="val down">13794.29</div>
+      <div class="sub down">-2.13% · 成交 10554 亿</div>
+    </div>
+    <div class="card">
+      <div class="label">创业板指</div>
+      <div class="val down">3431.89</div>
+      <div class="sub down">-3.21% · 成交 5058 亿</div>
+    </div>
+  </div>
+
+  <h2 class="section">二、5日板块涨幅（TOP 及今日相对强弱）</h2>
+  <div class="chart-box"><div id="sectorChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>板块</th><th>今日涨幅</th><th>5日涨幅</th><th>领涨股</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>焦炭Ⅱ</td><td class="up">+5.39%</td><td class="up">+6.86%</td><td>美锦能源 +9.89%</td></tr>
+      <tr><td>2</td><td>种植业</td><td class="up">+2.06%</td><td class="up">+5.27%</td><td>登海种业 +10.04%</td></tr>
+      <tr><td>3</td><td>保险Ⅱ</td><td class="up">+2.58%</td><td class="up">+4.79%</td><td>中国平安 +2.94%</td></tr>
+      <tr><td>4</td><td>煤炭开采</td><td class="up">+2.17%</td><td class="up">+4.49%</td><td>上海能源 +10.02%</td></tr>
+      <tr><td>5</td><td>农商行Ⅱ</td><td class="up">+2.03%</td><td class="up">+4.01%</td><td>渝农商行 +3.38%</td></tr>
+      <tr><td>6</td><td>白酒Ⅱ</td><td class="up">+1.73%</td><td class="down">-0.18%</td><td>贵州茅台 +2.50%</td></tr>
+      <tr><td>7</td><td>黄酒（概念）</td><td class="up">+3.34%</td><td>-</td><td>会稽山 +8.31%</td></tr>
+      <tr><td>8</td><td>昨日连板（概念）</td><td class="up">+2.40%</td><td>-</td><td>键凯科技 +15.52%</td></tr>
+      <tr><td>9</td><td>有色（锑）/ 白银 / 铅锌</td><td class="up">+1.78% / +1.58% / +1.44%</td><td>-</td><td>湖南白银 +9.98%</td></tr>
+      <tr><td>10</td><td>通信设备（领跌）</td><td class="down">-5.21%</td><td>-</td><td>共进股份跌停</td></tr>
+    </tbody>
+  </table>
+  <div class="note">数据来源：neodata 板块排行（2026-08-24）。行业板块返还可得的 5 日涨幅口径；部分概念板块仅返回当日涨幅（标注“-”），图表展示行业 5 日涨幅（可得口径）。</div>
+
+  <h2 class="section">三、今日热点板块</h2>
+  <div class="sector-grid">
+    <div class="sector-card">
+      <div class="name">焦炭Ⅱ</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+5.39%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">首轮提涨落地 · 美锦能源领涨</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">煤炭开采</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+2.17%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">焦煤期货新高 · 高股息防御</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">贵金属 / 黄金</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+1.58%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">金价破 4700 美元创 3 个月新高</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">保险Ⅱ</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+2.58%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">险资增配高股息 · 平安 +2.94%</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">白酒Ⅱ</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+1.73%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">三重底博弈中秋 · 茅台重回1300</div>
+    </div>
+    <div class="sector-card">
+      <div class="name">种植业</div>
+      <div class="up" style="font-size:1.1rem;font-weight:700">+2.06%</div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">厄尔尼诺 + 粮食安全</div>
+    </div>
+  </div>
+
+  <h2 class="section">四、个股成交额 TOP（可得口径）</h2>
+  <div class="chart-box"><div id="volChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>最新价</th><th>涨跌幅</th><th>换手率</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>300308</td><td>中际旭创</td><td>870.22</td><td class="down">-7.72%</td><td>3.51%</td></tr>
+      <tr><td>2</td><td>300502</td><td>新易盛</td><td>412.00</td><td class="down">-6.79%</td><td>3.94%</td></tr>
+      <tr><td>3</td><td>603986</td><td>兆易创新</td><td>381.66</td><td class="down">-6.70%</td><td>6.71%</td></tr>
+      <tr><td>4</td><td>688256</td><td>寒武纪</td><td>969.05</td><td class="down">-6.37%</td><td>2.75%</td></tr>
+      <tr><td>5</td><td>688825</td><td>长鑫科技</td><td>56.60</td><td class="down">-2.41%</td><td>6.52%</td></tr>
+      <tr><td>6</td><td>300394</td><td>天孚通信</td><td>249.50</td><td class="down">-8.63%</td><td>5.92%</td></tr>
+      <tr><td>7</td><td>002384</td><td>东山精密</td><td>193.60</td><td class="down">-3.72%</td><td>5.61%</td></tr>
+      <tr><td>8</td><td>601899</td><td>紫金矿业</td><td>34.54</td><td class="down">-0.58%</td><td>1.64%</td></tr>
+      <tr><td>9</td><td>603259</td><td>药明康德</td><td>155.84</td><td class="down">-4.31%</td><td>2.77%</td></tr>
+      <tr><td>10</td><td>600460</td><td>士兰微</td><td>35.56</td><td class="down">-0.92%</td><td>15.65%</td></tr>
+    </tbody>
+  </table>
+  <div class="note">数据来源：westock 成交额排行（2026-08-24，返回 TOP10 口径）。成交榜几乎被光模块/半导体占据且全线收跌——高位放量兑现。公开报道口径成交额：中际旭创约 344.9 亿、新易盛约 205.7 亿、天孚通信约 163.5 亿、寒武纪约 168.9 亿、兆易创新约 168.9 亿（媒体口径，需核实原文）。</div>
+
+  <h2 class="section">五、主力净流入 TOP20</h2>
+  <div class="chart-box"><div id="inflowChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>最新价</th><th>涨跌幅</th><th>主力净流入(亿)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>002580</td><td>圣阳股份</td><td>—</td><td class="up">涨停</td><td class="up">6.35</td></tr>
+      <tr><td>2</td><td>600367</td><td>红星发展</td><td>—</td><td class="up">涨停</td><td class="up">5.49</td></tr>
+      <tr><td>3</td><td>000620</td><td>盈新发展</td><td>—</td><td class="up">涨停</td><td class="up">4.93</td></tr>
+      <tr><td>4</td><td>002975</td><td>博杰股份</td><td>—</td><td class="up">涨停</td><td class="up">4.92</td></tr>
+      <tr><td>5</td><td>300666</td><td>江丰电子</td><td>—</td><td class="up">—</td><td class="up">4.68</td></tr>
+      <tr><td>6</td><td>600028</td><td>中国石化</td><td>—</td><td class="up">—</td><td class="up">4.38</td></tr>
+      <tr><td>7</td><td>601700</td><td>风范股份</td><td>—</td><td class="up">涨停（16天9板）</td><td class="up">4.10</td></tr>
+      <tr><td>8</td><td>601869</td><td>长飞光纤</td><td>—</td><td class="up">—</td><td class="up">3.92</td></tr>
+      <tr><td>9</td><td>688110</td><td>东芯股份</td><td>—</td><td class="up">—</td><td class="up">3.20</td></tr>
+      <tr><td>10</td><td>002015</td><td>协鑫能科</td><td>—</td><td class="up">涨停（一字）</td><td class="up">3.13</td></tr>
+      <tr><td>11</td><td>000723</td><td>美锦能源</td><td>—</td><td class="up">+9.89%</td><td class="up">3.10</td></tr>
+      <tr><td>12</td><td>688432</td><td>有研硅</td><td>—</td><td class="up">—</td><td class="up">2.73</td></tr>
+      <tr><td>13</td><td>601958</td><td>金钼股份</td><td>—</td><td class="up">—</td><td class="up">2.63</td></tr>
+      <tr><td>14</td><td>688361</td><td>中科飞测</td><td>—</td><td class="up">—</td><td class="up">2.56</td></tr>
+      <tr><td>15</td><td>603993</td><td>洛阳钼业</td><td>—</td><td class="up">—</td><td class="up">2.54</td></tr>
+      <tr><td>16</td><td>002506</td><td>协鑫集成</td><td>—</td><td class="up">—</td><td class="up">2.37</td></tr>
+      <tr><td>17</td><td>688596</td><td>正帆科技</td><td>—</td><td class="up">—</td><td class="up">2.34</td></tr>
+      <tr><td>18</td><td>002837</td><td>英维克</td><td>—</td><td class="up">—</td><td class="up">2.17</td></tr>
+      <tr><td>19</td><td>001267</td><td>汇绿生态</td><td>—</td><td class="up">—</td><td class="up">2.16</td></tr>
+      <tr><td>20</td><td>000426</td><td>兴业银锡</td><td>—</td><td class="up">—</td><td class="up">1.99</td></tr>
+    </tbody>
+  </table>
+  <div class="note">数据来源：westock 主力净流入排行（2026-08-24，5208 只有交易）。主力净流入居前方向：有色/资源（中国石化、金钼股份、洛阳钼业、兴业银锡）、半导体材料设备（江丰电子、有研硅、中科飞测、东芯股份）、新能源（协鑫能科、协鑫集成、圣阳股份）。</div>
+
+  <h2 class="section">六、10日涨幅居前（沪深主板，连板近似口径）</h2>
+  <div class="chart-box"><div id="gainChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>排名</th><th>代码</th><th>名称</th><th>连续涨停(交易日)</th><th>所属方向</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>002412</td><td>汉森制药</td><td>4 连板</td><td>医药</td></tr>
+      <tr><td>2</td><td>000017</td><td>深中华A</td><td>3 连板</td><td>贵金属 / 黄金</td></tr>
+      <tr><td>3</td><td>000931</td><td>中关村</td><td>3 连板</td><td>医药 / 科技</td></tr>
+      <tr><td>4</td><td>603958</td><td>哈森股份</td><td>3 连板</td><td>消费电子</td></tr>
+      <tr><td>5</td><td>601212</td><td>白银有色</td><td>2 连板</td><td>贵金属</td></tr>
+      <tr><td>6</td><td>003040</td><td>楚天龙</td><td>2 连板</td><td>数字货币</td></tr>
+      <tr><td>7</td><td>002716</td><td>湖南白银</td><td>2 连板</td><td>贵金属</td></tr>
+      <tr><td>8</td><td>002017</td><td>东信和平</td><td>2 连板</td><td>数字货币</td></tr>
+      <tr><td>9</td><td>600785</td><td>新华百货</td><td>2 连板</td><td>消费 / 商业</td></tr>
+      <tr><td>10</td><td>603330</td><td>天洋新材</td><td>2 连板（9天6板）</td><td>光通信 / 玄学</td></tr>
+    </tbody>
+  </table>
+  <div class="note">数据来源：westock 连续涨停排行（2026-08-24）。数据源不支持按“10 日区间涨幅”排序的历史区间榜单，此处以沪深主板连续涨停天数居前者作为近 10 日强势股近似代表；贵金属（深中华A/白银有色/湖南白银）与医药（汉森制药）为近期持续性最强方向。</div>
+
+  <h2 class="section">七、模块 B · 晚间业绩公告（近 1-3 日盘后/收盘披露）</h2>
+  <table>
+    <thead><tr><th>公司</th><th>代码</th><th>业绩核心（2026 半年报）</th><th>同比</th><th>映射方向</th><th>可信度</th></tr></thead>
+    <tbody>
+      <tr><td>长飞光纤</td><td>601869</td><td>营收 98.09 亿 / 归母净利 29.25 亿</td><td class="up">+888.88%</td><td>算力光缆 / 高速通信</td><td><span class="star">★★★★★</span></td></tr>
+      <tr><td>中际旭创</td><td>300308</td><td>营收 417.78 亿 / 归母净利 136.51 亿</td><td class="up">+241.70%</td><td>光模块（800G/1.6T 放量）</td><td><span class="star">★★★★★</span></td></tr>
+      <tr><td>东山精密</td><td>002384</td><td>营收 277.98 亿 / 归母净利 29.57 亿</td><td class="up">+290.09%</td><td>光模块 / 高端 PCB</td><td><span class="star">★★★★★</span></td></tr>
+      <tr><td>紫金矿业</td><td>601899</td><td>营收 1941.78 亿 / 归母净利 391.70 亿</td><td class="up">+68.17%</td><td>有色 / 黄金</td><td><span class="star">★★★★★</span></td></tr>
+      <tr><td>佰维存储</td><td>688525</td><td>营收 155.75 亿 / 归母净利 71.66 亿</td><td class="up">扭亏（上年 -2.26 亿）</td><td>存储模组</td><td><span class="star">★★★★★</span></td></tr>
+      <tr><td>东芯股份</td><td>688110</td><td>营收 14.97 亿 / 归母净利 6.59 亿</td><td class="up">扭亏（上年 -1.11 亿）</td><td>存储芯片</td><td><span class="star">★★★★☆</span></td></tr>
+      <tr><td>德福科技</td><td>301308</td><td>归母净利 2.63 亿</td><td class="up">+580.66%</td><td>锂电铜箔 / 电子铜箔</td><td><span class="star">★★★★☆</span></td></tr>
+      <tr><td>华天科技</td><td>002185</td><td>营收 105.11 亿 / 归母净利 8.13 亿</td><td class="up">+259.15%</td><td>半导体封测</td><td><span class="star">★★★★☆</span></td></tr>
+      <tr><td>国轩高科</td><td>002074</td><td>营收 277.76 亿 / 归母净利 13.86 亿</td><td class="up">+278.05%</td><td>动力电池</td><td><span class="star">★★★★☆</span></td></tr>
+      <tr><td>永兴材料</td><td>002756</td><td>营收 50.83 亿 / 归母净利 9.59 亿</td><td class="up">+139.24%</td><td>锂电材料</td><td><span class="star">★★★★☆</span></td></tr>
+      <tr><td>通化东宝</td><td>600867</td><td>归母净利 2.96 亿</td><td class="up">+37.32%</td><td>胰岛素 / 医药</td><td><span class="star">★★★☆☆</span></td></tr>
+      <tr><td>中瓷电子</td><td>003031</td><td>归母净利 4.03 亿</td><td class="up">+41.22%</td><td>电子陶瓷 / 半导体</td><td><span class="star">★★★☆☆</span></td></tr>
+      <tr><td>白银有色</td><td>601212</td><td>H1 预告归母净利 6400 万-9500 万</td><td class="up">扭亏（上年 -2.17 亿）</td><td>贵金属 / 有色</td><td><span class="star">★★★★☆</span></td></tr>
+      <tr><td>融捷股份</td><td>002192</td><td>归母净利 10.02 亿</td><td class="up">+1076.14%</td><td>锂矿</td><td><span class="star">★★★★☆</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">来源：公司半年报/业绩预告（2026-08-21 至 08-24 披露，neodata/媒体汇总口径）。业绩高增主线集中在 AI 算力链（光模块/存储/PCB/封测）与有色资源；可信度星级反映披露源为正式财报/公告（一手）或媒体转述（需核实原文）。8 月下旬为半年报收官期，多数公司直接披露正式半年报。</div>
+
+  <h2 class="section">八、模块 B · 涨价链监控</h2>
+  <table>
+    <thead><tr><th>方向</th><th>涨价内容（近月）</th><th>可信度</th><th>相关标的</th></tr></thead>
+    <tbody>
+      <tr><td>PCB / 覆铜板（CCL）</td><td>南亚塑胶 9/1 起 CCL 及半固化片调涨 20-25%（年内累计涨超一倍）；建滔积层板年内六轮提价、FR-4 累涨超 50%；普通覆铜板 6-8 月累涨超 45%，AI 高速板（M6/M7/M8）供不应求</td><td><span class="star">★★★★★</span></td><td>生益科技、南亚新材、建滔积层板</td></tr>
+      <tr><td>铜箔</td><td>HVLP4 加工费年内涨超 130%（约 3.5 万/吨）；英伟达 Rubin 所需 HVLP4 月需求 2500-3000 吨、全球有效产能不足半数；2026 年 AI 服务器 HVLP 铜箔需求约 2.4 万吨（+260%）</td><td><span class="star">★★★★★</span></td><td>嘉元科技、铜冠铜箔、中一科技</td></tr>
+      <tr><td>电子特气</td><td>六氟化钨 6N 级飙至约 200 万/吨（近乎翻倍）；日本关东电化与中央硝子 7/1 永久停产、退出 2200 吨/年高端产能（全球高端供给减少约 1/4）；中船特气 H1 六氟化钨营收近 3 倍</td><td><span class="star">★★★★★</span></td><td>中船特气、华特气体、金宏气体</td></tr>
+      <tr><td>MLCC 被动元件</td><td>三星电机 8/1 起全品类统一涨 30%（无规格豁免）；太阳诱电 9/1 起再度调涨（钛酸钡/镍粉/稀土成本）；村田 3 月底 AI/车规 +15-35%；国巨 7/1 全系约 +50%；高端交期 8 周拉长至 20 周以上</td><td><span class="star">★★★★★</span></td><td>三环集团、风华高科、洁美科技</td></tr>
+      <tr><td>半导体硅片</td><td>三年多来首次全尺寸（6/8/12 英寸）涨价、起步 10%；信越/SUMCO 12 英寸常规 +5-8%、AI/HPC 高端 +18-22%；立昂微 7/1 起 +10-15%；中芯国际称手机/面板驱动芯片或因产能紧张涨价</td><td><span class="star">★★★★☆</span></td><td>立昂微、沪硅产业、有研硅</td></tr>
+      <tr><td>玻纤 / 电子布</td><td>8 月 1080/2116/7628 三大系列均价环比 +17-18%；7628 从约 3.8 元/米涨至约 10 元/米（年内 +118-165%）；G75 电子纱涨至约 19700-20000 元/吨（较 5 月底 +53%）</td><td><span class="star">★★★★★</span></td><td>中国巨石、宏和科技、国际复材</td></tr>
+      <tr><td>功率半导体（延伸）</td><td>华润微 7/1 起全品类 +15% 起；卓胜微 9/1 起 RF 全系调价；ST/英飞凌车规 IGBT/SiC 交期 35-50 周、涨价 8-22%</td><td><span class="star">★★★★☆</span></td><td>华润微、卓胜微、士兰微</td></tr>
+    </tbody>
+  </table>
+  <div class="note">来源：neodata/产业与财经媒体汇总（2026-08 下旬）。本轮涨价共性逻辑：AI 需求指数级增长 + 上游产能受设备/认证/技术刚性约束。风险提示：2027 年底起电子布等环节新增产能集中投放或缓解供需；MLCC/电子布低端品类或先内卷。可信度星级 = 涨价函/现货价等硬证据 + 披露源级别综合评估。</div>
+
+  <div class="footer">本报告仅供参考，不构成投资建议 · 生成时间：2026-08-24 21:00 · 数据来源：westock / neodata（2026-08-24 收盘口径）</div>
+</div>
+
+<script>
+const riseColor = '#dc2626';
+const fallColor = '#16a34a';
+function pickColor(val) { return !val ? '#9ca3af' : (val > 0 ? riseColor : fallColor); }
+
+const sectorData = [
+  { name: '焦炭Ⅱ', v: 6.86 },
+  { name: '种植业', v: 5.27 },
+  { name: '保险Ⅱ', v: 4.79 },
+  { name: '煤炭开采', v: 4.49 },
+  { name: '农商行Ⅱ', v: 4.01 },
+  { name: '白酒Ⅱ', v: -0.18 }
+];
+echarts.init(document.getElementById('sectorChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 100, right: 24, top: 16, bottom: 24 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: sectorData.map(function (e) { return e.name; }) },
+  series: [{
+    type: 'bar',
+    data: sectorData.map(function (e) { return { value: e.v, itemStyle: { color: pickColor(e.v) } }; }),
+    label: { show: true, position: 'right', formatter: function(p) { return p.value + '%'; } }
+  }]
+});
+
+const volData = [
+  { name: '中际旭创', v: 344.9 }, { name: '新易盛', v: 205.7 }, { name: '寒武纪', v: 168.9 },
+  { name: '兆易创新', v: 168.9 }, { name: '天孚通信', v: 163.5 }
+];
+if (volData.length) {
+  echarts.init(document.getElementById('volChart')).setOption({
+    tooltip: { trigger: 'axis' },
+    xAxis: { type: 'category', data: volData.map(function (e) { return e.name; }), axisLabel: { rotate: 40 } },
+    yAxis: { type: 'value', axisLabel: { formatter: '{value}亿' } },
+    series: [{ type: 'bar', data: volData.map(function (e) { return e.v; }), itemStyle: { color: '#c2410c' }, label: { show: true, position: 'top' } }]
+  });
+}
+
+const inflowData = [
+  { name: '圣阳股份', v: 6.35 }, { name: '红星发展', v: 5.49 }, { name: '盈新发展', v: 4.93 },
+  { name: '博杰股份', v: 4.92 }, { name: '江丰电子', v: 4.68 }, { name: '中国石化', v: 4.38 },
+  { name: '风范股份', v: 4.10 }, { name: '长飞光纤', v: 3.92 }, { name: '东芯股份', v: 3.20 },
+  { name: '协鑫能科', v: 3.13 }, { name: '美锦能源', v: 3.10 }, { name: '有研硅', v: 2.73 },
+  { name: '金钼股份', v: 2.63 }, { name: '中科飞测', v: 2.56 }, { name: '洛阳钼业', v: 2.54 },
+  { name: '协鑫集成', v: 2.37 }, { name: '正帆科技', v: 2.34 }, { name: '英维克', v: 2.17 },
+  { name: '汇绿生态', v: 2.16 }, { name: '兴业银锡', v: 1.99 }
+];
+echarts.init(document.getElementById('inflowChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 60, right: 24, top: 16, bottom: 60 },
+  xAxis: { type: 'category', data: inflowData.map(function (e) { return e.name; }), axisLabel: { rotate: 45 } },
+  yAxis: { type: 'value', axisLabel: { formatter: '{value}亿' } },
+  series: [{ type: 'bar', data: inflowData.map(function (e) { return e.v; }), itemStyle: { color: '#2563eb' }, label: { show: true, position: 'top', fontSize: 9, formatter: function(p) { return p.value; } } }]
+});
+
+const gainData = [
+  { name: '汉森制药', v: 4 }, { name: '深中华A', v: 3 }, { name: '中关村', v: 3 }, { name: '哈森股份', v: 3 },
+  { name: '白银有色', v: 2 }, { name: '楚天龙', v: 2 }, { name: '湖南白银', v: 2 }, { name: '东信和平', v: 2 },
+  { name: '新华百货', v: 2 }, { name: '天洋新材', v: 2 }
+];
+echarts.init(document.getElementById('gainChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 60, right: 24, top: 16, bottom: 50 },
+  xAxis: { type: 'category', data: gainData.map(function (e) { return e.name; }), axisLabel: { rotate: 40 } },
+  yAxis: { type: 'value', name: '连板数', minInterval: 1 },
+  series: [{
+    type: 'bar',
+    data: gainData.map(function (e) { return { value: e.v, itemStyle: { color: pickColor(1) } }; }),
+    label: { show: true, position: 'top' }
+  }]
+});
+</script>
+</body>
+</html>
