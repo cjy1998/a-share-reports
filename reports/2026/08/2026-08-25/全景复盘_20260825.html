@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-25 A股全景复盘（八大板块）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#1e40af; --red:#dc2626; --green:#16a34a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:24px 16px; }
+  .container { max-width:1100px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#1e3a5f 0%,#1e40af 100%); color:#fff; border-radius:12px; padding:24px; margin-bottom:16px; }
+  .header h1 { font-size:1.35rem; font-weight:700; }
+  .header .meta { opacity:.88; font-size:.85rem; margin-top:6px; }
+  .tldr { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .tldr h2 { font-size:.95rem; color:var(--accent); margin-bottom:8px; }
+  .tldr ul { padding-left:1.1em; font-size:.9rem; }
+  .tldr li { margin:4px 0; }
+  h2.section { font-size:1.05rem; font-weight:600; margin:28px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); color:var(--accent); }
+  .grid { display:grid; gap:12px; margin-bottom:16px; }
+  .grid-3 { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .card .label { font-size:.8rem; color:var(--muted); }
+  .card .val { font-size:1.45rem; font-weight:700; margin-top:4px; }
+  .card .sub { font-size:.82rem; color:var(--muted); margin-top:4px; }
+  .up { color:var(--red); } .down { color:var(--green); }
+  table { width:100%; border-collapse:collapse; font-size:.875rem; background:var(--card); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin-bottom:16px; }
+  th { background:#f9fafb; color:var(--muted); font-weight:500; padding:10px; text-align:left; border-bottom:1px solid var(--border); }
+  td { padding:10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; font-size:.85rem; color:#1e3a5f; margin-bottom:16px; }
+  .footer { margin-top:28px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); font-size:.75rem; text-align:center; }
+  .chart-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px; }
+  .chart-box .chart { width:100%; height:340px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股全景复盘 · 八大板块</h1>
+    <div class="meta">2026-08-25（周二）· 数据截至当日收盘 · 上涨 4234 / 下跌 1246 · 两市成交 1.83 万亿（缩量 1756 亿）</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话定性</h2>
+    <ul>
+      <li><b>地量普涨、指数分化：</b>沪指 +0.19% 收复 30 日均线（3889.44），但成交 1.83 万亿再创 4 个月地量（年内第 10 次不足 2 万亿）；创业板 -1.00% 受科技权重拖累，中小微盘强（北证50 +0.91%、中证1000 +0.48%、国证2000 +0.99%），黄线远强于白线。</li>
+      <li><b>情绪冰点后弱修复：</b>涨停 70 / 跌停 4、连板 9 只高度升至 5 板（汉森制药）、封板率约 75%，上涨占比 76%、中位数 +1.47%；但昨日涨停今日仅 45.10% 上涨，恐贪指数 32.6（前日 27.3），量能不足制约反弹成色。</li>
+      <li><b>主线：医药 + 农业双线突围，大消费新催化：</b>促消费「十五五」规划 + 消费贷款贴息扩容点燃零售/小家电/旅游；创新药/CRO（凯莱英涨停）、粮食/种业（金健米业 7 天 5 板）走强；昨日领涨的贵金属/资源股今日领跌（贵金属 -3.83%），高低切换、快速轮动。</li>
+      <li><b>关键变量：</b>8/26 英伟达财报（北京时间周四凌晨）与美债收益率回落（10Y 4.696%/-3.6bp、30Y 5.225%/-4.6bp）决定科技权重能否放量修复；「放量修复」出现前按震荡筑底对待，等信号而非提前押注。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、六大指数收盘</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">上证指数</div><div class="val up">3889.44</div><div class="sub up">+0.19% · 成交 8588.74 亿 · 滚动PE 17.7</div></div>
+    <div class="card"><div class="label">中证500</div><div class="val down">7710.94</div><div class="sub down">-0.08% · 成交 3262.74 亿</div></div>
+    <div class="card"><div class="label">科创50</div><div class="val up">1604.59</div><div class="sub up">+0.14% · 成交 752.93 亿</div></div>
+    <div class="card"><div class="label">创业板指</div><div class="val down">3397.52</div><div class="sub down">-1.00% · 成交 4639.77 亿</div></div>
+    <div class="card"><div class="label">中证红利</div><div class="val down">5619.16</div><div class="sub down">-0.61% · 成交 582.77 亿</div></div>
+    <div class="card"><div class="label">中证1000</div><div class="val up">7527.50</div><div class="sub up">+0.48% · 成交 4017.94 亿</div></div>
+  </div>
+  <div class="card" style="font-size:.88rem;">
+    <b>其他重要指数：</b>上证50 2875.51（+0.16%）、沪深300 4552.03（-0.24%）、北证50 1063.20（<span class="up">+0.91%</span>，成交 126.52 亿）、国证2000 9834.22（<span class="up">+0.99%</span>）。
+    <div class="note" style="margin-top:8px;"><b>解读：</b>指数形态呈「权重弱、小微盘强」的八二分化——创业板 5 连阴后今日仍跌 1%，科技权重大票（中际旭创、新易盛、宁德时代等跌近 3%）依赖成交放量才能修复；而北证50/中证1000/国证2000 集体收红，资金向低估值、超跌中小盘扩散，属缩量市中的结构行情而非趋势反转。</div>
+  </div>
+
+  <h2 class="section">二、市场特征</h2>
+  <table>
+    <thead><tr><th>维度</th><th>数据</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>量能</td><td>两市成交 1.83 万亿（1,831,844,459,909 元），较上一交易日缩量 1756 亿；沪 8588.74 亿 / 深 9729.70 亿</td><td class="down">年内第 10 次不足 2 万亿、创 4 个月地量；「地量之下难以走出大阳线」，场内资金只能快速倒腾，缺乏向上合力</td></tr>
+      <tr><td>风格</td><td>小盘/微盘强：微盘股指数放量大涨近 3% 突破半年线；北证50 +0.91%、中证1000 +0.48%；权重弱：创业板 -1.00%、沪深300 -0.24%</td><td>「风格再平衡」进入新阶段——科技超跌反弹与非科技补涨基本同步完成，此后资金更看基本面与容量，不再单纯高估 vs 低估</td></tr>
+      <tr><td>赚钱效应</td><td>上涨 4234 家（占 76%）、下跌 1246 家、平盘 70 家；涨停 70 / 跌停 4；涨幅>7% 有 91 家；中位数 +1.47%</td><td class="up">亏钱效应显著收窄（昨日跌停 11 → 今日 4），普涨修复明显；但涨幅集中在 0-2%（2050 家），赚钱质量一般</td></tr>
+      <tr><td>情绪温度</td><td>昨日涨停 51 只今日 45.10% 上涨；连板 9 只晋级率约 40%；融资余额 26208.16 亿 4 日连降</td><td>短线情绪「冰点后弱修复」：接力容错率回升但未回热，杠杆资金仍在降温，追高需谨慎</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">三、标的动态</h2>
+  <table>
+    <thead><tr><th>层级</th><th>标的</th><th>当日表现</th><th>走势逻辑 / 短期预判</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">核心龙头<br>（主线辨识度最高）</td><td>汉森制药（002907）</td><td class="up">5 连板（业绩增长+基药目录+独家品种+创新药+中药）</td><td>创新药/CRO 主线最高标，放量晋级将连板高度推至 5 板；5 进 6 能否扛住分歧决定医药主线高度</td></tr>
+      <tr><td>金健米业（600127）</td><td class="up">涨停 · 7 天 5 板，主力净流入 3.56 亿</td><td>粮食概念旗手：粮储局收购超 9000 万吨 + 厄尔尼诺最强预警 + 摩根大通「粮食安全=国家安全」报告共振；反包板带动板块大面积回流，高位注意分歧</td></tr>
+      <tr><td rowspan="3">容量中军<br>（大资金主战场）</td><td>兆易创新（603986）</td><td class="up">+4.59%，主力净流入 13.23 亿，龙虎榜净买入 22.58 亿（机构 17.99 亿+沪股通 31.24 亿三日榜）</td><td>存储/芯片回补核心：业绩确定性高（存储周期+AI 端侧），资金认可度最高，是科技止跌的容量风向标</td></tr>
+      <tr><td>亨通光电（600487）</td><td class="up">涨近 7%，主力净流入 18.36 亿，北向龙虎榜净买入 7.54 亿居首</td><td>光纤/光通信反弹主力：北向+游资抢筹明显，成交 162.73 亿居前列；光模块弱势中光通信环节率先修复</td></tr>
+      <tr><td>英维克（002837）</td><td class="up">涨停（盘中炸板后回封），主力净流入 16.30 亿</td><td>液冷龙头：中报 Q2 归母净利环比 +1934% 驱动，封单 3.26 亿；700 亿市值大票涨停需量能支撑，谨防缩量冲高回落</td></tr>
+      <tr><td rowspan="2">20cm 弹性</td><td>石头科技（688169）</td><td class="up">+20% 涨停（135.00 元）</td><td>中报营收 100.84 亿（+27.60%）、归母净利 9.86 亿（+45.60%）+ 促消费政策催化，点燃小家电/扫地机器人情绪</td></tr>
+      <tr><td>罗博特科（300757）</td><td class="up">+20% 涨停，机构净买入 1.40 亿</td><td>光伏设备/机器人方向 20cm 弹性标的，机构+游资合力；高位 20cm 波动大，纪律第一</td></tr>
+      <tr><td>低位补涨</td><td>上海九百（600838）、华天酒店（000428）、凯撒旅业（000796）</td><td class="up">涨停</td><td>大消费「吃喝玩乐购」扩散：零售/旅游/酒店低位补涨，政策贴息扩容（3000→5000 元）直接受益，逻辑顺但需看龙头持续性</td></tr>
+      <tr><td>风险回避<br>（高位分歧）</td><td>中际旭创（300308）、新易盛（300502）、宁德时代（300750）</td><td class="down">均跌近 3%</td><td>创业板权重三杰：成交居前但资金净流出（中际旭创净流出 25 亿级），科技权重大票在缩量下压力重重，未放量前勿抢反弹；贵金属高位股（西部黄金 -7.92%、招金黄金 -7.74%）获利兑现剧烈</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">四、核心驱动</h2>
+  <div class="card">
+    <p style="font-size:.9rem; margin-bottom:10px;"><b>驱动一 · 促消费政策组合拳（当日最核心主线）</b></p>
+    <table>
+      <thead><tr><th>层次</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>事实</td><td>《扩大消费「十五五」规划》出台，锚定 2030 年社零 60 万亿元目标，部署 28 项任务；商务部等 9 部门印发《关于进一步激发下沉市场活力活跃县域消费的意见》（18 条）；财政部/央行/金融监管总局将信用卡专项分期、消费分期、预借现金分期纳入个人消费贷款财政贴息（年化 1%）；工行、农行等自 8/1 起贴息上限 3000 元→5000 元/年。</td></tr>
+        <tr><td>解读</td><td>促消费与惠民生深度绑定：财政贴息直接降低居民消费信贷成本，县域消费打开下沉增量；政策从「修复性增长」转向「内生性扩容」，消费板块获得中期逻辑重估。</td></tr>
+        <tr><td>映射</td><td>零售/免税（新华百货 3 连板、上海九百涨停）、旅游酒店（华天酒店、凯撒旅业涨停）、美容护理（申万一级 +3.66% 居首）、小家电（石头科技 20cm）、影视院线、餐饮食品。</td></tr>
+        <tr><td>操作</td><td>政策催化 + 低位补涨方向，关注龙头（新华百货/石头科技）能否持续；条件：板块放量 + 龙头不破 5 日线 → 参与低位补涨；止损：龙头炸板或板块涨速衰竭即退。</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.9rem; margin:14px 0 10px;"><b>驱动二 · 农业（收储 + 极端天气）与医药（监管层牵动）双线共振</b></p>
+    <table>
+      <thead><tr><th>层次</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>事实</td><td>农业：国家粮食和物资储备局披露全国累计收购小麦超 9000 万吨、早籼稻集中上市，8 月以来在赣湘豫启动最低收购价预案；英国气象局预警今年厄尔尼诺或为有记录以来最强；摩根大通发布「粮食安全=国家安全」报告，全球玉米库存边际收紧。医药：国家药监局局务（扩大）会议提出深化重点领域改革、兼顾医药产业创新赋能与质量安全监管；Moderna mRNA 肿瘤疫苗 III 期成功后，中泰证券称中国创新药正形成「国内商业化+海外 BD」双路径。</td></tr>
+        <tr><td>解读</td><td>农业具备「政策保底（收储）+ 供给扰动（厄尔尼诺）+ 主题催化（粮食安全）」三重支撑，是当前少有的确定性中线逻辑；医药受创新药出海与国产替代估值修复驱动，CRO 需求回暖信号明确（益诺思、美迪西中报扭亏）。</td></tr>
+        <tr><td>映射</td><td>农业：种业/粮食（金健米业 7 天 5 板、登海种业 6 天 3 板、万向德农涨停）、转基因、乳业；医药：创新药/CRO（凯莱英、华森制药、汉森制药涨停）、血液制品（卫光生物涨停）、中药。</td></tr>
+        <tr><td>操作</td><td>农业与医药为当日最强双线，但均属「连续拉升后的高位」，追高风险大；关注分歧后承接，条件：龙头分歧转一致 → 跟进；止损：龙头跌停或板块指数跌破 5 日线。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section">五、领涨 / 领跌板块</h2>
+  <div class="chart-box"><div id="sectorChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>榜</th><th>板块（涨幅口径）</th><th>领涨 / 领跌个股</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="5" class="up"><b>领涨 TOP</b></td><td>小家电 +8.02%</td><td class="up">石头科技 +20%（688169）</td></tr>
+      <tr><td>化妆品 +5.23%</td><td class="up">青岛金王 +10.06%（002094）</td></tr>
+      <tr><td>房地产服务 +4.37%</td><td class="up">我爱我家 +10.14%（000560）</td></tr>
+      <tr><td>医疗服务 +3.40% / 装修装饰 +3.64%</td><td class="up">凯莱英 +10%（002821）· 东易日盛 +10.06%（002713）</td></tr>
+      <tr><td>概念：富勒烯 +5.31%、华为机器人 +4.64%、转基因 +3.81%、粮食概念 +3.60%、CRO +3.44%</td><td class="up">亿利达、拓斯达、万向德农、金健米业、凯莱英</td></tr>
+      <tr><td rowspan="5" class="down"><b>领跌 TOP</b></td><td>能源金属 -4.39%</td><td class="down">盛新锂能、永兴材料、融捷股份跌超 6%</td></tr>
+      <tr><td>贵金属 -3.83%（黄金概念 -1.59%）</td><td class="down">西部黄金 -7.92%、招金黄金 -7.74%</td></tr>
+      <tr><td>小金属 -2.54%</td><td class="down">株冶集团 -6.22%、兴业银锡 -6.60%</td></tr>
+      <tr><td>电池 -2.40%、工业金属 -2.25%、稀土 -1.93%</td><td class="down">锂电全线下行（电解液、固态电池等）</td></tr>
+      <tr><td>申万一级：有色金属 -2.48%、电力设备 -1.07%、石油石化 -0.61%</td><td class="down">资源/成长权重拖累指数</td></tr>
+    </tbody>
+  </table>
+  <div class="note">资金面印证高低切换：净流出居前为有色金属（-57.29 亿）、电力设备（-33.99 亿）、电池（-26.16 亿）、工业金属（-24.16 亿）、半导体（-19.52 亿）；净流入居前为华为概念 +104.6 亿、新能源汽车 +96.56 亿、机器人 +85.50 亿、数据中心(AIDC) +77.89 亿。昨日领涨的贵金属/能源金属今日领跌、昨日领跌的粮食/CRO 今日领涨——「电风扇」行情特征明显。</div>
+
+  <h2 class="section">六、偏差复核（上一日 8/24 推演 vs 今日实际）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>8/24 推演</th><th>8/25 实际</th><th>偏差评估</th></tr></thead>
+    <tbody>
+      <tr><td>上证指数</td><td>弱势震荡 3840–3930；守 3880（MA20）则围绕 3900 拉锯</td><td>3889.44（+0.19%），低开高走收复 30 日均线，收于区间中部</td><td class="up">方向命中、区间命中：缩量弱反弹符合「弱势震荡」定性，3880 支撑有效，未破位 3850</td></tr>
+      <tr><td>创业板指</td><td>超跌反抽/震荡 3360–3520；「易中天」止跌决定情绪</td><td>3397.52（-1.00%），盘中一度击穿年线后收回</td><td>区间命中、方向中性：光模块权重仍弱（创业板权重跌近 3%），未出现推演中的反抽，但年线支撑二次验证</td></tr>
+      <tr><td>国证2000/小盘</td><td>弱势震荡 9550–9850；连板高度与晋级率偏低</td><td>9834.22（+0.99%），收区间上沿，微盘股指数大涨近 3% 突破半年线</td><td>区间命中但方向偏乐观：预期「弱势」，实际中小盘显著强于预期（修复力度超推演），连板高度升至 5 板、晋级率 40% 亦好于预期</td></tr>
+    </tbody>
+  </table>
+  <div class="note">偏差复盘：① 三大指数区间全部命中，上证方向判断正确；② 未预判到中小微盘修复力度——「风格再平衡」已完成切换，资金从防御资源流向消费/成长，微盘股突破半年线意味着短线投机情绪再上台阶；③ 贵金属从昨日领涨到今日领跌（-3.83%）的剧烈反转也超预期（获利回吐速度过快）；④ 成交 1.83 万亿 <1.9 万亿，「量能不足」判断完全兑现，科技权重大票修复受制于此。</div>
+
+  <h2 class="section">七、下一日推演（8/26 周三）</h2>
+  <table>
+    <thead><tr><th>指数</th><th>方向</th><th>预计区间</th><th>推演逻辑</th></tr></thead>
+    <tbody>
+      <tr><td>上证指数</td><td>弱势震荡</td><td>3860 – 3930</td><td>上方 5 日线（3895）/20 日线（3898）双重压制，下方 3880/3850 支撑；唯有放量收复 3915 才有修复空间，否则继续地量拉锯。关注英伟达财报（北京时间周四凌晨）对科技情绪的传导</td></tr>
+      <tr><td>创业板指</td><td>震荡 / 择向</td><td>3350 – 3480</td><td>年线（约 3400 一线）与 8/3 调整低点构成双重防线；「易中天」+宁德时代若在英伟达财报前后止跌放量，则反抽可期；若中报业绩雷扩散则再探下沿</td></tr>
+      <tr><td>国证2000 / 小盘</td><td>延续强势 / 高位分歧</td><td>9700 – 10050</td><td>微盘股突破半年线后情绪延续，但连续快速拉升后需防高位分歧；关注连板高度（汉森 5 进 6）与昨日涨停溢价</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:.88rem;">
+    <b>关键事件考量：</b>① 8/26 英伟达 2027 财年 Q2 财报（北京时间周四凌晨，营收指引 910 亿美元±2%，花旗预期 930 亿/瑞银 940–950 亿）——AI 资本开支与算力需求验证，牵动全球科技链；② 美债 10Y 4.696%/30Y 5.225% 回落 + 财政部拟动用近万亿 TGA 扩大长债回购，外部估值压力边际缓和；③ 8/27-29 杰克逊霍尔央行年会（美联储主席沃什首秀）；④ A 股中报 8 月底收官期，业绩雷与超预期并存；⑤ 大消费政策催化（贴息扩容）持续性、医药/农业双主线分歧承接；⑥ 两市成交能否守住 1.9 万亿为「放量修复」第一步。
+  </div>
+
+  <h2 class="section">八、宏观快照</h2>
+  <table>
+    <thead><tr><th>指标</th><th>数值（2026-08-25）</th><th>对 A 股传导</th></tr></thead>
+    <tbody>
+      <tr><td>人民币汇率</td><td>中间价 6.7852（-11bp）；在岸 16:30 收 6.7238、离岸约 6.722，即期 6.7195</td><td class="up">人民币维持偏强、双向波动，对核心资产与外资配置形成支撑，缓释外部压力</td></tr>
+      <tr><td>10Y 国债收益率</td><td>活跃券 260010 收 1.6785%（-0.95bp），30Y 下破 2.16%；国债期货主力收涨</td><td class="up">国内无风险利率低位、债牛延续，权益估值分母端友好，利好高股息与成长估值修复</td></tr>
+      <tr><td>北向资金</td><td>全市场口径延续净卖出（早盘沪股通约 -29 亿、深股通约 -7 亿）；全天成交 2674.21 亿占两市 14.6%；龙虎榜口径北向参与 27 只净买入 9.09 亿（亨通光电 +7.54 亿居首）</td><td>外资整体偏谨慎，但结构性回流光通信（亨通）、存储（兆易创新沪股通三日榜 +31.24 亿）；南向净卖出 66.05 亿港元</td></tr>
+      <tr><td>Shibor / 资金面</td><td>隔夜 1.4350%（+1.6BP）、7 天 1.4535%（+2.15BP）、14 天 1.4420%；央行当日 3860 亿逆回购 +5000 亿 MLF，单日净投放 2860 亿</td><td>短端利率小幅上行但央行净投放呵护，资金面均衡偏松，跨月无忧</td></tr>
+      <tr><td>原油</td><td>WTI 8/24 收 85.01 美元（-2.35%）、8/25 亚洲时段一度 82.22；布伦特 90.37（-2.48%）</td><td class="down">连续上涨后获利了结 + 美国商业库存连增三周，油价高位回落缓和输入性通胀，利好中下游毛利</td></tr>
+      <tr><td>黄金</td><td>COMEX 4710 美元（+0.63%）、伦敦现货 4651–4696 美元；上海金 AU9999 1002 元/克（+0.20%）</td><td>金价高位但 A 股贵金属板块获利回吐（板块 -3.83%），「金价强、股票弱」背离显示筹码兑现压力</td></tr>
+      <tr><td>外部流动性</td><td>美债 10Y 4.696%（-3.58bp）、30Y 5.225%（-4.64bp）；财政部拟动用近万亿 TGA 扩大长债回购（美银称「准 QE」）</td><td class="up">美长端收益率回落是科技股估值的重要边际缓和信号；8/26 美 7 月 PCE + 8/27-29 杰克逊霍尔（沃什首秀）为下一变量</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">次日关注 / 风险提示</h2>
+  <div class="card">
+    <p style="font-size:.88rem;">
+      <b>开盘重点：</b><br>
+      ① 英伟达财报（周四凌晨 5 点后）竞价反馈——光模块/算力链是放量修复还是继续弱势；<br>
+      ② 汉森制药 5 进 6、金健米业 7 天 5 板后高位承接——医药/农业双主线分歧方向；<br>
+      ③ 大消费（新华百货/石头科技）政策线持续性——龙头不破位则低位补涨延续；<br>
+      ④ 上证 3880–3898（MA20）得失与成交能否回到 1.9 万亿上方；<br>
+      ⑤ 中报收官期业绩雷（高预期科技股）与超预期个股分化。<br><br>
+      <b>风险提示：</b>地量普涨是「情绪先于指数企稳」，但缺乏增量资金，指数层面仍按震荡筑底对待；科技权重大票未放量前勿抢反弹；高位连板（医药/农业）分歧加剧，中位股接力风险最大；贵金属/资源股亏钱效应扩散中，追跌杀涨是行情大忌。以上分析基于公开数据，不构成投资建议。市场有风险，投资需谨慎。
+    </p>
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议 · 生成时间：2026-08-25 21:00（北京时间）</div>
+</div>
+
+<script>
+const riseColor = '#dc2626';
+const fallColor = '#16a34a';
+function pickColor(val) { return !val ? '#9ca3af' : (val > 0 ? riseColor : fallColor); }
+
+var sectorData = [
+  { name: '小家电', v: 8.02 }, { name: '化妆品', v: 5.23 }, { name: '房地产服务', v: 4.37 },
+  { name: '装修装饰', v: 3.64 }, { name: '医疗服务', v: 3.40 }, { name: '地面兵装', v: 3.61 },
+  { name: '酒店餐饮', v: 3.35 }, { name: '一般零售', v: 3.15 }, { name: '医药商业', v: 3.00 },
+  { name: '贵金属', v: -3.83 }, { name: '能源金属', v: -4.39 }, { name: '电池', v: -2.40 },
+  { name: '小金属', v: -2.54 }, { name: '工业金属', v: -2.25 }, { name: '稀土', v: -1.93 }
+];
+echarts.init(document.getElementById('sectorChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 110, right: 30, top: 16, bottom: 24 },
+  xAxis: { type: 'value', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'category', data: sectorData.map(function (d) { return d.name; }) },
+  series: [{
+    type: 'bar',
+    data: sectorData.map(function (d) { return { value: d.v, itemStyle: { color: pickColor(d.v) } }; })
+  }]
+});
+</script>
+</body>
+</html>

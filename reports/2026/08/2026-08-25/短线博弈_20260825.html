@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-25 A股短线博弈复盘</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root { --bg:#f5f7fb; --card:#ffffff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --accent:#1e40af; --red:#dc2626; --green:#16a34a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:24px 16px; }
+  .container { max-width:1100px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#1e3a5f 0%,#1e40af 100%); color:#fff; border-radius:12px; padding:24px; margin-bottom:16px; }
+  .header h1 { font-size:1.35rem; font-weight:700; }
+  .header .meta { opacity:.88; font-size:.85rem; margin-top:6px; }
+  .tldr { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .tldr h2 { font-size:.95rem; color:var(--accent); margin-bottom:8px; }
+  .tldr ul { padding-left:1.1em; font-size:.9rem; }
+  .tldr li { margin:4px 0; }
+  h2.section { font-size:1.05rem; font-weight:600; margin:28px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); color:var(--accent); }
+  .grid { display:grid; gap:12px; margin-bottom:16px; }
+  .grid-3 { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .card .label { font-size:.8rem; color:var(--muted); }
+  .card .val { font-size:1.4rem; font-weight:700; margin-top:4px; }
+  .card .sub { font-size:.82rem; color:var(--muted); margin-top:4px; }
+  .up { color:var(--red); } .down { color:var(--green); }
+  table { width:100%; border-collapse:collapse; font-size:.875rem; background:var(--card); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin-bottom:16px; }
+  th { background:#f9fafb; color:var(--muted); font-weight:500; padding:10px; text-align:left; border-bottom:1px solid var(--border); }
+  td { padding:10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .tag { display:inline-block; font-size:.72rem; font-weight:600; padding:1px 8px; border-radius:10px; }
+  .tag-s { background:#dcfce7; color:#15803d; } .tag-a { background:#dbeafe; color:#1d4ed8; }
+  .tag-b { background:#fef3c7; color:#b45309; } .tag-c { background:#fee2e2; color:#b91c1c; }
+  .note { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; font-size:.85rem; color:#1e3a5f; margin-bottom:16px; }
+  .footer { margin-top:28px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); font-size:.75rem; text-align:center; }
+  .chart-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px; }
+  .chart-box .chart { width:100%; height:300px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>A股短线博弈复盘 · 六步博弈</h1>
+    <div class="meta">2026-08-25（周二）· 涨停 70 / 跌停 4 · 连板 9 只 · 最高 5 板 · 封板率约 75% · 成交 1.83 万亿（地量）</div>
+  </div>
+
+  <div class="tldr">
+    <h2>今日一句话</h2>
+    <ul>
+      <li><b>周期定位：</b>冰点后弱修复第 1 日（恐贪 32.6 前日 27.3、晋级率 40%）——情绪回暖但非主升，属于「低吸容错回升、追高仍需谨慎」的轮动市。</li>
+      <li><b>两端结构：</b>绝对高位=医药（汉森制药 5 板）与农业（金健米业 7 天 5 板）双龙；绝对低位=大消费首板潮（零售/小家电/旅游）+ 通用设备/装修装饰首板；中位股（3 进 4 中关村 -6.79%）优先规避。</li>
+      <li><b>资金人气：</b>兆易创新（龙虎榜净买 22.58 亿+主力 13.23 亿）、亨通光电（主力 18.36 亿）是科技侧人气与容量核心；英维克（液冷）涨停封单 3.26 亿为题材侧风向标。</li>
+      <li><b>纪律：</b>地量环境下热点电风扇式轮动，赢面最稳的是「前排确认」而非「后排杂毛」；空仓检验不通过——今日无理想的舒服买点，宁可等待也不勉强出手。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、大盘概览</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">上证指数</div><div class="val up">3889.44</div><div class="sub up">+0.19% · 缩量 1756 亿</div></div>
+    <div class="card"><div class="label">创业板指</div><div class="val down">3397.52</div><div class="sub down">-1.00% · 五连阴边缘</div></div>
+    <div class="card"><div class="label">两市成交</div><div class="val">1.83万亿</div><div class="sub down">年内第 10 次不足 2 万亿 · 4 个月地量</div></div>
+    <div class="card"><div class="label">涨跌家数</div><div class="val up">4234 / 1246</div><div class="sub up">上涨占比 76% · 中位数 +1.47%</div></div>
+    <div class="card"><div class="label">涨停 / 跌停</div><div class="val up">70 / 4</div><div class="sub up">昨日 48/11 → 今日 70/4</div></div>
+    <div class="card"><div class="label">恐贪指数</div><div class="val">32.6</div><div class="sub">前日 27.3 · 冰点后弱修复</div></div>
+  </div>
+
+  <h2 class="section">二、周期定位（定周期）</h2>
+  <div class="card">
+    <p style="font-size:.9rem; margin-bottom:8px;"><b>周期阶段：低位震荡 → 修复初期（冰点后弱修复）</b></p>
+    <table>
+      <thead><tr><th>周期指标</th><th>今日</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td>涨停家数趋势</td><td>70 家（昨日 48-51）</td><td class="up">涨停显著放大，赚钱效应回暖</td></tr>
+        <tr><td>连板高度</td><td>5 板（汉森制药），昨日 4 板</td><td class="up">高度抬升 1 板，梯队完整（9 只）</td></tr>
+        <tr><td>昨日涨停今日溢价</td><td>45.10% 上涨</td><td>溢价一般，未过热也未冰点</td></tr>
+        <tr><td>炸板率（封板率）</td><td>22 炸板 / 封板率约 75%</td><td class="up">封板质量健康，炸板可控</td></tr>
+        <tr><td>量能</td><td>1.83 万亿（-1756 亿）</td><td class="down">地量：修复缺资金确认</td></tr>
+      </tbody>
+    </table>
+    <div class="note">综合判断：情绪从 8/19 冰点（涨停 38/跌停 130）经 8/24 二次探底后，今日首次出现「涨停放大+跌停骤减+高度抬升」共振，属于<b>修复初期</b>而非主升段——特征是容错率回升但持续性待验，策略上低吸优于打板，等分歧转一致再加码。</div>
+  </div>
+
+  <h2 class="section">三、龙头梯队 · 绝对高位（辨两端 · 上端）</h2>
+  <table>
+    <thead><tr><th>龙头</th><th>位置</th><th>换手/辨析</th><th>评级</th></tr></thead>
+    <tbody>
+      <tr><td>汉森制药（002907）创新药/中药</td><td>5 连板（全场最高）</td><td class="up">放量涨停晋级、换手充分（非缩量一字），健康走势</td><td><span class="tag tag-s">S</span> 医药主线最高标，人气+高度双标杆</td></tr>
+      <tr><td>金健米业（600127）粮食</td><td>7 天 5 板（反包板）</td><td class="up">开盘即反包带动板块回流，主力净流入 3.56 亿，粮食旗手地位稳固</td><td><span class="tag tag-s">S</span> 农业最高人气，但 7 天 5 板后高位分歧临近</td></tr>
+      <tr><td>深中华A（000017）黄金/零售</td><td>4 连板（T 字板）</td><td>T 字板晋级，昨日黄金龙头今日板块领跌下的分歧考验</td><td><span class="tag tag-a">A</span> 题材（黄金）退潮，独立逻辑存疑</td></tr>
+      <tr><td>楚天龙（003040）数字货币/AI政务</td><td>3 连板</td><td class="up">中标银行总行项目+eSIM 认证催化，跨境支付主线核心</td><td><span class="tag tag-a">A</span> 政策线（数币）新分支，关注 3 进 4</td></tr>
+      <tr><td>新华百货（600785）零售</td><td>3 连板</td><td>回购+硬折扣+区外扩张，大消费政策催化龙头</td><td><span class="tag tag-a">A</span> 消费新主线前排，看 3 进 4 承接</td></tr>
+      <tr><td>越剑智能 / 红四方 / 圣达生物</td><td>10 天 5 板 / 7 天 4 板 / 8 天 4 板</td><td>非连续高度（反复涨停），圣达生物昨日跌停今日反包</td><td><span class="tag tag-b">B</span> 高位反复，辨识度依赖题材（农机/农化/医药）</td></tr>
+    </tbody>
+  </table>
+  <div class="note">断言：短线博弈只做两端——上端的 S/A 级龙头（医药/农业/消费/数币四条线的最高标）与下端的首板试错；「三进四/四进五」的中位股（今日中关村 3 进 4 失败、-6.79%）一律标注为高风险区，不参与。</div>
+
+  <h2 class="section">四、低位试错 · 绝对低位（辨两端 · 下端）</h2>
+  <table>
+    <thead><tr><th>低位方向</th><th>首板/涨停代表</th><th>逻辑强弱</th></tr></thead>
+    <tbody>
+      <tr><td>大消费 · 零售/旅游/酒店</td><td class="up">上海九百、凯撒旅业、华天酒店、汇通能源</td><td class="up">强：政策贴息扩容（3000→5000 元）+「十五五」消费规划，低位补涨逻辑顺</td></tr>
+      <tr><td>大消费 · 小家电/美容</td><td class="up">石头科技 20cm、青岛金王</td><td class="up">强：中报兑现（石头科技净利 +45.6%）+ 政策催化</td></tr>
+      <tr><td>通用设备 / 装修装饰</td><td class="up">黄河旋风、亿利达、金螳螂、豪尔赛</td><td>中：板块性首板潮（各 5 股涨停），题材发散、无明确龙头逻辑</td></tr>
+      <tr><td>农化制品 / 包装印刷</td><td class="up">红四方、六国化工；金富科技（3 天 2 板）、珠海中富</td><td>中：农业情绪外溢 + 液冷（金富科技定增受理）细分</td></tr>
+      <tr><td>液冷服务器</td><td class="up">英维克（涨停）、康盛股份、佳力图</td><td class="up">强：中报（英维克 Q2 +1934%）+ 定增受理催化，午后异动明显</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">五、亏钱效应扫描</h2>
+  <table>
+    <thead><tr><th>维度</th><th>今日状态</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td>昨日追高者今日盈亏</td><td>昨日 51 只涨停今日 45.10% 上涨；昨日跌停的圣达生物今日反包涨停、一鸣食品反弹 +5.42%</td><td class="up">高位股负反馈明显减弱，割肉盘修复，追高容错回升</td></tr>
+      <tr><td>高位股是否补跌</td><td>贵金属（西部黄金 -7.92%、招金黄金 -7.74%）、能源金属（-4.39%）、锂电全线、半导体设备/硅片弱势；CRO 泰格前期调整后今日板块修复</td><td class="down">资源高位股仍补跌（防御转进攻的代价），科技权重（创业板 -1%）未完全出清</td></tr>
+      <tr><td>炸板股次日表现（参考）</td><td>今日 22 只炸板、封板率 75%</td><td>炸板可控，但地量下反包难度大，炸板股次日早盘承压</td></tr>
+      <tr><td>中位接力</td><td>中关村 3 进 4 失败 -6.79% 一度触跌停</td><td class="down">中位股亏钱效应仍在，晋级失败代价大，坚决规避</td></tr>
+    </tbody>
+  </table>
+  <div class="card" style="font-size:.88rem;"><b>小结：</b>亏钱效应从「资源高位股」向「科技权重」扩散收窄，普涨修复日（跌停仅 4 家）不构成系统性风险；但中位接力（3 进 4）与高位连续涨停仍是亏钱集中区。机会变多 ≠ 陷阱消失，做减法。</div>
+
+  <h2 class="section">六、板块轮动与题材时机（断时机）</h2>
+  <table>
+    <thead><tr><th>题材</th><th>时机判断</th><th>资金的真实意图</th></tr></thead>
+    <tbody>
+      <tr><td>大消费</td><td class="up">✔ 是「市场无标的可炒」还是「真有生命力」？——政策是真催化（贴息扩容+规划落地），板块低位（中证消费年内 -18%），属于从 0 到 1 的新资金聚集点</td><td>资金从防御资源撤出后寻找的承接位，板块性回流（零售/旅游/美容/小家电多点开花）</td></tr>
+      <tr><td>农业（粮食）</td><td class="up">✔ 有生命力：收储 9000 万吨 + 厄尔尼诺最强预警 + 粮食安全主题，连续两日走强且龙头带头反包</td><td>中线逻辑最硬的方向，但短线已连拉，等分歧后的二次机会</td></tr>
+      <tr><td>医药（创新药/CRO）</td><td class="up">✔ 有生命力：出海 BD 逻辑 + CRO 扭亏验证 + 药监局会议，今日从昨日领跌反转为领涨</td><td>机构认可的修复主线（凯莱英涨停、益诺思/美迪西扭亏）</td></tr>
+      <tr><td>液冷/算力</td><td>半 ✔：英维克涨停但「易中天」仍弱、创业板权重拖累——英伟达财报（8/26 凌晨）前属于预期博弈</td><td>资金试探性回补（主力净流入芯片 +129.9 亿、华为 +104.6 亿），需财报落地确认</td></tr>
+      <tr><td>贵金属/资源</td><td class="down">✘ 退潮兑现：昨日领涨今日领跌，金价高位（4710 美元）而股票剧烈回调，获利盘出逃</td><td>高位兑现、切换离场，短线回避</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">七、连板梯队</h2>
+  <div class="chart-box"><div id="lbChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>连板高度</th><th>代表个股</th><th>题材</th></tr></thead>
+    <tbody>
+      <tr><td class="up">5 连板</td><td>汉森制药（002907）</td><td>创新药/中药（基药目录+独家品种）</td></tr>
+      <tr><td class="up">4 连板</td><td>深中华A（000017）</td><td>黄金概念（昨日主线）→ 今日板块领跌下的独立板</td></tr>
+      <tr><td class="up">3 连板</td><td>楚天龙（003040）、新华百货（600785）</td><td>数字货币/AI政务；零售（回购+硬折扣）</td></tr>
+      <tr><td>2 连板</td><td>登海种业（002041）、海鸥住工（002084）、中南文化（002445）、上海能源（600508）</td><td>转基因/种业；控制权变更复牌；重组复牌；煤炭（业绩+分红）</td></tr>
+      <tr><td>非连续高度</td><td class="up">金健米业 7 天 5 板、越剑智能 10 天 5 板、红四方 7 天 4 板、圣达生物 8 天 4 板、万向德农/登海种业 6 天 3 板</td><td>粮食/农机/农化/医药等反复活跃</td></tr>
+    </tbody>
+  </table>
+  <div class="note">连板 9 只、晋级率约 40%，梯队完整：5→4→3→2 均有承接，主线集中在医药（汉森/凯莱英等 8+ 涨停）、农业（登海/万向/金健等 6+）、数字货币（楚天龙 3 板+新晨 20cm）三条线上。昨日板块：「昨日涨停/连板」今日走强，与 8/24 的退潮形成反转。</div>
+
+  <h2 class="section">八、龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>类型</th><th>动向</th><th>解读</th></tr></thead>
+    <tbody>
+      <tr><td>总净买入 TOP</td><td class="up">兆易创新 22.58 亿（三天 20% 偏离）、东方精工 7.17 亿、金力永磁 6.05 亿、中文在线 5.50 亿、罗博特科 4.75 亿</td><td>资金主攻存储/芯片 + 机器人/光伏设备，兆易创新为机构+北向+量化合力</td></tr>
+      <tr><td>机构席位</td><td class="up">净买入前三：兆易创新 17.99 亿、金力永磁 1.42 亿、罗博特科 1.40 亿；净卖出前三：金风科技 3.78 亿、南方精工 1.18 亿、丸美生物 1.11 亿</td><td>机构单日大幅回补存储芯片（兆易），同时兑现风电/机器人中游</td></tr>
+      <tr><td>游资席位</td><td class="up">东方精工 4.18 亿（深股通 +2.99 亿、中山东路参与）、金风科技 3.44 亿、中文在线 2.51 亿、恒宝股份 2.45 亿；净卖出川润股份/御银股份/天津普林</td><td>游资首选「新题材首板」（东方精工包装机械/机器人）与高位 20cm（中文在线）；北交所科力股份近一月 22 次登榜被爆炒（国信深圳互联网 17 次）</td></tr>
+      <tr><td>北向席位</td><td>中文在线深股通净买 2.99 亿居首；兆易创新沪股通三日榜买入 31.24 亿；亨通光电北向净买 7.54 亿（全市场居首）</td><td>外资结构性回流光通信（亨通/长飞）与存储（兆易），与主力净流入方向一致</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">九、风险评估与仓位纪律</h2>
+  <div class="card">
+    <p style="font-size:.9rem; margin-bottom:8px;"><b>风险评估：</b></p>
+    <ul style="font-size:.88rem; padding-left:1.2em; margin-bottom:10px;">
+      <li>地量轮动市：热点一天一换（今日贵金属/能源金属领跌、昨日领跌的粮食/CRO 领涨），追涨杀跌损耗极大；</li>
+      <li>高标分歧：汉森制药 5 进 6、金健米业 7 天 5 板、深中华A 4 板（题材退潮）——高位股见顶信号（炸板不回封、跌停潮）可能快速出现；</li>
+      <li>科技权重未出清：创业板 -1.00%、成交前 20 大票仍分化，英伟达财报（8/26）若不及预期将放大波动；</li>
+      <li>中报收官期业绩雷：8/26-31 高峰，高预期科技股若不及预期杀伤力大。</li>
+    </ul>
+    <p style="font-size:.9rem; margin-bottom:8px;"><b>仓位纪律：</b></p>
+    <ul style="font-size:.88rem; padding-left:1.2em;">
+      <li>修复初期总仓位不超 5 成，以低位试错 + 龙头低吸为主，不打板、不接力中位；</li>
+      <li>单票止损 -5% 无条件执行；连续 2 笔亏损即降仓一半，等待情绪周期重新明朗；</li>
+      <li>「空仓检验」：假设现在空仓，今日哪只票是舒服买点？——答案是没有，故明日重点等分歧后的确认买点而非开盘追涨。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">十、明日策略</h2>
+  <div class="card">
+    <p style="font-size:.9rem; margin-bottom:8px;"><b>观察清单（开盘）：</b></p>
+    <ul style="font-size:.88rem; padding-left:1.2em; margin-bottom:10px;">
+      <li><b>超短情绪四信号：</b>① 汉森制药竞价与 5 进 6 结果（医药高度）；② 金健米业/新华百货是否高开秒板（农业/消费持续性）；③ 昨日涨停股今日溢价（50% 以上为健康）；④ 两市成交能否回到 1.9 万亿（放量=加仓信号）。</li>
+      <li><b>英伟达财报（周四凌晨）联动：</b>光模块「易中天」、液冷（英维克）、PCB（金安国纪）竞价反馈——超预期则科技链反攻，低于预期则继续防守。</li>
+    </ul>
+    <p style="font-size:.9rem; margin-bottom:8px;"><b>策略（条件 → 操作 → 止损）：</b></p>
+    <ul style="font-size:.88rem; padding-left:1.2em;">
+      <li>条件 A：医药/农业龙头分歧转一致 + 放量 → 操作：低吸补涨前排（低位首板/二板），打板仅限氢 5 板内绝对龙头 → 止损：龙头炸板不回封；</li>
+      <li>条件 B：大消费主线新华百货/石头科技 3 进 4 成功带量 → 操作：跟随低位零售/小家电补涨 → 止损：板块指数跌破 5 日线；</li>
+      <li>条件 C：缩量继续（1.8 万亿以下）+ 高标集体分歧 → 操作：空仓或仅持 1-2 成底仓，等待情绪冰点二次确认 → 不参与。</li>
+    </ul>
+    <p style="font-size:.85rem; color:var(--muted); margin-top:8px;">风险警示：地量轮动市中追高任何连板都有被闷杀风险；中位股接力是当前亏钱效应最集中区域，坚决回避。以上基于公开数据，不构成投资建议。</p>
+  </div>
+
+  <div class="footer">本报告基于公开数据与量化分析，仅供参考，不构成投资建议 · 数据时点：2026-08-25 收盘 · 市场有风险，投资需谨慎</div>
+</div>
+
+<script>
+var riseColor = '#dc2626';
+var fallColor = '#16a34a';
+
+// 连板梯队分布（高度 vs 数量）
+echarts.init(document.getElementById('lbChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 60, right: 24, top: 16, bottom: 28 },
+  xAxis: { type: 'category', data: ['5连板', '4连板', '3连板', '2连板', '首板(参考)'] },
+  yAxis: { type: 'value', name: '数量' },
+  series: [{
+    type: 'bar',
+    data: [
+      { value: 1, itemStyle: { color: '#b91c1c' } },
+      { value: 1, itemStyle: { color: '#ea580c' } },
+      { value: 2, itemStyle: { color: '#d97706' } },
+      { value: 4, itemStyle: { color: '#2563eb' } },
+      { value: 62, itemStyle: { color: '#9ca3af' } }
+    ],
+    label: { show: true, position: 'top' }
+  }]
+});
+</script>
+</body>
+</html>
