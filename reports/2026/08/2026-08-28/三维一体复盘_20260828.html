@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-28 三维一体复盘报告</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --accent: #1e40af; --red: #dc2626; --green: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 24px 16px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .header {
+    background: linear-gradient(135deg, #1e3a8a 0%, var(--accent) 100%);
+    color: #fff; border-radius: 12px; padding: 26px 28px; margin-bottom: 16px;
+  }
+  .header h1 { font-size: 1.4rem; font-weight: 700; }
+  .header .meta { opacity: 0.85; font-size: 0.85rem; margin-top: 6px; }
+  .tldr {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 16px;
+  }
+  .tldr h2 { font-size: 0.95rem; color: var(--accent); margin-bottom: 8px; }
+  .tldr ul { padding-left: 1.1em; font-size: 0.9rem; }
+  .tldr li { margin: 5px 0; }
+  h2.section {
+    font-size: 1.08rem; font-weight: 700; margin: 28px 0 12px;
+    padding-bottom: 6px; border-bottom: 2px solid var(--accent); color: var(--accent);
+  }
+  .verdict {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 12px; font-size: 0.95rem;
+  }
+  .verdict .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; color: #fff;
+    font-size: 0.78rem; font-weight: 600; margin-right: 8px;
+  }
+  .tag-warn { background: #d97706; } .tag-ok { background: var(--accent); } .tag-risk { background: var(--red); }
+  .grid { display: grid; gap: 12px; margin-bottom: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .card .label { font-size: 0.8rem; color: var(--muted); }
+  .card .val { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+  .card .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  .up { color: var(--red); } .down { color: var(--green); }
+  .chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  .chart-box .chart { width: 100%; height: 400px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+  th { background: #f1f5f9; color: #334155; font-weight: 600; padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  .note { font-size: 0.78rem; color: var(--muted); margin: -8px 0 12px; }
+  .footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>三维一体复盘报告（技术面）</h1>
+    <div class="meta">2026-08-28（周五）· 上证判风险 · 国证2000判进攻 · 全A判情绪</div>
+  </div>
+
+  <div class="tldr">
+    <h2>三维结论速览</h2>
+    <ul>
+      <li><b>风险面（上证）：宜谨慎</b>——收 3952.18（-0.11%），冲高回落险守 3950，站上短均线但 MA60/120/250 仍压顶；KDJ 的 J 值 71.6 逼近超买，中期"短多长空"未改。</li>
+      <li><b>进攻面（国证2000）：可进攻但需收缩</b>——收 10036.44（-0.36%），MACD 红柱 54.5 强于上证、近20日 +9.93%，但上方 MA60/120 密集压制（10239-10549），弹性大波动也大。</li>
+      <li><b>情绪面（全A）：温和偏活跃</b>——3013 涨/2390 跌、涨停 83/跌停 3、封板率 84%、连板晋级率 50%，赚钱效应尚可但强分歧（科技亏钱效应显著）。</li>
+      <li><b>主线面</b>：农业粮食链 + 化工涨价链形成共振（万向德农 9 天 6 板/基础化工净流入居首），防御属性 > 进攻属性，属存量切换而非增量主线。</li>
+      <li><b>交易姿态</b>：仓位宜中低、方向偏防御，等沃什讲话落地 + 量能重新放大再评估加仓；宁可错过机会也不做无把握的决策。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">一、风险面 · 上证指数（宜谨慎）</h2>
+  <div class="verdict">
+    <span class="tag tag-warn">宜谨慎</span>
+    <span>上证冲高回落收 3952.18（-0.11%），日内最高 3970.31 再度试探 4000 关口未果。短均线多头但中期均线压顶，KDJ 超买临近，判断基准是"反弹延续但上方压力密集"。</span>
+  </div>
+  <div class="chart-box"><div id="shKline" class="chart"></div></div>
+  <div class="note">上证指数近 20 个交易日日 K（2026-08-03 ~ 08-28），数据来源：westock-data。红涨绿跌。</div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="label">均线站位</div>
+      <div class="val" style="font-size:1rem">站上 MA5/10/20</div>
+      <div class="sub">MA5 3918.5 / MA10 3926.9 / MA20 3916.1 之下方；MA60 3957.9、MA120 4008.5、MA250 3983.6 仍压顶——"短多长空"结构</div>
+    </div>
+    <div class="card">
+      <div class="label">MACD / KDJ</div>
+      <div class="val" style="font-size:1rem">金叉红柱 · J 值 71.6</div>
+      <div class="sub">DIF 2.97 上穿 DEA -2.36，红柱 +10.65 短期动能偏多；KDJ J 值 71.6 已逼近超买区，短线冲高需防回调</div>
+    </div>
+    <div class="card">
+      <div class="label">BOLL</div>
+      <div class="val" style="font-size:1rem">中上轨之间</div>
+      <div class="sub">上轨 4010.0 / 中轨 3916.1 / 下轨 3822.1，通道走平，现价位于中轨上方</div>
+    </div>
+    <div class="card">
+      <div class="label">区间表现</div>
+      <div class="val" style="font-size:1rem">近5日 +1.20%</div>
+      <div class="sub">近20日 +3.13%、近60日 -2.60%、年初至今 -0.42%——中期趋势尚未完全扭转</div>
+    </div>
+  </div>
+  <p><b>风险面判断</b>：当前阶段的判断是——上证处于"站上短均线、冲击中期均线"的反弹中段，3958（MA60）-4009（MA120）是第一压力带，3920 是下方关键支撑。放量站上 MA60 才是趋势修复确认，否则视为反弹延续而非反转。<b>等信号确认而非提前押注</b>。</p>
+
+  <h2 class="section">二、进攻面 · 国证2000（可进攻但需收缩）</h2>
+  <div class="verdict">
+    <span class="tag tag-ok">可进攻 · 收缩</span>
+    <span>国证2000 收 10036.44（-0.36%），MACD 红柱 54.5 明显强于上证、KDJ 未超买（J=54.0），近20日 +9.93% 弹性远超上证——小盘风格相对占优，但其上方 MA60/120（10239/10549）密集压制，波动风险显著更高。</span>
+  </div>
+  <div class="chart-box"><div id="gzKline" class="chart"></div></div>
+  <div class="note">国证2000 近 20 个交易日日 K（2026-08-03 ~ 08-28），数据来源：westock-data。8/19 曾现 -5.50% 大阴线，波动烈度远大于上证。</div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="label">均线站位</div>
+      <div class="val" style="font-size:1rem">站上 MA5/10/20</div>
+      <div class="sub">MA5 9903.8 / MA10 9975.5 / MA20 9908.6；距 MA60（10239.1）仅约 2% 空间，中期压力近在咫尺</div>
+    </div>
+    <div class="card">
+      <div class="label">MACD / KDJ</div>
+      <div class="val" style="font-size:1rem">强金叉 · 中性偏强</div>
+      <div class="sub">DIF 14.42/DEA -12.83，红柱 +54.50（显著大于上证 10.65）；KDJ J=53.99 未超买，上行动能相对充足</div>
+    </div>
+    <div class="card">
+      <div class="label">BOLL</div>
+      <div class="val" style="font-size:1rem">中轨上方</div>
+      <div class="sub">上轨 10468.1 / 中轨 9908.6 / 下轨 9349.1，通道略向上，上方空间看 10468</div>
+    </div>
+    <div class="card">
+      <div class="label">相对强弱</div>
+      <div class="val" style="font-size:1rem">近20日 +9.93% vs 上证 +3.13%</div>
+      <div class="sub">小盘显著跑赢；近60日 -8.28% 说明中期仍在下行修复通道，追高需防 8/19 式大阴线重演</div>
+    </div>
+  </div>
+  <p><b>进攻面判断</b>：国证2000 短线动能占优，连板生态活跃（83 涨停、7 板高标），是进攻仓位的主战场；但"进攻不等于满仓"——上方中期均线密集压制 + 单日 -5.5% 的波动纪录，决定了<b>进攻仓位应收缩在主线内、而非全面铺开</b>。</p>
+
+  <h2 class="section">三、情绪面 · 全A温度（温和偏活跃）</h2>
+  <div class="verdict">
+    <span class="tag tag-ok">温和偏活跃</span>
+    <span>涨停 83/跌停 3 悬殊、封板率 84%（16 炸板）、连板晋级率 50%，上涨占比 54%——短线情绪仍有活口；但主力净流出约 253 亿、科技方向（半导体/CXO）亏钱效应显著，情绪结构分化剧烈。</span>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="label">涨跌家数</div>
+      <div class="val">3013 涨 / 2390 跌</div>
+      <div class="sub up">上涨占比 54% · 涨停 83 · 跌停 3（*ST萃华 4 连跌停、豪尔赛断板）</div>
+    </div>
+    <div class="card">
+      <div class="label">量能参与度</div>
+      <div class="val">2.10 万亿</div>
+      <div class="sub down">较昨日 -242 亿 · 连续多日 2 万亿上方但边际收敛，周五观望浓</div>
+    </div>
+    <div class="card">
+      <div class="label">连板生态</div>
+      <div class="val">7 板高度 · 晋级率 50%</div>
+      <div class="sub">深中华A 7 连板（盘中多次炸板）、海鸥住工 5 板一字、万向德农 9 天 6 板；楚天龙 5 板断板</div>
+    </div>
+    <div class="card">
+      <div class="label">昨日涨停反馈</div>
+      <div class="val up">60.26% 上涨</div>
+      <div class="sub">昨日涨停 78 只今日 60.26% 续涨——短线资金尚活跃，但科技炸板股（康盛/青山纸业/天洋新材）亏钱效应明显</div>
+    </div>
+  </div>
+  <p><b>情绪面判断</b>：温度计读数"温和偏活跃"，但需注意这是**结构性温度**——农业/化工的连板温度高、科技/医药的亏钱温度也高。情绪定位：修复期中的分歧段，赚钱效应收缩至少数主线，意即<b>只做主线内、不做普涨</b>。</p>
+
+  <h2 class="section">四、主线面 · 领涨共振判断</h2>
+  <table>
+    <thead><tr><th>主线</th><th>证据（当日）</th><th>延续性评估</th><th>级别</th></tr></thead>
+    <tbody>
+      <tr><td>农业粮食链</td><td>渔业 +4.55%、棉花 +4.72%、大豆 +3.28%；万向德农 9 天 6 板、金健米业 9 天 6 板、敦煌种业涨停</td><td>三大催化（小麦三年新高/厄尔尼诺/中东）持续发酵，加速段注意缩量一字透支</td><td>P0</td></tr>
+      <tr><td>化工涨价链</td><td>化学原料 +2.42%、基础化工主力净流入 32.11 亿居首；金牛化工/潞化科技/华锦股份涨停；PTFE 2 连板</td><td>供给偏紧 + 补库 + 中报高增（万华 +64%）三重逻辑，景气延续性强</td><td>P0</td></tr>
+      <tr><td>地产服务/大消费</td><td>房地产服务 +3.75%（我爱我家/深物业A涨停）、零售/白酒/食品活跃</td><td>政策（西安新政）+ 中报（我爱我家 +110%）支撑，跟进确认</td><td>P1</td></tr>
+      <tr><td>网络安全/AI 应用</td><td>麒麟信安 20cm、中安科/天融信涨停；鼎捷数智 20cm、天娱数科一字</td><td>题材分散，资金试探性质，等板块性确认</td><td>P2</td></tr>
+      <tr><td>半导体/算力硬件</td><td>科创50 -1.85%、电子净流出 157 亿、胜宏科技 -8.15%</td><td>英伟达利好一日游，业绩兑现分歧未消</td><td>P3（回避）</td></tr>
+      <tr><td>CXO/生物制品</td><td>万邦医药 -17.55%、肿瘤疫苗 -8.60%</td><td>异动监管 + 高位退潮，亏钱效应扩散</td><td>P3（回避）</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">五、买点推演（三档建仓参考）</h2>
+  <table>
+    <thead><tr><th>档位</th><th>类型</th><th>依据（当前满足度）</th><th>参考方向</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 档</td><td>左侧试探</td><td>支撑位 + 底分型 + 缩量止跌（上证 3920/国证2000 9900 一带若缩量企稳）</td><td>红利/油气等防御方向低吸</td></tr>
+      <tr><td>第 2 档</td><td>趋势跟进</td><td>均线收复 + MACD 拐头（上证放量站上 MA60 3958）</td><td>化工涨价链中军（容量票）</td></tr>
+      <tr><td>第 3 档</td><td>突破加仓</td><td>前高突破 + 放量确认（上证站上 4009 MA120、国证2000 站上 10239）</td><td>主线共振板块全面加仓</td></tr>
+    </tbody>
+  </table>
+  <p><b>关键纪律</b>：当前处于"第 1 档与第 2 档之间"——信号未确认前不提前押注；第 3 档前提是量能重回 2.3 万亿+ 且沃什讲话未带来超预期紧缩。</p>
+
+  <h2 class="section">六、后续关注（3-6 个关键观察维度）</h2>
+  <ul style="padding-left:1.2em;font-size:0.92rem">
+    <li><b>沃什杰克逊霍尔首秀（今晚 22:00）</b>：偏鹰 → 美债/成长承压，防御延续；中性/鸽 → 科技企稳、反弹延续。</li>
+    <li><b>量能</b>：2 万亿已连续多日，若周一缩量跌破 1.9 万亿，涨停潮的持续性打折。</li>
+    <li><b>上证 3920 / 3980</b>：跌破 3920 转弱，放量收复 3980 打开反弹空间。</li>
+    <li><b>国证2000 10239（MA60）</b>：站上则小盘主线延续，久攻不破防 8/19 式回落。</li>
+    <li><b>农业链高标</b>：万向德农/金健米业/深中华A 若集体炸板，P0 主线退潮信号。</li>
+    <li><b>中报收官（8/31 截止）</b>：最后一波业绩雷与利好的集中释放窗口。</li>
+  </ul>
+
+  <div class="footer">本报告基于公开数据与可信数据通道生成，仅供参考，不构成投资建议 · 市场有风险，投资需谨慎 · 2026-08-28 21:05</div>
+</div>
+
+<script>
+var up = '#dc2626', down = '#16a34a', flat = '#9ca3af';
+function kc(v) { return v >= 0 ? up : down; }
+
+var shDates = ['08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12','08-13','08-14','08-17','08-18','08-19','08-20','08-21','08-24','08-25','08-26','08-27','08-28'];
+var shOhlc = [[3812.61,3809.66,3797.64,3827.64],[3816.37,3822.28,3799.52,3831.94],[3815.12,3878.43,3815.12,3884.40],[3864.27,3900.35,3864.27,3902.05],[3896.49,3940.04,3885.62,3940.93],[3943.82,3966.59,3938.63,3967.59],[3950.71,3934.09,3930.64,3966.39],[3933.55,3946.68,3927.55,3950.62],[3957.16,3926.96,3924.64,3968.48],[3930.02,3927.18,3903.70,3932.64],[3930.10,3982.65,3924.47,3983.51],[3979.49,3990.30,3955.60,3994.18],[3952.12,3894.42,3879.58,3961.14],[3907.21,3903.72,3888.10,3925.06],[3891.18,3905.20,3883.79,3912.13],[3902.70,3882.01,3855.35,3910.24],[3863.37,3889.44,3850.86,3896.21],[3881.74,3912.52,3881.74,3926.44],[3911.89,3956.57,3909.31,3958.03],[3950.24,3952.18,3947.80,3970.31]];
+var shVol = [9523,10084,12087,11668,12095,11669,10667,9861,11642,9904,11128,11352,12181,10186,8834,9520,8589,8572,10102,9704];
+
+echarts.init(document.getElementById('shKline')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['上证日K', 'MA5', 'MA20', 'MA60', '成交量'], top: 0 },
+  grid: [
+    { left: 70, right: 24, top: 30, height: '58%' },
+    { left: 70, right: 24, top: '74%', height: '18%' }
+  ],
+  xAxis: [
+    { type: 'category', data: shDates, boundaryGap: true },
+    { type: 'category', gridIndex: 1, data: shDates, boundaryGap: true }
+  ],
+  yAxis: [
+    { scale: true, min: 3780 },
+    { gridIndex: 1, scale: true }
+  ],
+  series: [
+    {
+      name: '上证日K', type: 'candlestick', data: shOhlc,
+      itemStyle: { color: up, color0: down, borderColor: up, borderColor0: down },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: '#8b5cf6', type: 'dashed' }, label: { formatter: 'MA60 3957.86', color: '#8b5cf6' }, data: [{ yAxis: 3957.86 }] }
+    },
+    { name: 'MA5', type: 'line', data: [3809.66,3815.97,3836.79,3852.68,3870.15,3901.54,3923.90,3937.55,3942.87,3940.30,3943.51,3954.75,3944.30,3939.65,3935.26,3915.13,3894.96,3898.58,3909.15,3918.54], smooth: true, lineStyle: { width: 1, color: '#f59e0b' }, symbol: 'none' },
+    { name: 'MA20', type: 'line', data: [3809.66,3815.97,3836.79,3852.68,3870.15,3886.22,3893.06,3899.76,3902.79,3905.23,3912.26,3918.77,3916.89,3915.95,3915.24,3913.16,3911.76,3911.81,3914.16,3916.06], smooth: true, lineStyle: { width: 1, color: '#3b82f6' }, symbol: 'none' },
+    { name: '成交量', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: shVol.map(function (v, i) { return { value: v, itemStyle: { color: shOhlc[i][1] >= shOhlc[i][0] ? up : down } }; }) }
+  ]
+});
+
+var gzDates = ['08-03','08-04','08-05','08-06','08-07','08-10','08-11','08-12','08-13','08-14','08-17','08-18','08-19','08-20','08-21','08-24','08-25','08-26','08-27','08-28'];
+var gzOhlc = [[9120.54,9163.45,9106.70,9200.12],[9233.35,9430.38,9201.93,9458.08],[9412.96,9707.01,9412.96,9737.76],[9654.64,9784.07,9652.24,9822.69],[9792.57,9971.30,9663.84,9971.88],[10022.10,10058.63,9912.25,10059.68],[10004.86,10004.48,9925.88,10113.56],[10013.93,10145.08,10004.88,10149.61],[10206.81,10036.35,10036.35,10248.43],[10075.78,10115.47,9973.25,10121.35],[10147.47,10367.56,10082.89,10367.56],[10366.72,10333.53,10202.29,10396.35],[10157.02,9764.86,9731.72,10178.31],[9882.42,9882.80,9797.63,9963.76],[9825.33,9887.59,9698.48,9913.68],[9897.43,9738.03,9591.70,9921.46],[9645.92,9834.22,9562.69,9865.21],[9847.84,9837.33,9736.72,9897.61],[9840.39,10073.10,9825.97,10073.10],[10076.26,10036.44,10033.46,10165.26]];
+var gzVol = [5257,5745,6682,7013,7478,7154,6763,6410,7558,6607,7095,7183,7250,6299,5600,5797,5651,5391,6476,6563];
+
+echarts.init(document.getElementById('gzKline')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['国证2000日K', 'MA5', 'MA20', 'MA60', '成交量'], top: 0 },
+  grid: [
+    { left: 70, right: 24, top: 30, height: '58%' },
+    { left: 70, right: 24, top: '74%', height: '18%' }
+  ],
+  xAxis: [
+    { type: 'category', data: gzDates, boundaryGap: true },
+    { type: 'category', gridIndex: 1, data: gzDates, boundaryGap: true }
+  ],
+  yAxis: [
+    { scale: true, min: 9000 },
+    { gridIndex: 1, scale: true }
+  ],
+  series: [
+    {
+      name: '国证2000日K', type: 'candlestick', data: gzOhlc,
+      itemStyle: { color: up, color0: down, borderColor: up, borderColor0: down },
+      markLine: { silent: true, symbol: 'none', lineStyle: { color: '#8b5cf6', type: 'dashed' }, label: { formatter: 'MA60 10239.10', color: '#8b5cf6' }, data: [{ yAxis: 10239.10 }] }
+    },
+    { name: 'MA5', type: 'line', data: [9163.45,9296.92,9433.61,9521.23,9611.24,9790.28,9905.10,9992.71,10043.17,10072.00,10133.79,10199.60,10123.55,10092.84,10047.27,9921.36,9821.50,9835.99,9874.05,9903.82], smooth: true, lineStyle: { width: 1, color: '#f59e0b' }, symbol: 'none' },
+    { name: 'MA20', type: 'line', data: [9163.45,9296.92,9433.61,9521.23,9611.24,9685.81,9731.33,9783.05,9811.19,9841.62,9889.43,9926.44,9914.01,9911.78,9910.17,9899.41,9895.58,9892.34,9901.85,9908.58], smooth: true, lineStyle: { width: 1, color: '#3b82f6' }, symbol: 'none' },
+    { name: '成交量', type: 'bar', xAxisIndex: 1, yAxisIndex: 1, data: gzVol.map(function (v, i) { return { value: v, itemStyle: { color: gzOhlc[i][1] >= gzOhlc[i][0] ? up : down } }; }) }
+  ]
+});
+</script>
+</body>
+</html>
