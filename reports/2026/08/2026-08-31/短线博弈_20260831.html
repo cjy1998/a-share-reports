@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-08-31 短线博弈复盘</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#dbeafe; --accent:#1e3a5f; --red:#dc2626; --green:#16a34a; --amber:#b45309; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; padding:24px 16px; }
+  .container { max-width:1100px; margin:0 auto; }
+  .header { background:linear-gradient(135deg,#1e3a5f 0%,#1d4ed8 100%); color:#fff; border-radius:12px; padding:24px; margin-bottom:16px; }
+  .header h1 { font-size:1.35rem; font-weight:700; }
+  .header .meta { opacity:.9; font-size:.85rem; margin-top:6px; }
+  .tldr { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .tldr h2 { font-size:.95rem; color:var(--accent); margin-bottom:8px; }
+  .tldr ul { padding-left:1.1em; font-size:.9rem; }
+  .tldr li { margin:4px 0; }
+  h2.section { font-size:1.05rem; font-weight:600; margin:28px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent); color:var(--accent); }
+  .grid { display:grid; gap:12px; margin-bottom:16px; }
+  .grid-3 { grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; }
+  .card .label { font-size:.8rem; color:var(--muted); }
+  .card .val { font-size:1.4rem; font-weight:700; margin-top:4px; }
+  .card .sub { font-size:.85rem; color:var(--muted); margin-top:4px; }
+  .up { color:var(--red); } .down { color:var(--green); }
+  .chart-box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px; }
+  .chart-box .chart { width:100%; height:480px; }
+  table { width:100%; border-collapse:collapse; font-size:.875rem; background:var(--card); border-radius:10px; overflow:hidden; border:1px solid var(--border); margin-bottom:16px; }
+  th { background:#f1f5f9; color:var(--muted); font-weight:500; padding:10px; text-align:left; border-bottom:1px solid var(--border); }
+  td { padding:10px; border-bottom:1px solid var(--border); }
+  .note { font-size:.8rem; color:var(--muted); margin:6px 0 12px; }
+  .riskbox { background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:14px 16px; margin-bottom:16px; font-size:.9rem; }
+  .riskbox b { color:#b91c1c; }
+  .footer { margin-top:28px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted); font-size:.75rem; text-align:center; }
+  .gradeS { background:#fef2f2; color:#b91c1c; font-weight:700; padding:1px 8px; border-radius:4px; }
+  .gradeA { background:#fff7ed; color:#c2410c; font-weight:700; padding:1px 8px; border-radius:4px; }
+  .gradeB { background:#fffbeb; color:#b45309; font-weight:700; padding:1px 8px; border-radius:4px; }
+  .gradeC { background:#f1f5f9; color:#64748b; font-weight:700; padding:1px 8px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>短线博弈复盘 · 2026-08-31（周一）</h1>
+    <div class="meta">六步博弈 · 数据截至 2026-08-31 收盘（财联社口径 88 股涨停/30 炸板/封板率 75%；数据宝口径 89/13）</div>
+  </div>
+
+  <div class="tldr">
+    <h2>一句话总结</h2>
+    <ul>
+      <li>情绪周期处于<b>「修复期 → 分歧放大」</b>：涨停 89 家（较上日 82 家 +7 只）但连板晋级率降至 44.44%，深中华A 止步 7 板、神奇制药一字跌停——<b>高位老主线开始亏钱，低位新主线（AI 应用）刚刚爆发</b>。</li>
+      <li>核心矛盾：<b>新题材（短剧/AI 应用）首发日批量 20cm</b> vs <b>老题材（贵金属/医药/农业后排）批量补跌</b>——机会在新、陷阱在老。</li>
+      <li>明日看盘锚点：中文在线/芒果超媒竞价（高开&lt;5% 有承接、高开&gt;8% 防兑现）+ 海鸥住工 6 进 7。</li>
+    </ul>
+  </div>
+
+  <h2 class="section">Step 1 · 定周期：情绪周期定位</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">涨停家数</div><div class="val up">89</div><div class="sub">昨日 82 家，环比 +7，量温中性偏热</div></div>
+    <div class="card"><div class="label">连板晋级率</div><div class="val down">44.44%</div><div class="sub">昨日连板 18 只 → 今日 8 只晋级，回落</div></div>
+    <div class="card"><div class="label">昨日涨停今日表现</div><div class="val">50.60%</div><div class="sub">打板吃面概率仍近半</div></div>
+  </div>
+  <p><b>判断：修复期阶段（分歧加大段）。</b>涨停总数仍高（89 只）说明市场不冷，但连板高度回落（7 板 → 6 板）、晋级率下滑、老龙头批量断板/跌停，是典型的「高潮转分歧」信号。指数（沪指收 3986 站上年线）与超短情绪出现一定背离——指数稳、投机方向分歧加大，短线仓位需收敛、只做低位新题材。</p>
+
+  <h2 class="section">Step 2 · 辨两端：绝对高位 vs 绝对低位</h2>
+  <table>
+    <thead><tr><th>极位</th><th>标的</th><th>状态</th><th>点评</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="3">绝对高位<br>（空间板龙头区）</td><td>深中华A（7板后）</td><td class="down">-2.10% 放量巨震、止步</td><td>黄金链被美联储鹰派击穿，高位断板即风险，<b>回避</b></td></tr>
+      <tr><td>神奇制药（11天7板）</td><td class="down">一字跌停</td><td>医药人气龙头崩塌，引领板块高位批量补跌，<b>回避</b></td></tr>
+      <tr><td>海鸥住工（6连板）</td><td class="up">一字板</td><td>实控人变更+缩量一字，纯情绪载体，6 进 7 是明日高度风向标</td></tr>
+      <tr><td rowspan="3">绝对低位<br>（新题材/首板区）</td><td>中文在线/芒果超媒/海看股份（20cm 首板）</td><td class="up">涨停</td><td>短剧/AI 应用新主线首日爆发，低位起爆，明日的<b>核心参与观察池</b></td></tr>
+      <tr><td>浪潮信息（首板）</td><td class="up">+9.99%</td><td>液冷容量中军首板（主力净流入 16.5 亿居首），业绩+产业双催化</td></tr>
+      <tr><td>海鸥股份（3连板、液冷）</td><td class="up">+10.01%</td><td>液冷方向低位 3 板，属于低位连板梯队</td></tr>
+    </tbody>
+  </table>
+  <p class="note">按框架纪律：过滤全部中位股（三进四、四进五的「接力迷局」）。当前 4 板锦龙股份、3 板集群（新赛股份/沃特股份/海鸥股份/星网锐捷）属于中位高波动区，不做接力优先考虑。</p>
+
+  <h2 class="section">Step 3 · 断时机：新题材是否有生命力</h2>
+  <div class="card">
+    <p><b>短剧/AI 应用——不是「无标的可炒」才轮动，而是「真催化引爆」。</b></p>
+    <ul>
+      <li><b>催化真实性</b>：国内首部上星 AIGC 长剧《后西游记》8/31 定档开播（Seedance 2.0/2.5，芒果TV+湖南卫视），叠加暑期档票房 123.4 亿连续两年增长——产业事件具象、可验证、可持续（后续季播推进）。</li>
+      <li><b>资金确认</b>：中文在线龙虎榜 5.97 亿净买入居首（东吴无锡梁清路量化打板 2.10 亿+国泰海通武汉紫阳东路 1.07 亿+开源西安西大街 1.05 亿）、芒果超媒 20cm 秒板、北交所流金科技 30cm——龙头+跟风批量跟随，情绪健康。</li>
+      <li><b>对比</b>：液冷服务器为「产业面扎实」（AI 芯片功耗破 1000W、CDU 订单排至 2026 年底）的次主线；房贷新政下的银行/地产属政策驱动、非短线投机属性。</li>
+    </ul>
+    <p><b>结论：短剧/AI 应用题材时机优秀（低位+真催化+资金合力），是当前唯一健康的短线主攻方向；但需防范「首日 20cm 高潮 → 次日高位分歧」的常规剧本。</b></p>
+  </div>
+
+  <h2 class="section">Step 4 · 看换手：龙头是换手上来的还是缩量一字上来的</h2>
+  <table>
+    <thead><tr><th>梯队</th><th>换手特征</th><th>风险评估</th></tr></thead>
+    <tbody>
+      <tr><td>海鸥住工（6板）</td><td>连续一字（今日换手 0.97%），无分歧换手</td><td><b>高风险</b>：缩量一字板接盘是定时炸弹，一旦开板即炸</td></tr>
+      <tr><td>深中华A（7板断板）</td><td>放量巨震（换手 27.17%）</td><td>高位放量分歧兑现，风险释放中</td></tr>
+      <tr><td>中文在线（首板）</td><td>换手 21.64%、成交 36.4 亿，充分换手</td><td>首板放量换手健康；但明日若缩量高开需警惕</td></tr>
+      <tr><td>星网锐捷（7天4板）</td><td>换手 18.57%、成交 52.5 亿</td><td>容量换手板，注意龙虎榜游资分歧（桑田路买 1.13 亿 vs 紫阳东路卖 1.44 亿）</td></tr>
+      <tr><td>沃特股份（7天4板）</td><td>换手 31.39%</td><td>高换手博弈，分歧大</td></tr>
+    </tbody>
+  </table>
+  <p><b>结论：市场最高标（海鸥住工）为缩量一字，健康度差；新主线龙头（中文在线等）首板换手充分，高于 21%，健康度较好。</b></p>
+
+  <h2 class="section">Step 5 · 验人气：人气最高标的是谁</h2>
+  <div class="grid grid-3">
+    <div class="card"><div class="label">人气 TOP1</div><div class="val">金牛化工</div><div class="sub">2连板，7/10 低点以来 +120%，人气榜第一</div></div>
+    <div class="card"><div class="label">短线焦点</div><div class="val">中文在线</div><div class="sub">龙虎榜净买 5.97 亿居首·20cm 涨停</div></div>
+    <div class="card"><div class="label">情绪锚</div><div class="val">海鸥住工 6板</div><div class="sub">明日 6进7 决定超短空间</div></div>
+  </div>
+  <p>人气带来流动性溢价——中文在线成交 36.4 亿、排名人气前列，是当前最值得盯的资金抱团点；金牛化工作为月内翻倍人气股，2 连板延续但已属高位，参与需谨慎。</p>
+
+  <h2 class="section">Step 6 · 空仓检验：今天哪只是舒服的买点？</h2>
+  <div class="riskbox">
+    <b>空仓假设检验：</b>如果今天空仓，会选哪只？中文在线（20cm 首板、龙虎榜资金合力）与浪潮信息（液冷+业绩双催化、主力净流入 16.5 亿）是仅有的「次日有承接预期」的标的——但两者均为<b>追高博弈</b>，胜算依赖次日竞价承接，赢面约五五开。<br>
+    <b>结论：</b>指数超买+短线分歧放大，<b>今日没有「舒服」的买点，最优策略是等明日竞价定方向</b>：若 AI 应用龙头高开 &lt;5% 且承接放量，可轻仓试错；若高开冲板后炸板，则空仓观望。宁可错过机会，不做无把握的决策。
+  </div>
+
+  <h2 class="section">连板梯队全景（收盘口径）</h2>
+  <div class="chart-box"><div id="ladderChart" class="chart"></div></div>
+  <table>
+    <thead><tr><th>高度</th><th>个股</th><th>题材</th><th>质量评级</th></tr></thead>
+    <tbody>
+      <tr><td>6 连板</td><td>海鸥住工 002084</td><td>实控人变更+智能座舱+车家一体</td><td><span class="gradeB">B（缩量一字，开板即险）</span></td></tr>
+      <tr><td>5 连板</td><td>捷荣技术 002855、万向德农 600371（10天7板）</td><td>折叠屏/消费电子；农业种业</td><td><span class="gradeA">A（万向德农农业高标续强）</span>/<span class="gradeB">B</span></td></tr>
+      <tr><td>4 连板</td><td>锦龙股份 000712</td><td>券商/金融股权</td><td><span class="gradeB">B（机构净买 6426 万居首）</span></td></tr>
+      <tr><td>3 连板</td><td>新赛股份 600540、沃特股份 002886、海鸥股份 603269、星网锐捷 002396</td><td>棉花/农业；PCB 材料；液冷；CPO/交换机</td><td><span class="gradeB">B（星网锐捷/沃特 7天4板）</span></td></tr>
+      <tr><td>2 连板（10只）</td><td>深物业A、福建金森、国芳集团、我爱我家（9天4板）、潞化科技、赤天化（4天3板）、金牛化工、中通国脉、竞业达、时代出版</td><td>地产/碳汇/百货/地产服务/氢能/化工/算力/通信/出版</td><td><span class="gradeC">C（后排梯队，晋级率决定持续性）</span></td></tr>
+      <tr><td>首板（约71只）</td><td>中文在线、芒果超媒、海看股份、浪潮信息、大族激光、瑞芯微等</td><td>AI 应用/液冷/消费电子/半导体</td><td><span class="gradeS">焦点（新主线首板，明日核心观察池）</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">另有：康盛股份 5天4板、金富科技 7天3板、赤天化 4天3板、我爱我家 9天4板（空间统计口径）。</p>
+
+  <h2 class="section">龙虎榜博弈</h2>
+  <table>
+    <thead><tr><th>席位类型</th><th>动向</th></tr></thead>
+    <tbody>
+      <tr><td>游资/量化</td><td>中文在线（东吴无锡梁清路 +2.10 亿、国泰海通武汉紫阳东路 +1.07 亿、开源西安西大街 +1.05 亿）；大族激光（上塘路 +1.95 亿）；红板科技（紫阳东路 +1.67 亿）——资金高度集中在 AI 应用与算力硬件</td></tr>
+      <tr><td>机构</td><td>合计净卖出 9.57 亿（净买 8 股/净卖 23 股），净买前三锦龙股份 6426 万、绿控传动 3385 万、亿田智能 3134 万；净卖前三誉衡药业 2.15 亿、红板科技 1.42 亿、天娱数科 1.38 亿——机构整体趁涨兑现高位题材</td></tr>
+      <tr><td>北向</td><td>参与 29 只净卖出 2.5 亿，净买最多中文在线 9763.86 万，净卖最多大族激光 1.79 亿——与游资在 AI 应用上共振，但高位兑现压力仍在</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">风险评估与仓位纪律</h2>
+  <div class="riskbox">
+    <b>主要风险：</b>① 指数超买（上证 KDJ-J 100.8）+缩量站上年线，突破质量存疑；② 高位亏钱效应扩散（医药批量跌停 → 农业后排分歧金健米业炸板），若传导至 AI 应用则题材一日游；③ 美联储 9 月加息预期（概率 57%），美债 10Y 若破 4.75% 压制成长；④ 海鸥住工 6 进 7 失败将压缩超短空间。<br>
+    <b>纪律：</b>仓位控制在平时 5 成以内；只做低位新题材（AI 应用/液冷），中位接力一律回避；任何买入设止损（破买入日最低）。
+  </div>
+
+  <h2 class="section">明日策略</h2>
+  <ul>
+    <li><b>竞价看三点</b>：① 中文在线/芒果超媒竞价高开幅度与承接；② 海鸥住工 6 进 7；③ 白银有色/神奇制药是否止跌（亏钱效应收口）。</li>
+    <li><b>方向优先级</b>：AI 应用（P0）&gt; 液冷（P0-P1）&gt; 覆铜板涨价（P1）&gt; 银行红利（P1 防御）&gt; 农业（P2 只看高标）&gt; 贵金属/医药（P3 回避）。</li>
+    <li><b>核心关注</b>：新主线必须强于老主线（传媒强于有色/医药）；液冷容量票浪潮信息不能破位；中文在线不能炸板——任一信号则题材退潮。</li>
+  </ul>
+
+  <div class="footer">以上分析基于公开数据与短线框架，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力独立判断。</div>
+</div>
+
+<script>
+var ladderData = [
+  { name: '首板约71只', val: 71 },
+  { name: '2连板10只', val: 10 },
+  { name: '3连板4只', val: 4 },
+  { name: '4连板1只', val: 1 },
+  { name: '5连板2只', val: 2 },
+  { name: '6连板1只', val: 1 }
+];
+echarts.init(document.getElementById('ladderChart')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 110, right: 24, top: 16, bottom: 24 },
+  xAxis: { type: 'value' },
+  yAxis: { type: 'category', data: ladderData.map(function (d) { return d.name; }) },
+  series: [{
+    type: 'bar',
+    data: ladderData.map(function (d) {
+      var color = '#1e3a5f';
+      if (d.name.indexOf('6') === 0 || d.name.indexOf('5') === 0) color = '#dc2626';
+      if (d.name.indexOf('首板') === 0) color = '#c2410c';
+      return { value: d.val, itemStyle: { color: color } };
+    })
+  }]
+});
+</script>
+</body>
+</html>
